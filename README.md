@@ -46,6 +46,8 @@ git checkout development
 cp .env.example .env   # điền khóa API của bạn, không commit file .env
 ```
 
+Thiết lập VS Code (tự cài extension, đặt email Git, đăng nhập GitHub và Jira): [docs/vscode-jira-github.md](docs/vscode-jira-github.md).
+
 ## Liên kết Jira ↔ GitHub
 
 Mỗi nhánh, commit và pull request đều ghi mã issue Jira (ví dụ `MB01-42`) để Jira tự hiện nhánh, commit, PR trong issue. Cách cài đặt: [docs/ket-noi-jira-github.md](docs/ket-noi-jira-github.md).
