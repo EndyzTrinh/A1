@@ -5,8 +5,8 @@
 | Nhánh | Mục đích |
 |---|---|
 | `main` | Bản phát hành ổn định, chỉ merge từ `release/*` hoặc `hotfix/*` |
-| `develop` | Nhánh tích hợp của Sprint, mọi tính năng merge vào đây |
-| `feature/MB01-<số>-<mo-ta-ngan>` | Làm một Story/Task, tách từ `develop` |
+| `development` | Nhánh tích hợp của Sprint, mọi tính năng merge vào đây |
+| `feature/MB01-<số>-<mo-ta-ngan>` | Làm một Story/Task, tách từ `development` |
 | `bugfix/MB01-<số>-<mo-ta-ngan>` | Sửa lỗi phát hiện khi kiểm thử |
 | `release/v<x.y>` | Chốt bản cuối Sprint để demo |
 | `hotfix/MB01-<số>-<mo-ta-ngan>` | Sửa gấp trên `main` |
@@ -33,7 +33,7 @@ Smart Commit (sau khi cài GitHub for Jira):
 ## Pull request
 
 1. Đẩy nhánh: `git push -u origin feature/MB01-45-trang-chi-tiet-phong`
-2. Mở PR vào `develop`, tiêu đề bắt đầu bằng mã issue: `MB01-45 Trang chi tiết phòng`
+2. Mở PR vào `development`, tiêu đề bắt đầu bằng mã issue: `MB01-45 Trang chi tiết phòng`
 3. Ít nhất 1 thành viên review (Tech Lead cho backend/AI, QA cho phần kiểm thử)
 4. Merge bằng *Squash and merge*, xóa nhánh sau khi merge
 

@@ -42,7 +42,7 @@ docs/         Tài liệu dự án, hướng dẫn kết nối Jira
 ```bash
 git clone https://github.com/EndyzTrinh/A1.git
 cd A1
-git checkout develop
+git checkout development
 cp .env.example .env   # điền khóa API của bạn, không commit file .env
 ```
 
