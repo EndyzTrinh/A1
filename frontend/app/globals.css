@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap');
+@import 'tailwindcss';
+
+/* Design token theo tài liệu Figma: rêu, đồng thau, kem */
+@theme {
+  --color-moss-900: #23322d;
+  --color-brass-500: #b08d57;
+  --color-brass-700: #8f6f3f;
+  --color-cream: #f6f1e7;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', Arial, sans-serif;
+}
+
+body {
+  @apply bg-cream text-moss-900 font-sans;
+}
