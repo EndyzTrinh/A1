@@ -22,7 +22,7 @@
 |---|---|
 | Giao diện | Next.js (ReactJS), Tailwind CSS, mobile-first |
 | Backend | Node.js (Express), REST API, Swagger/OpenAPI, JWT |
-| Dữ liệu | PostgreSQL/MySQL, Redis, pgvector/ChromaDB |
+| Dữ liệu | PostgreSQL 16 (+ pgvector), Redis |
 | AI | LLM API (Gemini, dự phòng OpenAI), RAG, Function Calling |
 | Tích hợp | VNPay & MoMo Sandbox, Email SMTP/Resend |
 | Hạ tầng | VPS Ubuntu, Docker Compose, Nginx, SSL Let's Encrypt |
@@ -44,7 +44,12 @@ git clone https://github.com/EndyzTrinh/A1.git
 cd A1
 git checkout development
 cp .env.example .env   # điền khóa API của bạn, không commit file .env
+docker compose up -d db                       # hoặc tự cài PostgreSQL 16
+cd backend && npm install && npm run db:migrate && npm run db:seed && npm run dev
+cd frontend && npm install && npm run dev     # terminal khác
 ```
+
+Chi tiết cách chạy, tài khoản mẫu, danh sách API và cách chạy test: [docs/huong-dan-chay-code.md](docs/huong-dan-chay-code.md). Swagger: http://localhost:4000/api/docs
 
 Thiết lập VS Code (tự cài extension, đặt email Git, đăng nhập GitHub và Jira): [docs/vscode-jira-github.md](docs/vscode-jira-github.md).
 
