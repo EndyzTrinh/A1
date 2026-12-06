@@ -1,0 +1,28 @@
+{
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.pruneOnFetch": true,
+  "git.branchProtection": ["main", "development"],
+  "git.inputValidation": true,
+  "git.inputValidationSubjectLength": 72,
+
+  "githubPullRequests.defaultMergeMethod": "squash",
+  "githubPullRequests.pullBranch": "never",
+  "githubPullRequests.createOnPublishBranch": "never",
+
+  "atlascode.jira.enabled": true,
+  "atlascode.bitbucket.enabled": false,
+  "atlascode.jira.explorer.enabled": true,
+  "atlascode.jira.startWorkBranchTemplate.customPrefixes": ["feature", "bugfix", "hotfix", "release"],
+  "atlascode.jira.startWorkBranchTemplate.customTemplate": "{{prefix}}/{{issueKey}}-{{summary}}",
+
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.next": true
+  }
+}

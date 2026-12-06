@@ -1,0 +1,247 @@
+openapi: 3.0.3
+info:
+  title: API Website đặt phòng Mộc Lam Boutique – Nhóm 8 SCD
+  version: 0.1.0
+  description: |
+    REST API Sprint 3. Ngày dùng định dạng YYYY-MM-DD theo giờ Việt Nam; tiền tệ VNĐ.
+    Lỗi trả về dạng `{ "error": { "code", "message", "details" } }`.
+servers:
+  - url: http://localhost:4000
+tags:
+  - name: Hạng phòng
+    description: MB01-85 (danh mục, tìm phòng trống) và MB01-88 (lọc nâng cao)
+  - name: Quản trị người dùng
+    description: MB01-86 (màn hình A10)
+  - name: Xác thực
+paths:
+  /api/room-types:
+    get:
+      tags: [Hạng phòng]
+      summary: Danh mục hạng phòng, tìm phòng trống theo ngày và số khách, lọc nâng cao
+      description: |
+        Không truyền ngày: trả danh mục với giá "từ". Có ngày: chỉ trả hạng còn đủ phòng
+        cho mọi đêm (BR10), kèm giá từng đêm và tổng (BR11). Khi hết phòng, `meta.suggestions`
+        gợi ý khoảng ngày ±3 ngày; khi số khách vượt sức chứa mọi hạng, gợi ý đặt nhiều phòng.
+      parameters:
+        - { name: checkin, in: query, schema: { type: string, format: date }, example: '2026-12-21' }
+        - { name: checkout, in: query, schema: { type: string, format: date }, example: '2026-12-23' }
+        - { name: adults, in: query, schema: { type: integer, minimum: 1, default: 2 } }
+        - { name: children, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: view, in: query, description: 'Nhiều giá trị cách nhau dấu phẩy', schema: { type: string, example: 'song,pho' } }
+        - { name: balcony, in: query, schema: { type: boolean } }
+        - { name: bathtub, in: query, description: 'true (có bồn tắm), false, trong-nha, lo-thien', schema: { type: string } }
+        - { name: bed, in: query, description: 'king, queen, twin (phẩy)', schema: { type: string } }
+        - { name: amenities, in: query, description: 'Mã tiện nghi, phải có đủ tất cả (phẩy)', schema: { type: string, example: 'wifi,minibar' } }
+        - { name: minPrice, in: query, schema: { type: integer } }
+        - { name: maxPrice, in: query, schema: { type: integer } }
+        - { name: minArea, in: query, schema: { type: integer } }
+        - { name: sort, in: query, schema: { type: string, enum: [price_asc, price_desc, area_desc, area_asc, popular], default: price_asc } }
+        - { name: includeSoldOut, in: query, schema: { type: boolean, default: false } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 8, maximum: 50 } }
+      responses:
+        '200':
+          description: Danh sách hạng phòng
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/RoomType' } }
+                  meta: { $ref: '#/components/schemas/SearchMeta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+  /api/room-types/filters:
+    get:
+      tags: [Hạng phòng]
+      summary: Dữ liệu dựng bộ lọc P03 (hướng nhìn, giường, bồn tắm, tiện nghi, khoảng giá)
+      responses:
+        '200': { description: OK }
+  /api/room-types/{slug}:
+    get:
+      tags: [Hạng phòng]
+      summary: Chi tiết hạng phòng, kèm phòng trống nếu truyền ngày
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string }, example: deluxe-lantern }
+        - { name: checkin, in: query, schema: { type: string, format: date } }
+        - { name: checkout, in: query, schema: { type: string, format: date } }
+        - { name: adults, in: query, schema: { type: integer } }
+        - { name: children, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/admin/users:
+    get:
+      tags: [Quản trị người dùng]
+      summary: Danh sách người dùng (quyền users.manage)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: q, in: query, description: Tìm theo họ tên, email, SĐT, schema: { type: string } }
+        - { name: role, in: query, schema: { type: string, enum: [guest, receptionist, admin] } }
+        - { name: status, in: query, schema: { type: string, enum: [active, locked, invited] } }
+        - { name: staffOnly, in: query, schema: { type: boolean } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20 } }
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/admin/users/invite:
+    post:
+      tags: [Quản trị người dùng]
+      summary: Mời nhân viên qua email (Lễ tân hoặc Quản trị viên)
+      description: Tạo tài khoản trạng thái invited, link kích hoạt hiệu lực 72 giờ. Ngoài production trả kèm inviteUrl để test.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, fullName, role]
+              properties:
+                email: { type: string, format: email }
+                fullName: { type: string }
+                role: { type: string, enum: [receptionist, admin] }
+      responses:
+        '201': { description: Đã tạo lời mời }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/users/{id}:
+    get:
+      tags: [Quản trị người dùng]
+      summary: Chi tiết người dùng
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/admin/users/{id}/role:
+    patch:
+      tags: [Quản trị người dùng]
+      summary: Đổi vai trò nhân viên (không tự đổi chính mình, không nâng tài khoản Khách)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { role: { type: string, enum: [receptionist, admin] } } }
+      responses:
+        '200': { description: OK }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /api/admin/users/{id}/status:
+    patch:
+      tags: [Quản trị người dùng]
+      summary: Khóa / mở khóa tài khoản (có hiệu lực ngay)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { status: { type: string, enum: [active, locked] } } }
+      responses:
+        '200': { description: OK }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/users/{id}/reset-password:
+    post:
+      tags: [Quản trị người dùng]
+      summary: Tạo link đặt lại mật khẩu (30 phút, dùng một lần – BR04)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      responses:
+        '200': { description: OK }
+  /api/admin/permissions/matrix:
+    get:
+      tags: [Quản trị người dùng]
+      summary: Ma trận quyền chức năng × vai trò (Quản trị viên và Lễ tân xem)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: OK }
+  /api/auth/accept-invite:
+    post:
+      tags: [Xác thực]
+      summary: Nhân viên đặt mật khẩu từ link mời và kích hoạt tài khoản
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties: { token: { type: string }, password: { type: string }, phone: { type: string } }
+      responses:
+        '200': { description: OK }
+        '410': { $ref: '#/components/responses/Error' }
+  /api/auth/reset-password:
+    post:
+      tags: [Xác thực]
+      summary: Đặt mật khẩu mới từ link đặt lại
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties: { token: { type: string }, password: { type: string } }
+      responses:
+        '200': { description: OK }
+        '410': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    UserId: { name: id, in: path, required: true, schema: { type: integer } }
+  responses:
+    Error:
+      description: Lỗi
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    ValidationError:
+      description: Dữ liệu không hợp lệ
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, example: VALIDATION_ERROR }
+            message: { type: string, example: Ngày trả phòng phải sau ngày nhận phòng }
+            details: { type: object }
+    RoomType:
+      type: object
+      properties:
+        id: { type: integer }
+        slug: { type: string, example: deluxe-lantern }
+        name: { type: string, example: Deluxe Lantern }
+        areaM2: { type: number, example: 28 }
+        bedType: { type: string, enum: [king, queen, twin] }
+        capacity: { type: object, properties: { adults: { type: integer }, children: { type: integer } } }
+        view: { type: string, enum: [song, pho, noi-khu, san-thuong] }
+        hasBalcony: { type: boolean }
+        bathtub: { type: string, nullable: true, enum: [trong-nha, lo-thien] }
+        amenities: { type: array, items: { type: object } }
+        priceFrom: { type: integer, example: 2200000 }
+        pricePerNight: { type: integer }
+        availability:
+          type: object
+          nullable: true
+          properties:
+            availableRooms: { type: integer }
+            soldOut: { type: boolean }
+            nights: { type: integer }
+            total: { type: integer }
+            averagePerNight: { type: integer }
+            nightly: { type: array, items: { type: object } }
+    SearchMeta:
+      type: object
+      properties:
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
+        matchedRoomTypes: { type: integer }
+        availableRoomTypes: { type: integer }
+        suggestions: { type: object, nullable: true }
