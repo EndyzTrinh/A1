@@ -114,7 +114,7 @@ export default async function RoomsPage({ searchParams }) {
   const stay = pick(sp, STAY_KEYS);
   const current = pick(sp, FILTER_KEYS);
   const [result, opts] = await Promise.all([
-    apiGet('/api/room-types', { ...stay, ...current, includeSoldOut: 'true' }),
+    apiGet('/api/room-types', { ...stay, ...current, includeSoldOut: 'true', pageSize: '50' }),
     apiGet('/api/room-types/filters'),
   ]);
   const meta = result.body.meta;

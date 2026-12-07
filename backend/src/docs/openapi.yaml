@@ -61,7 +61,7 @@ paths:
       tags: [Hạng phòng]
       summary: Chi tiết hạng phòng, kèm phòng trống nếu truyền ngày
       parameters:
-        - { name: slug, in: path, required: true, schema: { type: string }, example: deluxe-lantern }
+        - { name: slug, in: path, required: true, schema: { type: string }, example: saigon-balcony-double }
         - { name: checkin, in: query, schema: { type: string, format: date } }
         - { name: checkout, in: query, schema: { type: string, format: date } }
         - { name: adults, in: query, schema: { type: integer } }
@@ -215,8 +215,8 @@ components:
       type: object
       properties:
         id: { type: integer }
-        slug: { type: string, example: deluxe-lantern }
-        name: { type: string, example: Deluxe Lantern }
+        slug: { type: string, example: saigon-balcony-double }
+        name: { type: string, example: Phòng Đôi Ban Công Sài Gòn }
         areaM2: { type: number, example: 28 }
         bedType: { type: string, enum: [king, queen, twin] }
         capacity: { type: object, properties: { adults: { type: integer }, children: { type: integer } } }
@@ -224,7 +224,7 @@ components:
         hasBalcony: { type: boolean }
         bathtub: { type: string, nullable: true, enum: [trong-nha, lo-thien] }
         amenities: { type: array, items: { type: object } }
-        priceFrom: { type: integer, example: 2200000 }
+        priceFrom: { type: integer, example: 3400000 }
         pricePerNight: { type: integer }
         availability:
           type: object
