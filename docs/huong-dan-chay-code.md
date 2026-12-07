@@ -19,7 +19,7 @@ cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .en
 cd backend
 npm install
 npm run db:migrate              # tạo bảng
-npm run db:seed                 # 6 hạng phòng, 22 phòng, 12 tiện nghi, 3 tài khoản mẫu
+npm run db:seed                 # 10 hạng phòng, 94 phòng, 12 tiện nghi, 3 tài khoản mẫu
 npm run dev                     # API: http://localhost:4000/api  · Swagger: http://localhost:4000/api/docs
 
 # Mở terminal khác
@@ -42,10 +42,17 @@ API đăng nhập (MB01-83) chưa có. Để thử API quản trị trên Swagge
 
 ```bash
 cd backend
-node -e "const db=require('./src/db');const {signAccessToken}=require('./src/middlewares/auth');db.query(\"SELECT u.id, r.code role FROM users u JOIN roles r ON r.id=u.role_id WHERE email='admin@moclam.local'\").then(r=>{console.log(signAccessToken(r.rows[0],'8h'));db.pool.end()})"
+npm run dev:token -- admin@moclam.local
 ```
 
 Dán vào nút **Authorize** trên Swagger.
+
+## Trang quản trị người dùng (A10, MB01-39)
+
+- Mở http://localhost:3000/admin/nguoi-dung. Trang gọi API MB01-86 từ trình duyệt, cần `NEXT_PUBLIC_API_URL` trong `frontend/.env.local` (mặc định http://localhost:4000).
+- Chưa có API đăng nhập (MB01-83), nên tạm dán Access Token: chạy `npm run dev:token -- admin@moclam.local` trong thư mục backend. Token Lễ tân (`letan@moclam.local`) chỉ xem được Ma trận quyền.
+- Chức năng: tìm, lọc theo vai trò và trạng thái, mời nhân viên (dev trả link kích hoạt mở trang /admin/kich-hoat), đổi vai trò Lễ tân ↔ Quản trị viên, khóa / mở khóa, tạo link đặt lại mật khẩu, xem ma trận quyền.
+- Khi MB01-83 xong, trang đăng nhập lưu token vào sessionStorage khóa `moclam.accessToken` (xem frontend/lib/clientApi.js) là trang A10 dùng được ngay.
 
 ## Chạy test
 
@@ -109,7 +116,7 @@ Ví dụ tìm phòng: `GET /api/room-types?checkin=2026-12-21&checkout=2026-12-2
 
 ## Giả định cần nhóm xác nhận
 
-- Dữ liệu 6 hạng phòng, giá, số phòng, hướng nhìn là dữ liệu mẫu theo tài liệu Figma; Vinh thay bằng dữ liệu thật ở MB01-82.
+- Dữ liệu 10 hạng phòng (MB01-82) lấy theo danh mục phòng công khai của The Myst Dong Khoi trên Expedia; giá, số phòng, hướng nhìn khi nguồn không ghi và thông số Phòng Gia đình là giả định (ghi "gđ" trong database/seeds/001_du_lieu_mau.sql), chờ Vinh xác nhận với khách sạn.
 - Lời mời nhân viên hiệu lực 72 giờ. Chưa gửi email (MB01-117); ngoài production API trả link để test.
 - Admin không tự khóa, tự đổi vai trò của mình (để luôn còn ít nhất một Quản trị viên). Tài khoản Khách không nâng lên nhân viên được.
 - Mặc định 2 người lớn khi có chọn ngày mà không truyền số khách (theo Figma "2 khách").
