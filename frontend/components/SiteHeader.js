@@ -47,7 +47,7 @@ export default function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-22 md:px-6">
-        <Link href="/" className="font-display text-[26px] tracking-[0.08em] md:text-[30px]">MỘC LAM</Link>
+        <Link href="/" aria-label="The Myst Dong Khoi – Trang chủ" className="flex flex-col font-display text-[26px] leading-none tracking-[0.08em] md:text-[30px]">THE MYST<span aria-hidden className="mt-1 font-sans text-[10px] tracking-[0.3em] text-brass-500">DONG KHOI</span></Link>
 
         <nav aria-label="Menu chính" className="hidden gap-8 text-sm lg:flex">
           {NAV.slice(1).map((n) => (
@@ -80,7 +80,7 @@ export default function SiteHeader() {
       {open && (
         <div id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex flex-col bg-moss-900 px-5 pb-8 text-cream lg:hidden">
           <div className="flex h-16 items-center justify-between">
-            <span className="font-display text-[26px] tracking-[0.08em]">MỘC LAM</span>
+            <span className="font-display text-[26px] tracking-[0.08em]">THE MYST</span>
             <button type="button" aria-label="Đóng menu" className="flex h-11 w-11 items-center justify-center" onClick={() => setOpen(false)}>
               <Icon name="x" size={26} />
             </button>

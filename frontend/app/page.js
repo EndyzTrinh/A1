@@ -48,7 +48,7 @@ export default async function HomePage() {
             Một góc Đông Dương, trọn vẹn bình yên.
           </h1>
           <p className="mt-4 max-w-xl text-base text-cream/90 md:text-lg">
-            24 căn phòng kể chuyện Sài Gòn xưa giữa nhịp phố hôm nay.
+            Những căn phòng kể chuyện Sài Gòn xưa giữa nhịp phố hôm nay.
           </p>
           <div className="mt-8 md:mt-12">
             <SearchBar floating />
@@ -60,7 +60,7 @@ export default async function HomePage() {
         <div className="mt-8 grid items-center gap-8 md:grid-cols-2 md:gap-16">
           <div className="space-y-4 text-base leading-relaxed text-ink-2 md:text-lg">
             <p>
-              Mộc Lam là khách sạn boutique nằm trên con phố Đồng Khởi, nơi kiến trúc Đông Dương gặp gỡ nhịp sống Sài Gòn hôm nay.
+              The Myst Dong Khoi là khách sạn boutique nằm trên con phố Đồng Khởi, nơi kiến trúc Đông Dương gặp gỡ nhịp sống Sài Gòn hôm nay.
               Gỗ ấm, mây tre, đèn lồng và cây xanh tạo nên một không gian chậm rãi giữa trung tâm thành phố.
             </p>
             <p>Mỗi hạng phòng kể một câu chuyện riêng, từ ban công nhìn xuống phố đến suite ngập ánh chiều.</p>
@@ -128,7 +128,7 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <Section id="vi-tri" num="06" label="Vị trí" title="Tìm đường đến Mộc Lam." className="bg-cream">
+      <Section id="vi-tri" num="06" label="Vị trí" title="Tìm đường đến The Myst Dong Khoi." className="bg-cream">
         <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.4fr]">
           <ul className="space-y-3 text-ink-2">
             <li className="flex gap-3"><Icon name="mapPin" className="mt-0.5 text-brass-700" /> Đường Đồng Khởi, Quận 1, TP. Hồ Chí Minh</li>

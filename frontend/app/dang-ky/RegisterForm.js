@@ -49,7 +49,7 @@ export default function RegisterForm() {
       <div>
         <label className="flex min-h-11 items-start gap-3 text-sm text-ink-2">
           <input type="checkbox" checked={form.agree} onChange={set('agree')} className="mt-1 h-5 w-5 accent-moss-900" aria-invalid={errors.agree ? true : undefined} />
-          <span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật của Mộc Lam.</span>
+          <span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật của The Myst Dong Khoi.</span>
         </label>
         {errors.agree && <p className="mt-1 text-sm text-error">{errors.agree}</p>}
       </div>

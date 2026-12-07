@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import AuthShell from '@/components/AuthShell';
 import LoginForm from './LoginForm';
 
-export const metadata = { title: 'Đăng nhập – Mộc Lam Boutique Hotel' };
+export const metadata = { title: 'Đăng nhập – The Myst Dong Khoi' };
 
 // P14 – Đăng nhập (MB01-36)
 export default function LoginPage() {

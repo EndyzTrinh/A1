@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import AcceptInvite from './AcceptInvite';
 
-export const metadata = { title: 'Kích hoạt tài khoản nhân viên – Mộc Lam' };
+export const metadata = { title: 'Kích hoạt tài khoản nhân viên – The Myst Dong Khoi' };
 
 // Trang mở từ link lời mời (FR01.07, BR05): nhân viên đặt mật khẩu để kích hoạt tài khoản.
 export default function Page() {

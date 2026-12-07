@@ -7,7 +7,7 @@ const display = Cormorant_Garamond({ subsets: ['vietnamese', 'latin'], weight: [
 const sans = Be_Vietnam_Pro({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '600'], variable: '--font-be-vietnam', display: 'swap' });
 
 export const metadata = {
-  title: 'Mộc Lam Boutique Hotel – Đặt phòng trực tiếp',
+  title: 'The Myst Dong Khoi – Đặt phòng trực tiếp',
   description: 'Website đặt phòng trực tiếp khách sạn boutique tích hợp trợ lý AI (Nhóm 8 SCD)',
 };
 

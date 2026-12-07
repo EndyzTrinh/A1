@@ -1,6 +1,6 @@
 import UsersAdmin from './UsersAdmin';
 
-export const metadata = { title: 'Người dùng và phân quyền – Quản trị Mộc Lam' };
+export const metadata = { title: 'Người dùng và phân quyền – Quản trị The Myst Dong Khoi' };
 
 // A10 – Quản trị người dùng và phân quyền 3 vai trò (MB01-39, FR01.06, FR01.07, BR05; API MB01-86)
 export default function Page() {

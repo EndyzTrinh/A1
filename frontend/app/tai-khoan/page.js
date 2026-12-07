@@ -1,6 +1,6 @@
 import Account from './Account';
 
-export const metadata = { title: 'Tài khoản của tôi – Mộc Lam Boutique Hotel' };
+export const metadata = { title: 'Tài khoản của tôi – The Myst Dong Khoi' };
 
 // P15 – Tài khoản của tôi: phần Hồ sơ (MB01-36). Đơn đặt phòng & Yêu thích làm ở Sprint sau.
 export default function AccountPage() {

@@ -22,7 +22,7 @@ const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('vi-V
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const res = await apiGet(`/api/room-types/${encodeURIComponent(slug)}`);
-  return { title: res.ok ? `${res.body.data.name} – Mộc Lam Boutique Hotel` : 'Phòng nghỉ – Mộc Lam Boutique Hotel' };
+  return { title: res.ok ? `${res.body.data.name} – The Myst Dong Khoi` : 'Phòng nghỉ – The Myst Dong Khoi' };
 }
 
 function PriceWidget({ room, stay }) {
