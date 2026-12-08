@@ -4,7 +4,7 @@ import { apiGet, formatVnd } from '@/lib/api';
 import RoomImage from '@/components/RoomImage';
 import FilterPanel from './FilterPanel';
 
-export const metadata = { title: 'Phòng nghỉ – The Myst Dong Khoi' };
+export const metadata = { title: 'Phòng nghỉ – Mộc Lam Boutique Hotel' };
 
 const STAY_KEYS = ['checkin', 'checkout', 'adults', 'children'];
 const FILTER_KEYS = ['view', 'balcony', 'bathtub', 'bed', 'amenities', 'minPrice', 'maxPrice', 'sort'];
@@ -127,7 +127,7 @@ export default async function RoomsPage({ searchParams }) {
 
   return (
     <div className="mx-auto max-w-[1200px] px-5 py-8 md:px-6 md:py-12">
-      <p className="eyebrow">The Myst Dong Khoi · Phòng nghỉ</p>
+      <p className="eyebrow">Mộc Lam · Phòng nghỉ</p>
       <h1 className="mt-2 font-display text-[36px] font-semibold text-moss-900 md:text-[48px]">Phòng nghỉ</h1>
       <div className="mt-6"><SearchBar values={stay} /></div>
 

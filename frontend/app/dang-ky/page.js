@@ -1,7 +1,7 @@
 import AuthShell from '@/components/AuthShell';
 import RegisterForm from './RegisterForm';
 
-export const metadata = { title: 'Đăng ký – The Myst Dong Khoi' };
+export const metadata = { title: 'Đăng ký – Mộc Lam Boutique Hotel' };
 
 // P14 – Đăng ký (MB01-36)
 export default function RegisterPage() {

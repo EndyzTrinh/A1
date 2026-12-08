@@ -17,6 +17,8 @@ const config = {
   jwtSecret: process.env.JWT_SECRET || (env === 'production' ? undefined : 'dev-only-secret-doi-khi-trien-khai'),
   corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
   appUrl: process.env.APP_URL || 'http://localhost:3000',
+  // Số lớp proxy phía trước (Nginx trên VPS = 1) để lấy đúng IP khách trong log; dev = false
+  trustProxy: process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : false,
   timezone: 'Asia/Ho_Chi_Minh',
   booking: {
     maxNights: 30, // BR06

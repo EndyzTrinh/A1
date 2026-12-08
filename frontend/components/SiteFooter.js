@@ -17,7 +17,7 @@ export default function SiteFooter() {
     <footer className="bg-moss-900 text-cream">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 md:px-6 lg:grid-cols-4 lg:py-16">
         <div>
-          <p className="font-display text-[26px] tracking-[0.08em]">THE MYST</p>
+          <p className="font-display text-[26px] tracking-[0.08em]">MỘC LAM</p>
           <p className="mt-3 text-sm text-cream/80">Một góc Đông Dương giữa lòng Sài Gòn.</p>
           <p className="mt-1 text-sm text-cream/80">Thanh toán VNPay · MoMo · Visa</p>
         </div>
@@ -35,13 +35,13 @@ export default function SiteFooter() {
           </details>
         ))}
         <div id="lien-he" className="text-sm text-cream/80">
-          <p className="font-semibold text-cream">Ghé thăm The Myst Dong Khoi</p>
+          <p className="font-semibold text-cream">Ghé thăm Mộc Lam</p>
           <p className="mt-3">Đường Đồng Khởi, Quận 1, TP. Hồ Chí Minh</p>
           <p>Hotline 028 xxxx xxxx · Lễ tân 24/7</p>
         </div>
       </div>
       <p className="border-t border-cream/10 py-5 text-center text-xs text-cream/60">
-        © 2027 The Myst Dong Khoi · Đồ án QLDA CNTT – Nhóm 8 SCD · HUTECH
+        © 2027 Mộc Lam Boutique Hotel · Đồ án QLDA CNTT – Nhóm 8 SCD · HUTECH
       </p>
     </footer>
   );
