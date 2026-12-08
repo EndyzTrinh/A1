@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import AuthShell from '@/components/AuthShell';
 import ForgotForm from './ForgotForm';
 
-export const metadata = { title: 'Quên mật khẩu – The Myst Dong Khoi' };
+export const metadata = { title: 'Quên mật khẩu – Mộc Lam Boutique Hotel' };
 
 // P14 – Quên mật khẩu / Đặt lại mật khẩu (MB01-36). Có ?token= thì hiện form đặt mật khẩu mới.
 export default function ForgotPage() {

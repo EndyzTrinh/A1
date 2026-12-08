@@ -12,9 +12,11 @@ const BED_LABEL = { king: 'Giường King', queen: 'Giường Queen', twin: '2 g
 const VIEW_LABEL = { pho: 'Hướng phố', song: 'Hướng sông', 'noi-khu': 'Hướng nội khu', 'san-thuong': 'Hướng sân thượng' };
 const POLICIES = [
   ['Nhận / trả phòng', 'Nhận phòng từ 14:00, trả phòng trước 12:00.'],
-  ['Hủy phòng', 'Hủy miễn phí trước 48 giờ so với ngày nhận phòng.'],
-  ['Trẻ em', 'Trẻ dưới 6 tuổi ở miễn phí khi dùng giường có sẵn.'],
-  ['Thuế & phí', 'Giá hiển thị chưa gồm VAT 8% và phí dịch vụ 5%.'],
+  ['Hủy phòng', 'Gói Linh hoạt và Kèm ăn sáng: hủy miễn phí trước 14:00 ngày nhận phòng ít nhất 48 giờ; hủy muộn hơn thu tiền đêm đầu. Gói Không hoàn hủy: không hoàn tiền.'],
+  ['Trẻ em', 'Dưới 6 tuổi miễn phí khi dùng giường có sẵn; 6 – 11 tuổi phụ thu ăn sáng 90.000 đ/ngày; từ 12 tuổi tính như người lớn.'],
+  ['Giường phụ', '500.000 đ/đêm gồm ăn sáng, tối đa 1 giường, chỉ phòng từ 46 m².'],
+  ['Thú cưng, hút thuốc', 'Không nhận thú cưng. Không hút thuốc trong phòng (phí vệ sinh 1.000.000 đ).'],
+  ['Thuế & phí', 'Giá hiển thị chưa gồm VAT 10% và phí dịch vụ 5%.'],
 ];
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
@@ -22,7 +24,7 @@ const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('vi-V
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const res = await apiGet(`/api/room-types/${encodeURIComponent(slug)}`);
-  return { title: res.ok ? `${res.body.data.name} – The Myst Dong Khoi` : 'Phòng nghỉ – The Myst Dong Khoi' };
+  return { title: res.ok ? `${res.body.data.name} – Mộc Lam Boutique Hotel` : 'Phòng nghỉ – Mộc Lam Boutique Hotel' };
 }
 
 function PriceWidget({ room, stay }) {
@@ -45,7 +47,7 @@ function PriceWidget({ room, stay }) {
           <p className="mt-3 flex justify-between border-t border-line pt-3 font-semibold text-moss-900">
             <span>Tổng {a.nights} đêm</span><span>{formatVnd(a.total)}</span>
           </p>
-          <p className="text-xs text-ink-2">Chưa gồm VAT 8% và phí dịch vụ 5%.</p>
+          <p className="text-xs text-ink-2">Chưa gồm VAT 10% và phí dịch vụ 5%.</p>
           {!room.fitsGuests && <p role="alert" className="mt-3 text-sm text-error">Số khách vượt sức chứa của hạng phòng này.</p>}
           {a.soldOut
             ? <p role="alert" className="mt-3 text-sm font-semibold text-error">Hết phòng cho ngày đã chọn.</p>
