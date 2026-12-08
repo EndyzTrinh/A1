@@ -1,7 +1,7 @@
 -- Dữ liệu cho môi trường dev/test/demo.
 -- MB01-82 (cập nhật 08/12/2026 theo quyết định của PM Trịnh Hữu Nam):
 -- Khách sạn: Mộc Lam Boutique Hotel. 10 hạng phòng, 50 phòng thực tế, tầng 2 – 8.
--- Giá cơ bản (mùa Thấp điểm, gói Linh hoạt) bình quân theo số phòng ≈ 2.508.000 đ/đêm,
+-- Giá cơ bản (mùa Thấp điểm, gói Linh hoạt) bình quân theo số phòng ≈ 2.508.000 đ/đêm; cuối tuần +15%,
 -- khớp giả định GĐ4 của báo cáo (50 phòng × 2.500.000 đ/đêm).
 -- Toàn bộ số liệu là GIẢ ĐỊNH của nhóm (gđ), PO/BA Nguyễn Tài Vinh duyệt.
 
@@ -57,43 +57,43 @@ INSERT INTO room_types (slug, name_vi, name_en, short_description, area_m2, bed_
 VALUES
   ('dong-khoi-balcony-double', 'Phòng Đôi Ban Công Đồng Khởi', 'Dong Khoi Balcony Double Room',
    'Giường Queen, ban công nhìn xuống phố Đồng Khởi, bồn tắm sục và vòi sen riêng.',
-   40, 'queen', 2, 1, 'pho', TRUE, 'trong-nha', 1800000, 10,               -- hướng phố: gđ
+   40, 'queen', 2, 1, 'pho', TRUE, 'trong-nha', 1800000, 15,               -- hướng phố: gđ
    '["/images/rooms/dong-khoi-balcony-double-01.jpg"]', 80, 1),
   ('dong-khoi-balcony-twin', 'Phòng Hai Giường Ban Công Đồng Khởi', 'Dong Khoi Balcony Twin Room',
    'Hai giường đơn, ban công hướng phố Đồng Khởi, hợp với bạn bè hoặc đồng nghiệp.',
-   40, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 1900000, 10,               -- hướng phố: gđ
+   40, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 1900000, 15,               -- hướng phố: gđ
    '["/images/rooms/dong-khoi-balcony-twin-01.jpg"]', 60, 2),
   ('saigon-balcony-double', 'Phòng Đôi Ban Công Sài Gòn', 'Saigon Balcony Double Room',
    'Giường Queen, ban công phủ cây xanh hướng về sông Sài Gòn.',
-   40, 'queen', 2, 1, 'song', TRUE, 'trong-nha', 2100000, 10,             -- view sông: gđ
+   40, 'queen', 2, 1, 'song', TRUE, 'trong-nha', 2100000, 15,             -- view sông: gđ
    '["/images/rooms/saigon-balcony-double-01.jpg"]', 85, 3),
   ('saigon-balcony-twin', 'Phòng Hai Giường Ban Công Sài Gòn', 'Saigon Balcony Twin Room',
    'Hai giường đơn, ban công hướng sông Sài Gòn, bồn tắm sục.',
-   40, 'twin', 2, 1, 'song', TRUE, 'trong-nha', 2200000, 10,              -- view sông: gđ
+   40, 'twin', 2, 1, 'song', TRUE, 'trong-nha', 2200000, 15,              -- view sông: gđ
    '["/images/rooms/saigon-balcony-twin-01.jpg"]', 55, 4),
   ('verdant-calm-balcony-double', 'Phòng Đôi Ban Công Verdant Calm', 'Verdant Calm Balcony Double Room',
    'Giường King, ban công ngập cây xanh nhìn ra thành phố, dành riêng cho 2 người.',
-   42, 'king', 2, 0, 'pho', TRUE, 'trong-nha', 2300000, 10,
+   42, 'king', 2, 0, 'pho', TRUE, 'trong-nha', 2300000, 15,
    '["/images/rooms/verdant-calm-balcony-double-01.jpg"]', 70, 5),
   ('serene-corner-balcony-double', 'Phòng Đôi Góc Ban Công Serene', 'Serene Corner Balcony Double Room',
    'Phòng góc hai mặt kính, giường King, ban công nhìn toàn cảnh thành phố.',
-   46, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 2600000, 10,
+   46, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 2600000, 15,
    '["/images/rooms/serene-corner-balcony-double-01.jpg"]', 75, 6),
   ('serene-corner-balcony-twin', 'Phòng Hai Giường Góc Ban Công Serene', 'Serene Corner Balcony Twin Room',
    'Phòng góc rộng với hai giường đơn và ban công nhìn thành phố.',
-   46, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 2700000, 10,
+   46, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 2700000, 15,
    '["/images/rooms/serene-corner-balcony-twin-01.jpg"]', 45, 7),
   ('saigon-signature-balcony', 'Phòng Saigon Signature Ban Công', 'Saigon Signature Balcony',
    'Hạng phòng đặc trưng 50 m², giường King, ban công lớn và góc làm việc riêng.',
-   50, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 3100000, 10,
+   50, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 3100000, 15,
    '["/images/rooms/saigon-signature-balcony-01.jpg"]', 65, 8),
   ('family-two-double', 'Phòng Gia Đình Hai Giường Đôi', 'Double Room with Two Double Beds',
    'Hai giường đôi cho gia đình hoặc nhóm 4 người, cửa sổ nhìn vào sân trong.',
-   48, 'queen', 4, 0, 'noi-khu', FALSE, 'trong-nha', 3300000, 10,         -- diện tích, hướng, ban công: gđ
+   48, 'queen', 4, 0, 'noi-khu', FALSE, 'trong-nha', 3300000, 15,         -- diện tích, hướng, ban công: gđ
    '["/images/rooms/family-two-double-01.jpg"]', 40, 9),
   ('moc-lam-suite', 'Mộc Lam Suite Ban Công', 'Moc Lam Suite with Balcony',
    'Suite 70 m² có phòng khách riêng, giường King và ban công nhìn thành phố.',
-   70, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 5000000, 10,
+   70, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 5000000, 15,
    '["/images/rooms/moc-lam-suite-01.jpg"]', 50, 10);
 
 -- Tiện nghi theo hạng phòng: 11 tiện nghi chung cho mọi phòng;
@@ -117,3 +117,67 @@ SELECT rt.id, v.room_number, v.floor FROM (VALUES
   ('family-two-double', '705', 7), ('family-two-double', '706', 7), ('family-two-double', '707', 7),
   ('moc-lam-suite', '708', 7), ('moc-lam-suite', '801', 8), ('moc-lam-suite', '802', 8)
 ) AS v(slug, room_number, floor) JOIN room_types rt ON rt.slug = v.slug;
+
+-- ===== Bảng giá theo mùa, gói giá, dịch vụ thêm (SRS 1.1, PM và PO/BA duyệt 08/12/2026) =====
+-- Phụ thu cuối tuần 15% (đêm thứ Sáu, thứ Bảy) đã đặt ở room_types.weekend_surcharge_pct.
+
+-- 3 mùa giá (BR11)
+INSERT INTO seasons (code, name_vi, adjust_pct, color) VALUES
+  ('low',     'Thấp điểm', 0,  '#A7B8A8'),
+  ('high',    'Cao điểm',  20, '#B08D57'),
+  ('holiday', 'Lễ Tết',    40, '#A44A3F');
+
+-- Lịch mùa vụ 12/2026 – 12/2027 (BR30): liền mạch, không chồng lấn
+INSERT INTO season_periods (season_id, start_date, end_date, note)
+SELECT s.id, v.start_date::date, v.end_date::date, v.note FROM (VALUES
+  ('high',    '2026-12-01', '2026-12-23', 'Mùa khô, khách quốc tế cuối năm'),
+  ('holiday', '2026-12-24', '2027-01-01', 'Giáng sinh – Tết Dương lịch'),
+  ('high',    '2027-01-02', '2027-02-02', 'Mùa khô'),
+  ('holiday', '2027-02-03', '2027-02-14', 'Tết Nguyên đán Đinh Mùi (mùng 1 = 06/02/2027)'),
+  ('high',    '2027-02-15', '2027-03-31', 'Mùa khô'),
+  ('low',     '2027-04-01', '2027-04-28', 'Chuyển mùa'),
+  ('holiday', '2027-04-29', '2027-05-03', '30/4 – 1/5'),
+  ('low',     '2027-05-04', '2027-08-28', 'Mùa mưa'),
+  ('holiday', '2027-08-29', '2027-09-02', 'Quốc khánh 2/9'),
+  ('low',     '2027-09-03', '2027-10-31', 'Mùa mưa'),
+  ('high',    '2027-11-01', '2027-12-23', 'Bắt đầu mùa khô'),
+  ('holiday', '2027-12-24', '2027-12-31', 'Giáng sinh – cuối năm')
+) AS v(code, start_date, end_date, note) JOIN seasons s ON s.code = v.code;
+
+-- 3 gói giá (BR12, BR15, BR18): áp dụng cho mọi hạng phòng
+INSERT INTO rate_plans (code, name_vi, name_en, description, adjust_type, adjust_value, refundable, free_cancel_hours,
+                        includes_breakfast, allow_pay_at_hotel, sort_order) VALUES
+  ('flexible',       'Linh hoạt – chỉ phòng',    'Flexible – room only',
+   'Hủy miễn phí trước 48 giờ; được thanh toán tại khách sạn.', 'amount', 0, TRUE, 48, FALSE, TRUE, 1),
+  ('breakfast',      'Kèm ăn sáng cho 2 người', 'Breakfast for 2',
+   'Ăn sáng tại Bếp Mộc cho 2 người; hủy như gói Linh hoạt.', 'amount', 360000, TRUE, 48, TRUE, FALSE, 2),
+  ('non_refundable', 'Ưu đãi không hoàn hủy',   'Non-refundable saver',
+   'Giảm 15%, không hoàn tiền khi hủy; không áp dụng mã ưu đãi.', 'percent', -15, FALSE, NULL, FALSE, FALSE, 3);
+
+INSERT INTO rate_plan_room_types (rate_plan_id, room_type_id)
+SELECT p.id, rt.id FROM rate_plans p CROSS JOIN room_types rt;
+
+-- 6 dịch vụ thêm (FR06.04, BR20)
+INSERT INTO addons (code, name_vi, name_en, description, price, unit, max_quantity, limit_scope,
+                    price_on_request, requires_confirmation, sort_order) VALUES
+  ('airport_pickup',  'Đón sân bay',        'Airport pickup',       'Xe 4 chỗ từ sân bay Tân Sơn Nhất.',                 450000, 'per_unit',         2, 'per_booking', FALSE, FALSE, 1),
+  ('extra_breakfast', 'Ăn sáng thêm',       'Extra breakfast',      'Suất ăn sáng tại Bếp Mộc.',                         180000, 'per_person_night', 4, 'per_room',    FALSE, FALSE, 2),
+  ('spa_60',          'Spa 60 phút',        'Spa 60 minutes',       'Liệu trình massage 60 phút tại Lam Spa.',           650000, 'per_unit',         4, 'per_booking', FALSE, FALSE, 3),
+  ('decoration',      'Trang trí kỷ niệm',  'Celebration decor',    'Trang trí phòng sinh nhật, kỷ niệm.',               500000, 'per_booking',      1, 'per_booking', FALSE, FALSE, 4),
+  ('early_checkin',   'Nhận phòng sớm',     'Early check-in',       '11:00 – 14:00 miễn phí nếu có phòng; trước 11:00 thu 50% giá đêm.', 0, 'per_booking', 1, 'per_booking', TRUE, TRUE, 5),
+  ('late_checkout',   'Trả phòng muộn',     'Late check-out',       'Đến 14:00 miễn phí nếu có phòng; 14:00 – 18:00 thu 50% giá đêm; sau 18:00 tính 1 đêm.', 0, 'per_booking', 1, 'per_booking', TRUE, TRUE, 6);
+
+-- Tham số nghiệp vụ (SRS 1.1)
+INSERT INTO settings (key, value) VALUES
+  ('VAT_PCT',                     '10'),   -- BR13: 10% từ 01/01/2027; đổi về 8 nếu Nhà nước gia hạn giảm thuế
+  ('SERVICE_FEE_PCT',             '5'),
+  ('CHECKIN_TIME',                '"14:00"'),
+  ('CHECKOUT_TIME',               '"12:00"'),
+  ('HOLD_MINUTES',                '10'),
+  ('FREE_CANCEL_HOURS',           '48'),
+  ('MAX_NIGHTS',                  '30'),
+  ('MAX_ADVANCE_DAYS',            '365'),
+  ('MAX_ROOMS_PER_BOOKING',       '3'),
+  ('NO_SHOW_MARK_TIME',           '"12:00"'),  -- BR21: job tự đánh dấu 12:00 ngày hôm sau ngày nhận
+  ('CHAT_SUPPORT_HOURS',          '{"from": "07:00", "to": "23:00"}'),
+  ('CONVERSATION_RETENTION_DAYS', '90');
