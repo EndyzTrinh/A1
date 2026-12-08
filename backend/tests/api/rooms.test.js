@@ -9,47 +9,47 @@ const MON = nextMonday();
 const WED = addDays(MON, 2);
 
 describe('MB01-85 – Danh mục hạng phòng', () => {
-  test('GET /api/room-types trả 6 hạng phòng, giá "từ", sắp xếp giá tăng dần', async () => {
+  test('GET /api/room-types trả 10 hạng phòng (MB01-82), giá "từ", sắp xếp giá tăng dần', async () => {
     const res = await request(app).get('/api/room-types').expect(200);
-    expect(res.body.meta.total).toBe(6);
-    expect(res.body.data[0]).toMatchObject({ slug: 'studio-gach-bong', priceFrom: 1600000, availability: null });
+    expect(res.body.meta.total).toBe(10);
+    expect(res.body.data[0]).toMatchObject({ slug: 'dong-khoi-balcony-double', priceFrom: 1800000, availability: null });
     const prices = res.body.data.map((r) => r.pricePerNight);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
 
   test('ẩn hạng phòng is_visible = false', async () => {
-    await db.query("UPDATE room_types SET is_visible = FALSE WHERE slug = 'studio-gach-bong'");
+    await db.query("UPDATE room_types SET is_visible = FALSE WHERE slug = 'dong-khoi-balcony-double'");
     try {
       const res = await request(app).get('/api/room-types').expect(200);
-      expect(res.body.data.map((r) => r.slug)).not.toContain('studio-gach-bong');
-      await request(app).get('/api/room-types/studio-gach-bong').expect(404);
+      expect(res.body.data.map((r) => r.slug)).not.toContain('dong-khoi-balcony-double');
+      await request(app).get('/api/room-types/dong-khoi-balcony-double').expect(404);
     } finally {
-      await db.query("UPDATE room_types SET is_visible = TRUE WHERE slug = 'studio-gach-bong'");
+      await db.query("UPDATE room_types SET is_visible = TRUE WHERE slug = 'dong-khoi-balcony-double'");
     }
   });
 
   test('chi tiết hạng phòng theo slug, kèm phòng trống khi có ngày', async () => {
-    const res = await request(app).get(`/api/room-types/deluxe-lantern?checkin=${MON}&checkout=${WED}`).expect(200);
+    const res = await request(app).get(`/api/room-types/saigon-balcony-double?checkin=${MON}&checkout=${WED}`).expect(200);
     expect(res.body.data).toMatchObject({
-      name: 'Deluxe Lantern',
+      name: 'Phòng Đôi Ban Công Sài Gòn',
       capacity: { adults: 2, children: 1 },
-      totalRooms: 5,
-      availability: { availableRooms: 5, nights: 2, total: 4400000, soldOut: false },
+      totalRooms: 7,
+      availability: { availableRooms: 7, nights: 2, total: 4200000, soldOut: false },
     });
     expect(res.body.data.amenities.length).toBeGreaterThan(0);
   });
 
   test('phân trang', async () => {
-    const res = await request(app).get('/api/room-types?pageSize=4&page=2').expect(200);
+    const res = await request(app).get('/api/room-types?pageSize=4&page=3').expect(200);
     expect(res.body.data).toHaveLength(2);
-    expect(res.body.meta).toMatchObject({ total: 6, totalPages: 2, page: 2 });
+    expect(res.body.meta).toMatchObject({ total: 10, totalPages: 3, page: 3 });
   });
 });
 
 describe('MB01-85 – Tìm phòng theo ngày và số khách (FR03.01, BR06, BR07, BR10)', () => {
   test('loại hạng phòng không đủ sức chứa', async () => {
     const res = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=3&children=1`).expect(200);
-    expect(res.body.data.map((r) => r.slug).sort()).toEqual(['junior-suite-indochine', 'moc-lam-suite']);
+    expect(res.body.data.map((r) => r.slug)).toEqual(['family-two-double']);
   });
 
   test('số khách vượt mọi hạng phòng -> gợi ý đặt nhiều phòng', async () => {
@@ -59,7 +59,7 @@ describe('MB01-85 – Tìm phòng theo ngày và số khách (FR03.01, BR06, BR0
   });
 
   test('trừ phòng có đơn đang chặn và khóa bảo trì, bỏ qua đơn đã hủy và khóa giữ đã hết hạn', async () => {
-    const [r1, r2, r3, r4] = await roomIds('deluxe-lantern');
+    const [r1, r2, r3, r4] = await roomIds('saigon-balcony-double');
     const booking = async (status, roomId, checkIn, checkOut) => {
       const { rows } = await db.query(
         `INSERT INTO bookings (code, check_in, check_out, status) VALUES ($1, $2, $3, $4) RETURNING id`,
@@ -82,18 +82,18 @@ describe('MB01-85 – Tìm phòng theo ngày và số khách (FR03.01, BR06, BR0
       [r4, MON, WED],
     );
 
-    const res = await request(app).get(`/api/room-types/deluxe-lantern?checkin=${MON}&checkout=${WED}`).expect(200);
-    expect(res.body.data.availability.availableRooms).toBe(3); // 5 - r1 (đã xác nhận) - r3 (bảo trì)
+    const res = await request(app).get(`/api/room-types/saigon-balcony-double?checkin=${MON}&checkout=${WED}`).expect(200);
+    expect(res.body.data.availability.availableRooms).toBe(5); // 7 - r1 (đã xác nhận) - r3 (bảo trì)
   });
 
   test('khóa giữ phòng còn hạn (10 phút) cũng chặn', async () => {
-    const ids = await roomIds('moc-lam-suite');
+    const ids = await roomIds('family-two-double');
     await db.query(
       `INSERT INTO room_locks (room_id, start_date, end_date, lock_type, expires_at)
        SELECT unnest($1::int[]), $2::date, $3::date, 'hold', now() + interval '10 minutes'`,
       [ids, MON, WED],
     );
-    const res = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=3&children=2`).expect(200);
+    const res = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=4`).expect(200);
     expect(res.body.data).toHaveLength(0);
     expect(res.body.meta.suggestions.type).toBe('alternative_dates');
     // ±1..3 ngày, những khoảng không giao [MON, WED) còn phòng
@@ -103,18 +103,18 @@ describe('MB01-85 – Tìm phòng theo ngày và số khách (FR03.01, BR06, BR0
   });
 
   test('includeSoldOut=true trả cả hạng hết phòng, xếp cuối', async () => {
-    const ids = await roomIds('studio-gach-bong');
+    const ids = await roomIds('dong-khoi-balcony-double');
     await db.query(
       `INSERT INTO room_locks (room_id, start_date, end_date, lock_type, reason)
-       SELECT unnest($1::int[]), $2::date, $3::date, 'maintenance', 'Bảo trì tầng 2'`, [ids, MON, WED],
+       SELECT unnest($1::int[]), $2::date, $3::date, 'maintenance', 'Bảo trì ban công'`, [ids, MON, WED],
     );
-    const res = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&includeSoldOut=true`).expect(200);
+    const res = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&includeSoldOut=true&pageSize=20`).expect(200);
     const last = res.body.data[res.body.data.length - 1];
-    expect(last).toMatchObject({ slug: 'studio-gach-bong', availability: { soldOut: true, availableRooms: 0 } });
-    expect(res.body.meta).toMatchObject({ matchedRoomTypes: 6, availableRoomTypes: 5 });
+    expect(last).toMatchObject({ slug: 'dong-khoi-balcony-double', availability: { soldOut: true, availableRooms: 0 } });
+    expect(res.body.meta).toMatchObject({ matchedRoomTypes: 10, availableRoomTypes: 9 });
 
-    const hidden = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}`).expect(200);
-    expect(hidden.body.data.map((r) => r.slug)).not.toContain('studio-gach-bong');
+    const hidden = await request(app).get(`/api/room-types?checkin=${MON}&checkout=${WED}&pageSize=20`).expect(200);
+    expect(hidden.body.data.map((r) => r.slug)).not.toContain('dong-khoi-balcony-double');
   });
 
   test.each([
@@ -132,43 +132,48 @@ describe('MB01-88 – Lọc phòng nâng cao (FR02.04)', () => {
 
   test('view sông', async () => {
     const res = await request(app).get('/api/room-types?view=song').expect(200);
-    expect(slugs(res).sort()).toEqual(['junior-suite-indochine', 'moc-lam-suite']);
+    expect(slugs(res)).toEqual(['saigon-balcony-double', 'saigon-balcony-twin']);
   });
 
   test('bồn tắm lộ thiên và bồn tắm bất kỳ', async () => {
-    expect(slugs(await request(app).get('/api/room-types?bathtub=lo-thien'))).toEqual(['moc-lam-suite']);
-    expect(slugs(await request(app).get('/api/room-types?bathtub=true'))).toHaveLength(3);
+    expect(slugs(await request(app).get('/api/room-types?bathtub=lo-thien'))).toEqual([]);
+    const any = await request(app).get('/api/room-types?bathtub=true');
+    expect(any.body.meta.total).toBe(10); // mọi phòng có bồn tắm sục
   });
 
   test('ban công + giường King', async () => {
     const res = await request(app).get('/api/room-types?balcony=true&bed=king').expect(200);
-    expect(slugs(res)).toEqual(['deluxe-balcony', 'junior-suite-indochine', 'moc-lam-suite']);
+    expect(slugs(res)).toEqual(
+      ['verdant-calm-balcony-double', 'serene-corner-balcony-double', 'saigon-signature-balcony', 'moc-lam-suite'],
+    );
   });
 
   test('tiện nghi: phải có đủ mọi tiện nghi đã chọn', async () => {
-    const res = await request(app).get('/api/room-types?amenities=may-pha-ca-phe,ao-choang').expect(200);
-    expect(slugs(res)).toEqual(['premier-city-view', 'junior-suite-indochine', 'moc-lam-suite']);
+    const res = await request(app).get('/api/room-types?amenities=ban-lam-viec,ao-choang').expect(200);
+    expect(slugs(res)).toEqual(['saigon-signature-balcony', 'moc-lam-suite']);
     await request(app).get('/api/room-types?amenities=ho-boi').expect(400);
   });
 
   test('khoảng giá theo giá/đêm thực tế và sắp xếp diện tích', async () => {
-    const res = await request(app).get('/api/room-types?minPrice=2000000&maxPrice=3500000&sort=area_desc').expect(200);
-    expect(slugs(res)).toEqual(['premier-city-view', 'deluxe-balcony', 'deluxe-lantern']);
+    const res = await request(app).get('/api/room-types?minPrice=1900000&maxPrice=2300000&sort=area_desc').expect(200);
+    expect(slugs(res)).toEqual(
+      ['verdant-calm-balcony-double', 'dong-khoi-balcony-twin', 'saigon-balcony-double', 'saigon-balcony-twin'],
+    );
   });
 
   test('kết hợp lọc với tìm theo ngày', async () => {
     const res = await request(app)
       .get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=2&view=song&balcony=true&sort=price_desc`)
       .expect(200);
-    expect(slugs(res)).toEqual(['moc-lam-suite', 'junior-suite-indochine']);
-    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 2, total: 5800000 * 2 });
+    expect(slugs(res)).toEqual(['saigon-balcony-twin', 'saigon-balcony-double']);
+    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 5, total: 2200000 * 2 });
   });
 
   test('GET /api/room-types/filters trả dữ liệu dựng bộ lọc', async () => {
     const res = await request(app).get('/api/room-types/filters').expect(200);
     expect(res.body.data.views.map((v) => v.code)).toEqual(['song', 'pho', 'noi-khu', 'san-thuong']);
     expect(res.body.data.amenities).toHaveLength(12);
-    expect(res.body.data.priceRange).toEqual({ min: 1600000, max: 5800000 });
+    expect(res.body.data.priceRange).toEqual({ min: 1800000, max: 5000000 });
   });
 
   test('chặn SQL Injection qua tham số lọc', async () => {

@@ -1,16 +1,66 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap');
 @import 'tailwindcss';
 
-/* Design token theo tài liệu Figma: rêu, đồng thau, kem */
+/* Design token theo Style Guide Figma (đặc tả mục 3.1–3.3) */
 @theme {
   --color-moss-900: #23322d;
+  --color-moss-700: #3e5a50;
   --color-brass-500: #b08d57;
   --color-brass-700: #8f6f3f;
+  --color-brass-800: #75592f;
+  --color-terracotta: #a65e3f;
   --color-cream: #f6f1e7;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Be Vietnam Pro', Arial, sans-serif;
+  --color-ivory: #fffdf8;
+  --color-line: #e2dccf;
+  --color-ink: #1e1e1c;
+  --color-ink-2: #5c5a55;
+  --color-disabled: #b9b4aa;
+  --color-success: #2e7d5b;
+  --color-warning: #b7791f;
+  --color-error: #b3261e;
+  --color-info: #2f5d8a;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), Arial, sans-serif;
+  --shadow-1: 0 2px 8px rgba(35, 50, 45, 0.08);
+  --shadow-2: 0 8px 24px rgba(35, 50, 45, 0.12);
+  --shadow-3: 0 16px 48px rgba(35, 50, 45, 0.18);
 }
 
 body {
-  @apply bg-cream text-moss-900 font-sans;
+  @apply bg-ivory text-ink font-sans antialiased;
+}
+
+/* Nhãn số section: "01 / CÂU CHUYỆN" */
+@utility eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.12em] text-brass-800 md:text-[13px];
+}
+
+/* Nút theo component Button (Figma): cao 48/52 px, chữ 15 px SemiBold */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded px-7 text-[15px] font-semibold tracking-wide transition-colors duration-200 md:min-h-13;
+}
+@utility btn-primary {
+  @apply btn bg-brass-700 text-white hover:bg-brass-800 active:bg-brass-800 disabled:bg-disabled;
+}
+@utility btn-secondary {
+  @apply btn border border-moss-900 text-moss-900 hover:bg-cream disabled:border-disabled disabled:text-disabled;
+}
+@utility btn-ghost {
+  @apply inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold text-moss-900 hover:text-brass-800;
+}
+
+/* Input/Text: viền neutral/line, focus viền rêu + shadow-1 */
+@utility field {
+  @apply mt-1 block min-h-12 w-full rounded border border-line bg-ivory px-4 text-base text-ink outline-none transition focus:border-moss-900 focus:shadow-[var(--shadow-1)] aria-invalid:border-error;
+}
+@utility label {
+  @apply block text-sm font-medium text-ink;
+}
+
+/* Thẻ nâng 4 px khi rê chuột (đặc tả 3.4) */
+@utility lift {
+  @apply transition duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-1)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift { transition: none; transform: none; }
 }

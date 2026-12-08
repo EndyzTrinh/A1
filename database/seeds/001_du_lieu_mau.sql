@@ -1,6 +1,9 @@
--- Dữ liệu mẫu cho môi trường dev/test. Hạng phòng lấy theo tài liệu Figma
--- (6 hạng phòng mẫu, thương hiệu tạm "Mộc Lam Boutique Hotel"); giá, số phòng,
--- hướng nhìn là GIẢ ĐỊNH, thay bằng dữ liệu thật ở MB01-82.
+-- Dữ liệu cho môi trường dev/test/demo.
+-- MB01-82 (cập nhật 08/12/2026 theo quyết định của PM Trịnh Hữu Nam):
+-- Khách sạn: Mộc Lam Boutique Hotel. 10 hạng phòng, 50 phòng thực tế, tầng 2 – 8.
+-- Giá cơ bản (mùa Thấp điểm, gói Linh hoạt) bình quân theo số phòng ≈ 2.508.000 đ/đêm,
+-- khớp giả định GĐ4 của báo cáo (50 phòng × 2.500.000 đ/đêm).
+-- Toàn bộ số liệu là GIẢ ĐỊNH của nhóm (gđ), PO/BA Nguyễn Tài Vinh duyệt.
 
 -- Vai trò (BR05)
 INSERT INTO roles (code, name, is_staff) VALUES
@@ -33,65 +36,84 @@ SELECT r.id, p.id FROM roles r JOIN permissions p ON
                                           'calendar.manage', 'inbox.manage', 'permissions.view')) OR
   (r.code = 'admin'        AND p.code NOT IN ('bookings.own', 'favorites.manage'));
 
--- 12 tiện nghi theo Figma P04
+-- 12 tiện nghi (Figma P04)
 INSERT INTO amenities (code, name_vi, name_en, icon, sort_order) VALUES
-  ('wifi',            'Wi-Fi tốc độ cao',      'High-speed Wi-Fi',     'wifi',        1),
-  ('dieu-hoa',        'Điều hòa',              'Air conditioning',     'snowflake',   2),
-  ('tv',              'TV 50"',                '50" TV',               'tv',          3),
-  ('minibar',         'Minibar',               'Minibar',              'wine',        4),
-  ('may-pha-ca-phe',  'Máy pha cà phê',        'Coffee machine',       'coffee',      5),
-  ('ket-sat',         'Két sắt',               'In-room safe',         'lock',        6),
-  ('ao-choang',       'Áo choàng tắm',         'Bathrobe',             'shirt',       7),
-  ('may-say-toc',     'Máy sấy tóc',           'Hair dryer',           'wind',        8),
-  ('ban-lam-viec',    'Bàn làm việc',          'Work desk',            'desk',        9),
-  ('voi-sen-mua',     'Vòi sen mưa',           'Rain shower',          'shower',     10),
-  ('do-ve-sinh-huu-co','Đồ vệ sinh hữu cơ',    'Organic toiletries',   'leaf',       11),
-  ('rem-can-sang',    'Rèm cản sáng',          'Blackout curtains',    'moon',       12);
+  ('wifi',            'Wi-Fi miễn phí',                 'Free Wi-Fi',                 'wifi',        1),
+  ('dieu-hoa',        'Điều hòa',                       'Air conditioning',           'snowflake',   2),
+  ('tv',              'TV LED 40" truyền hình cáp',     '40" LED TV with cable',      'tv',          3),
+  ('minibar',         'Minibar',                        'Minibar',                    'wine',        4),
+  ('may-pha-ca-phe',  'Ấm đun, trà và cà phê miễn phí', 'Kettle, free tea & coffee',  'coffee',      5),
+  ('ket-sat',         'Két sắt vừa laptop',             'Laptop-size safe',           'lock',        6),
+  ('ao-choang',       'Áo choàng tắm, dép đi trong phòng', 'Bathrobes and slippers',  'shirt',       7),
+  ('may-say-toc',     'Máy sấy tóc',                    'Hair dryer',                 'wind',        8),
+  ('ban-lam-viec',    'Bàn làm việc',                   'Work desk',                  'desk',        9),
+  ('voi-sen-mua',     'Bồn tắm sục và vòi sen riêng',   'Jetted tub and separate shower', 'shower', 10),
+  ('do-ve-sinh-huu-co','Đồ vệ sinh cao cấp',            'Designer toiletries',        'leaf',       11),
+  ('rem-can-sang',    'Rèm cản sáng, phòng cách âm',    'Blackout drapes, soundproofed', 'moon',    12);
 
+-- 10 hạng phòng. Cột: diện tích, giường, người lớn, trẻ em, hướng nhìn, ban công, bồn tắm, giá/đêm (gđ)
 INSERT INTO room_types (slug, name_vi, name_en, short_description, area_m2, bed_type, max_adults, max_children,
                         view_type, has_balcony, bathtub_type, base_price, weekend_surcharge_pct, images, popularity, sort_order)
 VALUES
-  ('studio-gach-bong', 'Studio Gạch Bông', 'Patterned Tile Studio',
-   'Căn studio ấm cúng lát gạch bông thủ công, nhìn ra giếng trời nội khu.',
-   22, 'queen', 2, 0, 'noi-khu', FALSE, NULL, 1600000, 10,
-   '["/images/rooms/studio-gach-bong-01.jpg"]', 40, 1),
-  ('deluxe-lantern', 'Deluxe Lantern', 'Deluxe Lantern',
-   'Đèn lồng Hội An, sàn gỗ và gạch bông thủ công, cửa sổ hướng phố.',
-   28, 'king', 2, 1, 'pho', FALSE, NULL, 2200000, 10,
-   '["/images/rooms/deluxe-lantern-01.jpg"]', 90, 2),
-  ('deluxe-balcony', 'Deluxe Balcony', 'Deluxe Balcony',
-   'Ban công riêng với ghế mây, đón nắng sớm trên phố Đồng Khởi.',
-   30, 'king', 2, 1, 'pho', TRUE, NULL, 2600000, 10,
-   '["/images/rooms/deluxe-balcony-01.jpg"]', 75, 3),
-  ('premier-city-view', 'Premier City View', 'Premier City View',
-   'Hai giường đơn, cửa kính lớn nhìn toàn cảnh thành phố, bồn tắm trong phòng.',
-   32, 'twin', 2, 1, 'pho', FALSE, 'trong-nha', 3100000, 10,
-   '["/images/rooms/premier-city-view-01.jpg"]', 60, 4),
-  ('junior-suite-indochine', 'Junior Suite Indochine', 'Junior Suite Indochine',
-   'Phòng khách riêng phong cách Đông Dương, ban công nhìn sông Sài Gòn.',
-   40, 'king', 3, 1, 'song', TRUE, 'trong-nha', 4200000, 10,
-   '["/images/rooms/junior-suite-indochine-01.jpg"]', 55, 5),
-  ('moc-lam-suite', 'Mộc Lam Suite', 'Moc Lam Suite',
-   'Suite tầng thượng với bồn tắm lộ thiên ngoài ban công, nhìn thẳng ra sông.',
-   55, 'king', 3, 2, 'song', TRUE, 'lo-thien', 5800000, 10,
-   '["/images/rooms/moc-lam-suite-01.jpg"]', 50, 6);
+  ('dong-khoi-balcony-double', 'Phòng Đôi Ban Công Đồng Khởi', 'Dong Khoi Balcony Double Room',
+   'Giường Queen, ban công nhìn xuống phố Đồng Khởi, bồn tắm sục và vòi sen riêng.',
+   40, 'queen', 2, 1, 'pho', TRUE, 'trong-nha', 1800000, 10,               -- hướng phố: gđ
+   '["/images/rooms/dong-khoi-balcony-double-01.jpg"]', 80, 1),
+  ('dong-khoi-balcony-twin', 'Phòng Hai Giường Ban Công Đồng Khởi', 'Dong Khoi Balcony Twin Room',
+   'Hai giường đơn, ban công hướng phố Đồng Khởi, hợp với bạn bè hoặc đồng nghiệp.',
+   40, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 1900000, 10,               -- hướng phố: gđ
+   '["/images/rooms/dong-khoi-balcony-twin-01.jpg"]', 60, 2),
+  ('saigon-balcony-double', 'Phòng Đôi Ban Công Sài Gòn', 'Saigon Balcony Double Room',
+   'Giường Queen, ban công phủ cây xanh hướng về sông Sài Gòn.',
+   40, 'queen', 2, 1, 'song', TRUE, 'trong-nha', 2100000, 10,             -- view sông: gđ
+   '["/images/rooms/saigon-balcony-double-01.jpg"]', 85, 3),
+  ('saigon-balcony-twin', 'Phòng Hai Giường Ban Công Sài Gòn', 'Saigon Balcony Twin Room',
+   'Hai giường đơn, ban công hướng sông Sài Gòn, bồn tắm sục.',
+   40, 'twin', 2, 1, 'song', TRUE, 'trong-nha', 2200000, 10,              -- view sông: gđ
+   '["/images/rooms/saigon-balcony-twin-01.jpg"]', 55, 4),
+  ('verdant-calm-balcony-double', 'Phòng Đôi Ban Công Verdant Calm', 'Verdant Calm Balcony Double Room',
+   'Giường King, ban công ngập cây xanh nhìn ra thành phố, dành riêng cho 2 người.',
+   42, 'king', 2, 0, 'pho', TRUE, 'trong-nha', 2300000, 10,
+   '["/images/rooms/verdant-calm-balcony-double-01.jpg"]', 70, 5),
+  ('serene-corner-balcony-double', 'Phòng Đôi Góc Ban Công Serene', 'Serene Corner Balcony Double Room',
+   'Phòng góc hai mặt kính, giường King, ban công nhìn toàn cảnh thành phố.',
+   46, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 2600000, 10,
+   '["/images/rooms/serene-corner-balcony-double-01.jpg"]', 75, 6),
+  ('serene-corner-balcony-twin', 'Phòng Hai Giường Góc Ban Công Serene', 'Serene Corner Balcony Twin Room',
+   'Phòng góc rộng với hai giường đơn và ban công nhìn thành phố.',
+   46, 'twin', 2, 1, 'pho', TRUE, 'trong-nha', 2700000, 10,
+   '["/images/rooms/serene-corner-balcony-twin-01.jpg"]', 45, 7),
+  ('saigon-signature-balcony', 'Phòng Saigon Signature Ban Công', 'Saigon Signature Balcony',
+   'Hạng phòng đặc trưng 50 m², giường King, ban công lớn và góc làm việc riêng.',
+   50, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 3100000, 10,
+   '["/images/rooms/saigon-signature-balcony-01.jpg"]', 65, 8),
+  ('family-two-double', 'Phòng Gia Đình Hai Giường Đôi', 'Double Room with Two Double Beds',
+   'Hai giường đôi cho gia đình hoặc nhóm 4 người, cửa sổ nhìn vào sân trong.',
+   48, 'queen', 4, 0, 'noi-khu', FALSE, 'trong-nha', 3300000, 10,         -- diện tích, hướng, ban công: gđ
+   '["/images/rooms/family-two-double-01.jpg"]', 40, 9),
+  ('moc-lam-suite', 'Mộc Lam Suite Ban Công', 'Moc Lam Suite with Balcony',
+   'Suite 70 m² có phòng khách riêng, giường King và ban công nhìn thành phố.',
+   70, 'king', 2, 1, 'pho', TRUE, 'trong-nha', 5000000, 10,
+   '["/images/rooms/moc-lam-suite-01.jpg"]', 50, 10);
 
--- Tiện nghi theo hạng phòng: 4 tiện nghi cơ bản cho mọi hạng, hạng cao có thêm
+-- Tiện nghi theo hạng phòng: 11 tiện nghi chung cho mọi phòng;
+-- bàn làm việc chỉ gán cho Signature và Suite (gđ)
 INSERT INTO room_type_amenities (room_type_id, amenity_id)
 SELECT rt.id, a.id FROM room_types rt JOIN amenities a ON
-  a.code IN ('wifi', 'dieu-hoa', 'tv', 'voi-sen-mua', 'do-ve-sinh-huu-co', 'rem-can-sang')
-  OR (rt.slug <> 'studio-gach-bong' AND a.code IN ('minibar', 'ket-sat', 'may-say-toc'))
-  OR (rt.slug IN ('premier-city-view', 'junior-suite-indochine', 'moc-lam-suite')
-      AND a.code IN ('may-pha-ca-phe', 'ao-choang', 'ban-lam-viec'))
-  OR (rt.slug = 'deluxe-balcony' AND a.code = 'may-pha-ca-phe');
+  a.code <> 'ban-lam-viec'
+  OR rt.slug IN ('saigon-signature-balcony', 'moc-lam-suite');
 
--- Phòng vật lý (số phòng giả định)
+-- Phòng vật lý: 50 phòng, tầng 2 – 8, mỗi tầng tối đa 8 phòng; phân bổ theo hạng là gđ
 INSERT INTO rooms (room_type_id, room_number, floor)
 SELECT rt.id, v.room_number, v.floor FROM (VALUES
-  ('studio-gach-bong', '201', 2), ('studio-gach-bong', '202', 2), ('studio-gach-bong', '203', 2), ('studio-gach-bong', '204', 2),
-  ('deluxe-lantern', '301', 3), ('deluxe-lantern', '302', 3), ('deluxe-lantern', '303', 3), ('deluxe-lantern', '304', 3), ('deluxe-lantern', '305', 3),
-  ('deluxe-balcony', '401', 4), ('deluxe-balcony', '402', 4), ('deluxe-balcony', '403', 4), ('deluxe-balcony', '404', 4),
-  ('premier-city-view', '501', 5), ('premier-city-view', '502', 5), ('premier-city-view', '503', 5), ('premier-city-view', '504', 5),
-  ('junior-suite-indochine', '601', 6), ('junior-suite-indochine', '602', 6), ('junior-suite-indochine', '603', 6),
-  ('moc-lam-suite', '701', 7), ('moc-lam-suite', '702', 7)
+  ('dong-khoi-balcony-double', '201', 2), ('dong-khoi-balcony-double', '202', 2), ('dong-khoi-balcony-double', '203', 2), ('dong-khoi-balcony-double', '204', 2), ('dong-khoi-balcony-double', '205', 2), ('dong-khoi-balcony-double', '206', 2), ('dong-khoi-balcony-double', '207', 2),
+  ('dong-khoi-balcony-twin', '208', 2), ('dong-khoi-balcony-twin', '301', 3), ('dong-khoi-balcony-twin', '302', 3), ('dong-khoi-balcony-twin', '303', 3), ('dong-khoi-balcony-twin', '304', 3), ('dong-khoi-balcony-twin', '305', 3),
+  ('saigon-balcony-double', '306', 3), ('saigon-balcony-double', '307', 3), ('saigon-balcony-double', '308', 3), ('saigon-balcony-double', '401', 4), ('saigon-balcony-double', '402', 4), ('saigon-balcony-double', '403', 4), ('saigon-balcony-double', '404', 4),
+  ('saigon-balcony-twin', '405', 4), ('saigon-balcony-twin', '406', 4), ('saigon-balcony-twin', '407', 4), ('saigon-balcony-twin', '408', 4), ('saigon-balcony-twin', '501', 5),
+  ('verdant-calm-balcony-double', '502', 5), ('verdant-calm-balcony-double', '503', 5), ('verdant-calm-balcony-double', '504', 5), ('verdant-calm-balcony-double', '505', 5), ('verdant-calm-balcony-double', '506', 5),
+  ('serene-corner-balcony-double', '507', 5), ('serene-corner-balcony-double', '508', 5), ('serene-corner-balcony-double', '601', 6), ('serene-corner-balcony-double', '602', 6), ('serene-corner-balcony-double', '603', 6),
+  ('serene-corner-balcony-twin', '604', 6), ('serene-corner-balcony-twin', '605', 6), ('serene-corner-balcony-twin', '606', 6), ('serene-corner-balcony-twin', '607', 6),
+  ('saigon-signature-balcony', '608', 6), ('saigon-signature-balcony', '701', 7), ('saigon-signature-balcony', '702', 7), ('saigon-signature-balcony', '703', 7), ('saigon-signature-balcony', '704', 7),
+  ('family-two-double', '705', 7), ('family-two-double', '706', 7), ('family-two-double', '707', 7),
+  ('moc-lam-suite', '708', 7), ('moc-lam-suite', '801', 8), ('moc-lam-suite', '802', 8)
 ) AS v(slug, room_number, floor) JOIN room_types rt ON rt.slug = v.slug;
