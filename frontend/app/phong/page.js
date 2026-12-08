@@ -101,7 +101,9 @@ function RoomCard({ room, stay }) {
             <p className="text-xl font-semibold text-brass-800">
               {a ? formatVnd(a.averagePerNight) : `Từ ${formatVnd(room.priceFrom)}`}<span className="text-sm font-normal text-ink-2">/đêm</span>
             </p>
-            {a && <p className="text-xs text-ink-2">Tổng {a.nights} đêm: {formatVnd(a.total)} · chưa gồm VAT</p>}
+            <p className="text-xs text-ink-2">
+              {a ? `Tổng ${a.nights} đêm: ${formatVnd(a.total)} · chưa gồm phí dịch vụ 5% và VAT 10%` : 'Chưa gồm phí dịch vụ 5% và VAT 10%'}
+            </p>
             {a && (a.soldOut
               ? <p className="mt-1 text-xs font-semibold text-error">Hết phòng ngày này</p>
               : a.availableRooms <= 3 && <p className="mt-1 text-xs font-semibold text-terracotta">Chỉ còn {a.availableRooms} phòng</p>)}
