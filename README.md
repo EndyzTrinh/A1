@@ -1,6 +1,6 @@
 # Website đặt phòng trực tiếp khách sạn boutique tích hợp chatbot AI
 
-Đồ án môn Quản lý Dự án Công nghệ Thông tin (HUTECH), **Nhóm 8 – SCD**. Khách hàng khảo sát: khách sạn boutique The Myst Dong Khoi.
+Đồ án môn Quản lý Dự án Công nghệ Thông tin (HUTECH), **Nhóm 8 – SCD**. Khách hàng khảo sát: khách sạn Mộc Lam Boutique Hotel (Quận 1, TP.HCM).
 
 - Thời gian: 16/11/2026 – 10/01/2027, 8 Sprint × 1 tuần, 1.120 giờ công
 - Quản lý công việc: [Jira – project MB01](https://trinhhuunam594.atlassian.net/jira/software/c/projects/MB01/boards/5/backlog)
