@@ -54,6 +54,21 @@ Dán vào nút **Authorize** trên Swagger.
 - Chức năng: tìm, lọc theo vai trò và trạng thái, mời nhân viên (dev trả link kích hoạt mở trang /admin/kich-hoat), đổi vai trò Lễ tân ↔ Quản trị viên, khóa / mở khóa, tạo link đặt lại mật khẩu, xem ma trận quyền.
 - Khi MB01-83 xong, trang đăng nhập lưu token vào sessionStorage khóa `moclam.accessToken` (xem frontend/lib/clientApi.js) là trang A10 dùng được ngay.
 
+## Giao diện khách hàng (Sprint 3: MB01-36, 37, 38, 90)
+
+| Đường dẫn | Màn hình Figma | API dùng |
+|---|---|---|
+| `/` | P01 Trang chủ | `GET /api/room-types?sort=popular` (3 hạng nổi bật) |
+| `/phong` | P03 Phòng nghỉ, tìm phòng, bộ lọc | `GET /api/room-types`, `GET /api/room-types/filters` |
+| `/phong/<slug>` | P04 Chi tiết hạng phòng, giá từng đêm | `GET /api/room-types/:slug` |
+| `/dang-nhap`, `/dang-ky`, `/quen-mat-khau` | P14 | `POST /api/auth/login`, `/register`, `/forgot-password` (MB01-83, **chưa có**), `/reset-password` (đã có) |
+| `/tai-khoan` | P15 (phần Hồ sơ) | `GET /api/auth/me` (MB01-83, chưa có) |
+
+- Khi API MB01-83 chưa có, form đăng nhập/đăng ký báo "cần API đăng nhập (MB01-83)". Nếu backend đặt tên endpoint khác, sửa `frontend/lib/auth.js` (`AUTH_ENDPOINTS`). Đăng nhập thành công cần trả `data.accessToken`; token lưu vào sessionStorage khóa `moclam.accessToken`, trang A10 dùng chung.
+- Ảnh hạng phòng (`/images/rooms/*.jpg` trong dữ liệu mẫu) chưa có, giao diện tự dùng ảnh mẫu `public/images/site/room.jpg`. Ảnh trong `public/images/site/` lấy từ file Figma, là ảnh AI minh họa, cần thay bằng ảnh thật của khách sạn.
+- Mobile (MB01-90): menu toàn màn hình, thanh "Gọi | Đặt phòng" cố định đáy, bộ lọc mở toàn màn hình, thanh giá cố định đáy ở trang chi tiết, vùng chạm ≥ 44 px. Đã kiểm tra ở 375 px và 1440 px (không tràn ngang).
+- Nút "Đặt ngay" đang tắt cho tới khi có API giữ phòng và đặt phòng (Sprint 4).
+
 ## Chạy test
 
 ```bash
