@@ -12,15 +12,15 @@ Phương pháp: rà soát theo heuristic (Nielsen) trên prototype, đặc tả 
 | 2 | P03 | Có trạng thái không có kết quả, đang tải, chưa chọn ngày; hạng hết phòng làm mờ, gợi ý ngày khác hoặc đặt nhiều phòng. Bộ lọc hướng nhìn có "Hướng sông" trên web và Figma (desktop + bottom sheet mobile). | Giữ nguyên. | Đạt |
 | 3 | P03, P04 | Giá hiển thị theo đêm; phí dịch vụ và thuế chỉ ghi chú nhỏ. | Ghi rõ "chưa gồm phí dịch vụ 5% và VAT 10%" cạnh giá ở P03 để khách không bất ngờ khi thanh toán. | Đề xuất |
 | 4 | P09 – P11 | Stepper 4 bước, tóm tắt đơn luôn hiện (sticky desktop, accordion mobile), đồng hồ giữ phòng 10 phút. | Desktop đã tách 2 dòng **Phí dịch vụ 5%** và **VAT 10%**; VAT đang tính trên tạm tính. Nhóm cần chốt cách này (backend chưa có phần tính thuế). | Đề xuất |
-| 5 | P09 | Dữ liệu dịch vụ thêm có 6 mục, gồm **trả phòng muộn**; P09 desktop đã có, mobile và tablet chưa có. Hai mục nhận sớm/trả muộn cần khách sạn xác nhận. | Nhãn "Cần xác nhận" và giải thích phí (đến 14:00 miễn phí nếu có phòng; 14:00–18:00 thu 50% giá đêm; sau 18:00 tính 1 đêm). | Đề xuất |
+| 5 | P09 | Dữ liệu dịch vụ thêm có 6 mục, gồm **trả phòng muộn** (đã bổ sung đủ trên Figma desktop, mobile và tablet). Hai mục nhận sớm/trả muộn cần khách sạn xác nhận. | Nhãn "Cần xác nhận" và giải thích phí (đến 14:00 miễn phí nếu có phòng; 14:00–18:00 thu 50% giá đêm; sau 18:00 tính 1 đêm). | Đề xuất |
 | 6 | P10 | Đặt không cần tài khoản; mã ưu đãi nhập được ở thanh tìm phòng và tóm tắt đơn. | Tự điền mã đã nhập ở P01 vào P10. | Đề xuất |
 | 7 | F6 hết giờ | Modal hết giờ đưa khách về P03. | Giữ thông tin khách đã nhập khi đặt lại cùng phòng. | Đề xuất |
 | 8 | P12 | Có mã đơn, QR, thêm vào lịch, gợi ý dịch vụ; trang thất bại có nút thử lại và liên hệ lễ tân. | Giữ nguyên. | Đạt |
 | 9 | F2 chatbot | Room card trong chat có "Đặt ngay" dẫn thẳng tới P09; chuyển lễ tân khi AI không trả lời được. | Giữ nguyên. | Đạt |
 | 10 | Toàn luồng | Vùng chạm mobile ≥ 44 px, tương phản chữ đạt WCAG 4,5:1, đã kiểm tra trên code ở 375 px. | Kiểm tra lại trên điện thoại thật. | Đạt |
-| 11 | Số liệu | Desktop P09–P12: 4.410.000 + phí 220.500 + VAT 441.000 = **5.071.500 ₫**. P10 trạng thái hết giờ, mobile và tablet vẫn ghi 4.983.300 ₫ (VAT 8% cũ); đặc tả ghi 4.840.000 ₫. | Đồng bộ mọi màn về 5.071.500 ₫ (hoặc 5.093.550 ₫ nếu VAT tính cả phí dịch vụ) và sửa đặc tả. | Mở |
+| 11 | Số liệu | Figma P09–P12 (desktop, mobile, tablet và P10 trạng thái hết giờ) đã đồng bộ: 4.410.000 + phí 220.500 + VAT 441.000 = **5.071.500 ₫**. Đặc tả hiện vẫn ghi 4.840.000 ₫. | Sửa đặc tả về 5.071.500 ₫ (hoặc 5.093.550 ₫ nếu nhóm chốt VAT tính cả phí dịch vụ). | Đạt |
 
-Tổng kết: 6 đạt · 4 đề xuất · 1 vấn đề mở. Soát Figma ngày 09/12/2026.
+Tổng kết: 7 đạt · 4 đề xuất · 0 vấn đề mở. Soát Figma ngày 09/12/2026.
 
 ## Kịch bản thử với người dùng (gợi ý)
 
