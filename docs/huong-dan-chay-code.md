@@ -135,3 +135,12 @@ Ví dụ tìm phòng: `GET /api/room-types?checkin=2026-12-21&checkout=2026-12-2
 - Lời mời nhân viên hiệu lực 72 giờ. Chưa gửi email (MB01-117); ngoài production API trả link để test.
 - Admin không tự khóa, tự đổi vai trò của mình (để luôn còn ít nhất một Quản trị viên). Tài khoản Khách không nâng lên nhân viên được.
 - Mặc định 2 người lớn khi có chọn ngày mà không truyền số khách (theo Figma "2 khách").
+
+## Ghi log và nhật ký thao tác (MB01-87)
+
+- Mỗi request được ghi 1 dòng log JSON (thời gian, phương thức, đường dẫn, mã trạng thái, thời gian xử lý, người dùng, IP) và có mã `X-Request-Id` trong header trả về. Lỗi 500 trả kèm `error.requestId` để tra log.
+- Cấu hình trong `.env`: `LOG_LEVEL` (debug, info, warn, error, silent) và `LOG_FILE` (vd `logs/app.log`; bỏ trống thì chỉ in ra màn hình). Thư mục `logs/` không đưa lên Git.
+- Xem nhanh lỗi: `grep '"level":"error"' backend/logs/app.log` (hoặc dùng `jq`).
+- Thao tác quản trị (mời nhân viên, đổi vai trò, khóa/mở khóa, đặt lại mật khẩu) được ghi vào bảng `audit_logs`. Quản trị viên xem qua `GET /api/admin/audit-logs` (Swagger, nhóm "Nhật ký thao tác").
+- Khi thêm API quản trị mới (bảng giá, mã ưu đãi, đơn đặt phòng...), gọi `audit.record(req, { action, entity, entityId, before, after })` sau khi thao tác thành công.
+- Sau khi kéo code mới: `npm run db:migrate` để tạo bảng `audit_logs` (migration 003).

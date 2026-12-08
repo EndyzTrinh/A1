@@ -1,6 +1,16 @@
 const app = require('./app');
 const config = require('./config');
+const logger = require('./utils/logger');
 
 app.listen(config.port, () => {
-  console.log(`API chạy tại http://localhost:${config.port}/api  (Swagger: /api/docs)`);
+  logger.info('server_started', { port: config.port, env: config.env, docs: `http://localhost:${config.port}/api/docs` });
+});
+
+// MB01-87: ghi lại lỗi không bắt được trước khi tiến trình dừng
+process.on('unhandledRejection', (reason) => {
+  logger.error('unhandled_rejection', { err: reason instanceof Error ? reason : new Error(String(reason)) });
+});
+process.on('uncaughtException', (err) => {
+  logger.error('uncaught_exception', { err });
+  process.exit(1);
 });

@@ -14,3 +14,7 @@ coverage/
 .idea/
 __pycache__/
 *.pyc
+
+# Log ứng dụng (MB01-87)
+logs/
+*.log
