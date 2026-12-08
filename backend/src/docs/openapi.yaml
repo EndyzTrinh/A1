@@ -12,8 +12,29 @@ tags:
     description: MB01-85 (danh mục, tìm phòng trống) và MB01-88 (lọc nâng cao)
   - name: Quản trị người dùng
     description: MB01-86 (màn hình A10)
+  - name: Nhật ký thao tác
+    description: MB01-87 (audit_logs, PF04.3). Mỗi response có header X-Request-Id; lỗi 500 trả kèm error.requestId để tra log.
   - name: Xác thực
 paths:
+  /api/admin/audit-logs:
+    get:
+      tags: [Nhật ký thao tác]
+      summary: Nhật ký thao tác quản trị, mới nhất trước (quyền audit.view – chỉ Quản trị viên)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: action, in: query, description: 'vd users.invite, users.change_role, users.lock, users.unlock, users.reset_password', schema: { type: string } }
+        - { name: entity, in: query, schema: { type: string, example: user } }
+        - { name: entityId, in: query, schema: { type: string } }
+        - { name: actorId, in: query, schema: { type: integer } }
+        - { name: from, in: query, description: Từ ngày (YYYY-MM-DD), schema: { type: string, format: date } }
+        - { name: to, in: query, description: Đến hết ngày (YYYY-MM-DD), schema: { type: string, format: date } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        '200': { description: 'OK: { data: [{ id, action, entity, entityId, before, after, ip, requestId, createdAt, actorId, actorName, actorEmail }], meta }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
   /api/room-types:
     get:
       tags: [Hạng phòng]
