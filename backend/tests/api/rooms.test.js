@@ -12,7 +12,7 @@ describe('MB01-85 – Danh mục hạng phòng', () => {
   test('GET /api/room-types trả 10 hạng phòng (MB01-82), giá "từ", sắp xếp giá tăng dần', async () => {
     const res = await request(app).get('/api/room-types').expect(200);
     expect(res.body.meta.total).toBe(10);
-    expect(res.body.data[0]).toMatchObject({ slug: 'dong-khoi-balcony-double', priceFrom: 3200000, availability: null });
+    expect(res.body.data[0]).toMatchObject({ slug: 'dong-khoi-balcony-double', priceFrom: 1800000, availability: null });
     const prices = res.body.data.map((r) => r.pricePerNight);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
@@ -33,8 +33,8 @@ describe('MB01-85 – Danh mục hạng phòng', () => {
     expect(res.body.data).toMatchObject({
       name: 'Phòng Đôi Ban Công Sài Gòn',
       capacity: { adults: 2, children: 1 },
-      totalRooms: 14,
-      availability: { availableRooms: 14, nights: 2, total: 6800000, soldOut: false },
+      totalRooms: 7,
+      availability: { availableRooms: 7, nights: 2, total: 4200000, soldOut: false },
     });
     expect(res.body.data.amenities.length).toBeGreaterThan(0);
   });
@@ -83,7 +83,7 @@ describe('MB01-85 – Tìm phòng theo ngày và số khách (FR03.01, BR06, BR0
     );
 
     const res = await request(app).get(`/api/room-types/saigon-balcony-double?checkin=${MON}&checkout=${WED}`).expect(200);
-    expect(res.body.data.availability.availableRooms).toBe(12); // 14 - r1 (đã xác nhận) - r3 (bảo trì)
+    expect(res.body.data.availability.availableRooms).toBe(5); // 7 - r1 (đã xác nhận) - r3 (bảo trì)
   });
 
   test('khóa giữ phòng còn hạn (10 phút) cũng chặn', async () => {
@@ -144,18 +144,18 @@ describe('MB01-88 – Lọc phòng nâng cao (FR02.04)', () => {
   test('ban công + giường King', async () => {
     const res = await request(app).get('/api/room-types?balcony=true&bed=king').expect(200);
     expect(slugs(res)).toEqual(
-      ['verdant-calm-balcony-double', 'serene-corner-balcony-double', 'saigon-signature-balcony', 'the-myst-suite'],
+      ['verdant-calm-balcony-double', 'serene-corner-balcony-double', 'saigon-signature-balcony', 'moc-lam-suite'],
     );
   });
 
   test('tiện nghi: phải có đủ mọi tiện nghi đã chọn', async () => {
     const res = await request(app).get('/api/room-types?amenities=ban-lam-viec,ao-choang').expect(200);
-    expect(slugs(res)).toEqual(['saigon-signature-balcony', 'the-myst-suite']);
+    expect(slugs(res)).toEqual(['saigon-signature-balcony', 'moc-lam-suite']);
     await request(app).get('/api/room-types?amenities=ho-boi').expect(400);
   });
 
   test('khoảng giá theo giá/đêm thực tế và sắp xếp diện tích', async () => {
-    const res = await request(app).get('/api/room-types?minPrice=3300000&maxPrice=3600000&sort=area_desc').expect(200);
+    const res = await request(app).get('/api/room-types?minPrice=1900000&maxPrice=2300000&sort=area_desc').expect(200);
     expect(slugs(res)).toEqual(
       ['verdant-calm-balcony-double', 'dong-khoi-balcony-twin', 'saigon-balcony-double', 'saigon-balcony-twin'],
     );
@@ -166,14 +166,14 @@ describe('MB01-88 – Lọc phòng nâng cao (FR02.04)', () => {
       .get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=2&view=song&balcony=true&sort=price_desc`)
       .expect(200);
     expect(slugs(res)).toEqual(['saigon-balcony-twin', 'saigon-balcony-double']);
-    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 10, total: 3500000 * 2 });
+    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 5, total: 2200000 * 2 });
   });
 
   test('GET /api/room-types/filters trả dữ liệu dựng bộ lọc', async () => {
     const res = await request(app).get('/api/room-types/filters').expect(200);
     expect(res.body.data.views.map((v) => v.code)).toEqual(['song', 'pho', 'noi-khu', 'san-thuong']);
     expect(res.body.data.amenities).toHaveLength(12);
-    expect(res.body.data.priceRange).toEqual({ min: 3200000, max: 7500000 });
+    expect(res.body.data.priceRange).toEqual({ min: 1800000, max: 5000000 });
   });
 
   test('chặn SQL Injection qua tham số lọc', async () => {
