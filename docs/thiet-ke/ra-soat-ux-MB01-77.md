@@ -18,9 +18,9 @@ Phương pháp: rà soát theo heuristic (Nielsen) trên prototype, đặc tả 
 | 8 | P12 | Có mã đơn, QR, thêm vào lịch, gợi ý dịch vụ; trang thất bại có nút thử lại và liên hệ lễ tân. | Giữ nguyên. | Đạt |
 | 9 | F2 chatbot | Room card trong chat có "Đặt ngay" dẫn thẳng tới P09; chuyển lễ tân khi AI không trả lời được. | Giữ nguyên. | Đạt |
 | 10 | Toàn luồng | Vùng chạm mobile ≥ 44 px, tương phản chữ đạt WCAG 4,5:1, đã kiểm tra trên code ở 375 px. | Kiểm tra lại trên điện thoại thật. | Đạt |
-| 11 | Số liệu | Figma P09–P12 (desktop, mobile, tablet và P10 trạng thái hết giờ) đã đồng bộ: 4.410.000 + phí 220.500 + VAT 441.000 = **5.071.500 ₫**. Đặc tả hiện vẫn ghi 4.840.000 ₫. | Sửa đặc tả về 5.071.500 ₫ (hoặc 5.093.550 ₫ nếu nhóm chốt VAT tính cả phí dịch vụ). | Đạt |
+| 11 | Số liệu | Mobile, tablet và P10 hết giờ đã khớp **5.071.500 ₫** (4.410.000 + phí 220.500 + VAT 441.000). P10 desktop còn dòng "VAT 8%" 370.440 ₫ (tổng 5.000.940 ₫); một số component gốc còn 4.983.300 ₫; đặc tả ghi 4.840.000 ₫. | Sửa các chỗ còn lại trong Figma và đặc tả về 5.071.500 ₫ (hoặc 5.093.550 ₫ nếu nhóm chốt VAT tính cả phí dịch vụ). | Mở |
 
-Tổng kết: 7 đạt · 4 đề xuất · 0 vấn đề mở. Soát Figma ngày 09/12/2026.
+Tổng kết: 6 đạt · 4 đề xuất · 1 vấn đề mở. Soát Figma ngày 10/12/2026.
 
 ## Kịch bản thử với người dùng (gợi ý)
 
