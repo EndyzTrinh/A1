@@ -133,7 +133,6 @@ function Seasons() {
           <thead className="text-left text-moss-900/70"><tr><th className="py-1">Mùa</th><th>Từ ngày</th><th>Đến ngày (tính cả ngày)</th><th>Ghi chú</th><th /></tr></thead>
           <tbody>
             {periods.map((p, i) => (
-              // eslint-disable-next-line react/no-array-index-key
               <tr key={i} className="border-t">
                 <td className="py-1 pr-2">
                   <select aria-label="Mùa" value={p.seasonCode} onChange={setP(i, 'seasonCode')} className="rounded border px-2 py-1">

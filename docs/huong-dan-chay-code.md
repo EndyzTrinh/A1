@@ -160,3 +160,16 @@ Ví dụ tìm phòng: `GET /api/room-types?checkin=2026-12-21&checkout=2026-12-2
 - Thao tác quản trị (mời nhân viên, đổi vai trò, khóa/mở khóa, đặt lại mật khẩu) được ghi vào bảng `audit_logs`. Quản trị viên xem qua `GET /api/admin/audit-logs` (Swagger, nhóm "Nhật ký thao tác").
 - Khi thêm API quản trị mới (bảng giá, mã ưu đãi, đơn đặt phòng...), gọi `audit.record(req, { action, entity, entityId, before, after })` sau khi thao tác thành công.
 - Sau khi kéo code mới: `npm run db:migrate` để tạo bảng `audit_logs` (migration 003).
+
+## Công cụ lập trình (MB01-64)
+
+| Việc | Lệnh (trong `backend` hoặc `frontend`) |
+|---|---|
+| Kiểm tra lỗi code (ESLint) | `npm run lint`, tự sửa được thì `npm run lint:fix` |
+| Định dạng code (Prettier) | `npm run format`; chỉ kiểm tra: `npm run format:check` |
+| Xuất collection Postman từ Swagger | `npm run docs:postman` (trong `backend`) |
+
+- Cấu hình dùng chung ở gốc repo: `.editorconfig`, `.prettierrc.json`. VS Code đã bật format khi lưu (`.vscode/settings.json`), cần cài extension ESLint và Prettier (đã gợi ý trong `.vscode/extensions.json`).
+- CI chạy `npm run lint` ở cả backend và frontend. Lỗi làm CI đỏ, cảnh báo thì không. Code cũ chưa được định dạng lại hàng loạt; file nào sửa thì chạy `npx prettier --write <file>`.
+- **Postman**: Import `docs/postman/moc-lam.postman_collection.json` và `docs/postman/moc-lam.local.postman_environment.json`, chọn environment **Mộc Lam – local**, dán token vào biến `accessToken` (lấy từ `POST /api/auth/login` hoặc `npm run dev:token`). API đổi thì chạy lại `npm run docs:postman` rồi commit. Tạo Postman Workspace dùng chung của nhóm vẫn làm tay trên postman.com (Import hai file này vào workspace).
+
