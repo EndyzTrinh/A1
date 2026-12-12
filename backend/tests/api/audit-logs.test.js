@@ -1,4 +1,6 @@
 process.env.NODE_ENV = 'test';
+const config = require('../../src/config');
+const { todayIn } = require('../../src/utils/dates');
 const request = require('supertest');
 const app = require('../../src/app');
 const { db, tokenFor } = require('../helpers');
@@ -87,7 +89,7 @@ describe('MB01-87 – Nhật ký thao tác quản trị (audit_logs)', () => {
     expect(paged.body.data).toHaveLength(2);
     expect(paged.body.meta).toMatchObject({ page: 1, pageSize: 2 });
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayIn(config.timezone); // giờ Việt Nam: dùng ngày UTC thì test hỏng từ 0h đến 7h
     const byDate = await request(app).get(`/api/admin/audit-logs?from=${today}&to=${today}`).set('Authorization', admin).expect(200);
     expect(byDate.body.meta.total).toBeGreaterThanOrEqual(5);
     await request(app).get('/api/admin/audit-logs?from=07-12-2026').set('Authorization', admin).expect(400);
