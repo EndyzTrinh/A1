@@ -31,6 +31,7 @@ const config = {
   booking: {
     maxNights: 30, // BR06
     maxDaysAhead: 365, // BR06
+    releaseIntervalMs: (Number(process.env.BOOKING_RELEASE_SEC) || 30) * 1000, // MB01-102: chu kỳ nhả phòng hết hạn giữ
     maxRoomsPerBooking: 3, // BR08
     alternativeDateRange: 3, // UC06 luồng 6a: gợi ý ±3 ngày
   },

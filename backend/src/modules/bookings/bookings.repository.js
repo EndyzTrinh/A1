@@ -64,4 +64,48 @@ async function insertRoom(client, booking, stay, room) {
   );
 }
 
-module.exports = { findRoomTypesBySlug, holdMinutes, lockRoomType, findFreeRoomIds, insertHoldingBooking, insertRoom };
+/**
+ * Đơn đang giữ hoặc chờ thanh toán mà chưa trả tiền, đã quá hạn giữ (BR09): chuyển sang expired và xóa khóa.
+ * Một câu lệnh nên nguyên tử. Trả về số đơn vừa hết hạn.
+ */
+async function expireOverdue(client) {
+  const { rows } = await client.query(
+    `WITH done AS (
+       UPDATE bookings SET status = 'expired', updated_at = now()
+        WHERE status IN ('holding', 'pending_payment') AND payment_status = 'unpaid' AND hold_expires_at <= now()
+       RETURNING id
+     ), freed AS (
+       DELETE FROM room_locks
+        WHERE lock_type = 'hold'
+          AND (booking_id IN (SELECT id FROM done) OR (booking_id IS NULL AND expires_at <= now()))
+     )
+     SELECT COUNT(*)::int AS n FROM done`,
+  );
+  return rows[0].n;
+}
+
+/** Đọc đơn và khóa dòng đến hết transaction, để job không đổi trạng thái giữa chừng. */
+async function findBookingForUpdate(client, code) {
+  const { rows } = await client.query('SELECT id, status, payment_status FROM bookings WHERE code = $1 FOR UPDATE', [code]);
+  return rows[0];
+}
+
+async function cancelBooking(client, id, reason) {
+  await client.query(
+    "UPDATE bookings SET status = 'cancelled', cancelled_at = now(), cancel_reason = $2, updated_at = now() WHERE id = $1",
+    [id, reason],
+  );
+  await client.query("DELETE FROM room_locks WHERE booking_id = $1 AND lock_type = 'hold'", [id]);
+}
+
+module.exports = {
+  expireOverdue,
+  findBookingForUpdate,
+  cancelBooking,
+  findRoomTypesBySlug,
+  holdMinutes,
+  lockRoomType,
+  findFreeRoomIds,
+  insertHoldingBooking,
+  insertRoom,
+};

@@ -14,4 +14,10 @@ router.post('/booking-holds', optionalAuth, async (req, res) => {
   res.status(201).json({ data });
 });
 
+// MB01-102: khách hủy giữ phòng, phòng trống lại ngay
+router.delete('/booking-holds/:code', async (req, res) => {
+  await service.releaseHold(req.params.code, req.get('x-hold-token'));
+  res.status(204).end();
+});
+
 module.exports = router;

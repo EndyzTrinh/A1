@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "ac5892f1-1af6-482b-9f70-25f9e825674c",
+      "id": "954c01ca-f7a4-4945-94c5-dbebaaa8f5b7",
       "name": "Hạng phòng",
       "description": {
         "content": "MB01-85 (danh mục, tìm phòng trống) và MB01-88 (lọc nâng cao)",
@@ -9,7 +9,7 @@
       },
       "item": [
         {
-          "id": "520a7340-712a-4009-90d1-2d21cbd25ad9",
+          "id": "aa2f9ff9-6da2-4b8d-a28b-ec1975bce723",
           "name": "Danh mục hạng phòng, tìm phòng trống theo ngày và số khách, lọc nâng cao",
           "request": {
             "name": "Danh mục hạng phòng, tìm phòng trống theo ngày và số khách, lọc nâng cao",
@@ -55,7 +55,7 @@
                 {
                   "disabled": true,
                   "key": "balcony",
-                  "value": "false"
+                  "value": "true"
                 },
                 {
                   "disabled": true,
@@ -78,17 +78,17 @@
                 {
                   "disabled": true,
                   "key": "minPrice",
-                  "value": "4002"
+                  "value": "4767"
                 },
                 {
                   "disabled": true,
                   "key": "maxPrice",
-                  "value": "4002"
+                  "value": "4767"
                 },
                 {
                   "disabled": true,
                   "key": "minArea",
-                  "value": "4002"
+                  "value": "4767"
                 },
                 {
                   "disabled": true,
@@ -124,7 +124,7 @@
           },
           "response": [
             {
-              "id": "91cd9a67-0480-4925-94fa-f21e1313e6b0",
+              "id": "96e692b0-7684-45c0-8482-da2f1ca51539",
               "name": "Danh sách hạng phòng",
               "originalRequest": {
                 "url": {
@@ -158,7 +158,7 @@
                     },
                     {
                       "key": "balcony",
-                      "value": "false"
+                      "value": "true"
                     },
                     {
                       "key": "bathtub",
@@ -174,15 +174,15 @@
                     },
                     {
                       "key": "minPrice",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "maxPrice",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "minArea",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "sort",
@@ -220,12 +220,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": 2051,\n      \"slug\": \"saigon-balcony-double\",\n      \"name\": \"Phòng Đôi Ban Công Sài Gòn\",\n      \"areaM2\": 28,\n      \"bedType\": \"queen\",\n      \"capacity\": {\n        \"adults\": 3711,\n        \"children\": 5130\n      },\n      \"view\": \"pho\",\n      \"hasBalcony\": false,\n      \"bathtub\": \"trong-nha\",\n      \"priceFrom\": 3400000,\n      \"pricePerNight\": 96,\n      \"availability\": {\n        \"availableRooms\": 8441,\n        \"soldOut\": true,\n        \"nights\": 5212,\n        \"total\": 7829,\n        \"averagePerNight\": 1621\n      }\n    },\n    {\n      \"id\": 2690,\n      \"slug\": \"saigon-balcony-double\",\n      \"name\": \"Phòng Đôi Ban Công Sài Gòn\",\n      \"areaM2\": 28,\n      \"bedType\": \"queen\",\n      \"capacity\": {\n        \"adults\": 6433,\n        \"children\": 4145\n      },\n      \"view\": \"song\",\n      \"hasBalcony\": false,\n      \"bathtub\": \"lo-thien\",\n      \"priceFrom\": 3400000,\n      \"pricePerNight\": 6255,\n      \"availability\": {\n        \"availableRooms\": 2781,\n        \"soldOut\": false,\n        \"nights\": 4429,\n        \"total\": 2782,\n        \"averagePerNight\": 4346\n      }\n    }\n  ],\n  \"meta\": {\n    \"page\": 878,\n    \"pageSize\": 1869,\n    \"total\": 4143,\n    \"matchedRoomTypes\": 5049,\n    \"availableRoomTypes\": 1437,\n    \"suggestions\": {}\n  }\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 4061,\n      \"slug\": \"saigon-balcony-double\",\n      \"name\": \"Phòng Đôi Ban Công Sài Gòn\",\n      \"areaM2\": 28,\n      \"bedType\": \"king\",\n      \"capacity\": {\n        \"adults\": 5515,\n        \"children\": 5838\n      },\n      \"view\": \"san-thuong\",\n      \"hasBalcony\": true,\n      \"bathtub\": \"lo-thien\",\n      \"priceFrom\": 3400000,\n      \"pricePerNight\": 4011,\n      \"availability\": {\n        \"availableRooms\": 9834,\n        \"soldOut\": false,\n        \"nights\": 690,\n        \"total\": 4797,\n        \"averagePerNight\": 5281\n      }\n    },\n    {\n      \"id\": 7289,\n      \"slug\": \"saigon-balcony-double\",\n      \"name\": \"Phòng Đôi Ban Công Sài Gòn\",\n      \"areaM2\": 28,\n      \"bedType\": \"king\",\n      \"capacity\": {\n        \"adults\": 9152,\n        \"children\": 4690\n      },\n      \"view\": \"song\",\n      \"hasBalcony\": true,\n      \"bathtub\": \"trong-nha\",\n      \"priceFrom\": 3400000,\n      \"pricePerNight\": 3573,\n      \"availability\": {\n        \"availableRooms\": 3530,\n        \"soldOut\": true,\n        \"nights\": 1191,\n        \"total\": 951,\n        \"averagePerNight\": 4918\n      }\n    }\n  ],\n  \"meta\": {\n    \"page\": 426,\n    \"pageSize\": 4214,\n    \"total\": 6317,\n    \"matchedRoomTypes\": 9192,\n    \"availableRoomTypes\": 1668,\n    \"suggestions\": {}\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e0543466-36c5-4759-a63a-d30e9bfa159e",
+              "id": "caaf86a5-7a7b-4293-bf8e-349beb94f638",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -275,15 +275,15 @@
                     },
                     {
                       "key": "minPrice",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "maxPrice",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "minArea",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "sort",
@@ -332,7 +332,7 @@
           }
         },
         {
-          "id": "66d29ac3-c4f6-44ad-b12d-9bc7843c1665",
+          "id": "efdb3510-1992-4885-b14e-2b267c9bd467",
           "name": "Dữ liệu dựng bộ lọc P03 (hướng nhìn, giường, bồn tắm, tiện nghi, khoảng giá)",
           "request": {
             "name": "Dữ liệu dựng bộ lọc P03 (hướng nhìn, giường, bồn tắm, tiện nghi, khoảng giá)",
@@ -354,7 +354,7 @@
           },
           "response": [
             {
-              "id": "6ceee43f-96c2-4ac1-8a53-0350071fd4a6",
+              "id": "9b1494e6-622e-4d1b-9ac4-1016ae54040a",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -391,7 +391,7 @@
           }
         },
         {
-          "id": "514badc2-6d16-46b0-b457-5cda77aa4654",
+          "id": "ae3c6cdd-2f72-4698-8832-15874857ec49",
           "name": "Chi tiết hạng phòng, kèm phòng trống nếu truyền ngày",
           "request": {
             "name": "Chi tiết hạng phòng, kèm phòng trống nếu truyền ngày",
@@ -409,22 +409,22 @@
                 {
                   "disabled": false,
                   "key": "checkin",
-                  "value": "2025-02-11"
+                  "value": "1998-10-22"
                 },
                 {
                   "disabled": false,
                   "key": "checkout",
-                  "value": "2025-02-11"
+                  "value": "1998-10-22"
                 },
                 {
                   "disabled": false,
                   "key": "adults",
-                  "value": "4002"
+                  "value": "4767"
                 },
                 {
                   "disabled": false,
                   "key": "children",
-                  "value": "4002"
+                  "value": "4767"
                 }
               ],
               "variable": [
@@ -448,7 +448,7 @@
           },
           "response": [
             {
-              "id": "3264e5f5-f0df-4aed-94f7-2e9bdae07723",
+              "id": "b5cea012-7189-4a54-87eb-0ce99fd2ac7b",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -463,19 +463,19 @@
                   "query": [
                     {
                       "key": "checkin",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "checkout",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "adults",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "children",
-                      "value": "4002"
+                      "value": "4767"
                     }
                   ],
                   "variable": [
@@ -504,7 +504,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "24b5ea56-fba4-4c24-a988-144d3cb9f98a",
+              "id": "c9db4390-246c-4bd7-83e8-e0a0e7d07cac",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -519,19 +519,19 @@
                   "query": [
                     {
                       "key": "checkin",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "checkout",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "adults",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "children",
-                      "value": "4002"
+                      "value": "4767"
                     }
                   ],
                   "variable": [
@@ -575,7 +575,7 @@
       "event": []
     },
     {
-      "id": "1e9500fe-c43d-4dff-931b-8bf38eb224df",
+      "id": "9984d8d6-eb74-4960-a16a-8f92b9c85e3a",
       "name": "Quản trị người dùng",
       "description": {
         "content": "MB01-86 (màn hình A10)",
@@ -583,7 +583,7 @@
       },
       "item": [
         {
-          "id": "68cfea6e-c9b8-4311-8359-78490db0d12a",
+          "id": "a83070f3-5abc-4463-8474-b212ef9e2064",
           "name": "Danh sách người dùng (quyền users.manage)",
           "request": {
             "name": "Danh sách người dùng (quyền users.manage)",
@@ -607,12 +607,12 @@
                 {
                   "disabled": true,
                   "key": "role",
-                  "value": "admin"
+                  "value": "receptionist"
                 },
                 {
                   "disabled": true,
                   "key": "status",
-                  "value": "active"
+                  "value": "locked"
                 },
                 {
                   "disabled": true,
@@ -651,7 +651,7 @@
           },
           "response": [
             {
-              "id": "39204f5a-58c7-4dd5-bfcf-3bc7c00516aa",
+              "id": "4de2fa1d-f401-4cc1-8fee-889ffebe2efc",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -670,11 +670,11 @@
                     },
                     {
                       "key": "role",
-                      "value": "admin"
+                      "value": "receptionist"
                     },
                     {
                       "key": "status",
-                      "value": "active"
+                      "value": "locked"
                     },
                     {
                       "key": "staffOnly",
@@ -717,7 +717,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "01c76ff9-1bed-4bd0-afd8-c030b8632939",
+              "id": "4a8e2a09-89c8-4667-b371-82b6f24d4018",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -736,11 +736,11 @@
                     },
                     {
                       "key": "role",
-                      "value": "admin"
+                      "value": "receptionist"
                     },
                     {
                       "key": "status",
-                      "value": "active"
+                      "value": "locked"
                     },
                     {
                       "key": "staffOnly",
@@ -787,7 +787,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b3ab2a0b-a28f-40b9-a588-e8512f2530f4",
+              "id": "276e8859-6755-4162-90e0-ef88880707fc",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -806,11 +806,11 @@
                     },
                     {
                       "key": "role",
-                      "value": "admin"
+                      "value": "receptionist"
                     },
                     {
                       "key": "status",
-                      "value": "active"
+                      "value": "locked"
                     },
                     {
                       "key": "staffOnly",
@@ -863,7 +863,7 @@
           }
         },
         {
-          "id": "f947aad2-7911-49c4-835a-ebcc1aecfc6c",
+          "id": "f959b017-4c23-4a31-8d49-14986d5e2186",
           "name": "Mời nhân viên qua email (Lễ tân hoặc Quản trị viên)",
           "request": {
             "name": "Mời nhân viên qua email (Lễ tân hoặc Quản trị viên)",
@@ -906,7 +906,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"xO-1QnxQVUVm@iEpfPZfOm.am\",\n  \"fullName\": \"string\",\n  \"role\": \"receptionist\"\n}",
+              "raw": "{\n  \"email\": \"Gtx9gmdC1CZ@vciHP.klj\",\n  \"fullName\": \"string\",\n  \"role\": \"admin\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -916,7 +916,7 @@
           },
           "response": [
             {
-              "id": "66d11abe-f1ea-4185-9449-b2c59b95700c",
+              "id": "5e64205b-0a04-402d-a0c3-1bc3af64de86",
               "name": "Đã tạo lời mời",
               "originalRequest": {
                 "url": {
@@ -945,7 +945,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"xO-1QnxQVUVm@iEpfPZfOm.am\",\n  \"fullName\": \"string\",\n  \"role\": \"receptionist\"\n}",
+                  "raw": "{\n  \"email\": \"Gtx9gmdC1CZ@vciHP.klj\",\n  \"fullName\": \"string\",\n  \"role\": \"admin\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -966,7 +966,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "f22049cf-cb9b-4a85-89b3-3f2144615419",
+              "id": "631bb595-3047-42cf-a73e-4261c4ca9d49",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -999,7 +999,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"xO-1QnxQVUVm@iEpfPZfOm.am\",\n  \"fullName\": \"string\",\n  \"role\": \"receptionist\"\n}",
+                  "raw": "{\n  \"email\": \"Gtx9gmdC1CZ@vciHP.klj\",\n  \"fullName\": \"string\",\n  \"role\": \"admin\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1020,7 +1020,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "01b173d9-9840-4c57-969b-46ea5b23c83c",
+              "id": "dbafb34c-feea-43a7-9cd9-c7650cd2d201",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -1053,7 +1053,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"xO-1QnxQVUVm@iEpfPZfOm.am\",\n  \"fullName\": \"string\",\n  \"role\": \"receptionist\"\n}",
+                  "raw": "{\n  \"email\": \"Gtx9gmdC1CZ@vciHP.klj\",\n  \"fullName\": \"string\",\n  \"role\": \"admin\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1080,7 +1080,7 @@
           }
         },
         {
-          "id": "74060bc8-5b05-4515-9a07-c38f5bba7918",
+          "id": "436607b2-6eb4-4866-9da5-85357ea94b79",
           "name": "Chi tiết người dùng",
           "request": {
             "name": "Chi tiết người dùng",
@@ -1100,7 +1100,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -1125,7 +1125,7 @@
           },
           "response": [
             {
-              "id": "12104ee6-5ed2-42ba-9bea-b151eff0c641",
+              "id": "74afa7ae-b25d-4a83-92f8-ce822b00ebd6",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1143,7 +1143,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1175,7 +1175,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "3a42b436-083f-4d29-9af4-c48830398f57",
+              "id": "2f8db80e-3c96-49ea-801f-4c50591c1042",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -1193,7 +1193,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1235,7 +1235,7 @@
           }
         },
         {
-          "id": "bfe0cdc2-3f6f-4dac-8a95-45106be8e171",
+          "id": "9e45ef4c-23d7-42d1-abdb-c6b416b5e87e",
           "name": "Đổi vai trò nhân viên (không tự đổi chính mình, không nâng tài khoản Khách)",
           "request": {
             "name": "Đổi vai trò nhân viên (không tự đổi chính mình, không nâng tài khoản Khách)",
@@ -1256,7 +1256,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -1294,7 +1294,7 @@
           },
           "response": [
             {
-              "id": "e4f57b9d-5535-471f-a885-f1613990e6ed",
+              "id": "b737750e-b317-42e3-a871-1b82032911c1",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1313,7 +1313,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1353,7 +1353,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "71bbfdcf-d567-4b24-8515-76e74bfeaf7a",
+              "id": "8e278ca5-eec7-4927-8667-0ff17bb196c6",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -1372,7 +1372,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1416,7 +1416,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3bead146-07f0-4aeb-a26a-96fc27df12fc",
+              "id": "fb6e5668-bf0b-4bb7-9b42-b0af07e0eadf",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -1435,7 +1435,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1485,7 +1485,7 @@
           }
         },
         {
-          "id": "d860dee2-ad83-420c-811d-21ad6346ce22",
+          "id": "70175d4f-3fcd-4be9-8fa2-f5707eed7055",
           "name": "Khóa / mở khóa tài khoản (có hiệu lực ngay)",
           "request": {
             "name": "Khóa / mở khóa tài khoản (có hiệu lực ngay)",
@@ -1506,7 +1506,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -1544,7 +1544,7 @@
           },
           "response": [
             {
-              "id": "5959974f-27bf-48f9-86d9-a5f5102ae0d7",
+              "id": "bd0a7ff1-c974-41aa-a749-d0d04833a992",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1563,7 +1563,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1603,7 +1603,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "e7781bc8-4f13-464d-aa9f-867a7c39fc84",
+              "id": "db6c6dd9-45ac-491b-93e2-9dfa35cda914",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -1622,7 +1622,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1672,7 +1672,7 @@
           }
         },
         {
-          "id": "93040272-f20f-45a8-b244-0492aa44013b",
+          "id": "ee162bc2-c5ba-4440-9aa8-7fab998bf9c9",
           "name": "Tạo link đặt lại mật khẩu (30 phút, dùng một lần – BR04)",
           "request": {
             "name": "Tạo link đặt lại mật khẩu (30 phút, dùng một lần – BR04)",
@@ -1693,7 +1693,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -1712,7 +1712,7 @@
           },
           "response": [
             {
-              "id": "3781b57f-3e80-4398-81c5-7d08a66bcd21",
+              "id": "23bb8770-686b-4b44-9f2a-67c59d7eca54",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1731,7 +1731,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -1769,7 +1769,7 @@
           }
         },
         {
-          "id": "67585356-4f01-4d82-a90e-41df7afe1847",
+          "id": "491a0494-0c82-480a-acef-ff7c2cb4e2a2",
           "name": "Ma trận quyền chức năng × vai trò (Quản trị viên và Lễ tân xem)",
           "request": {
             "name": "Ma trận quyền chức năng × vai trò (Quản trị viên và Lễ tân xem)",
@@ -1800,7 +1800,7 @@
           },
           "response": [
             {
-              "id": "7fc12d9b-a96c-4c35-af8c-99f7797fda2e",
+              "id": "74bb26be-6e8b-4d8c-8e7e-e508d7db579b",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1851,7 +1851,7 @@
       "event": []
     },
     {
-      "id": "bcf96be2-e696-41db-ba72-85fc3597550b",
+      "id": "8f50d3dc-61c8-4849-b3a3-8e637ba0973a",
       "name": "Nhật ký thao tác",
       "description": {
         "content": "MB01-87 (audit_logs, PF04.3). Mỗi response có header X-Request-Id; lỗi 500 trả kèm error.requestId để tra log.",
@@ -1859,7 +1859,7 @@
       },
       "item": [
         {
-          "id": "52a9bf68-8f74-46fd-8e4f-885aa990b65d",
+          "id": "1fabab91-09ef-46fa-84ca-56c3ed9b4cdd",
           "name": "Nhật ký thao tác quản trị, mới nhất trước (quyền audit.view – chỉ Quản trị viên)",
           "request": {
             "name": "Nhật ký thao tác quản trị, mới nhất trước (quyền audit.view – chỉ Quản trị viên)",
@@ -1893,18 +1893,18 @@
                 {
                   "disabled": true,
                   "key": "actorId",
-                  "value": "4002"
+                  "value": "4767"
                 },
                 {
                   "disabled": true,
                   "key": "from",
-                  "value": "2025-02-11",
+                  "value": "1998-10-22",
                   "description": "Từ ngày (YYYY-MM-DD)"
                 },
                 {
                   "disabled": true,
                   "key": "to",
-                  "value": "2025-02-11",
+                  "value": "1998-10-22",
                   "description": "Đến hết ngày (YYYY-MM-DD)"
                 },
                 {
@@ -1939,7 +1939,7 @@
           },
           "response": [
             {
-              "id": "5ab581e7-71a7-460a-aac2-e7b39f01850e",
+              "id": "6d805a85-48a1-4697-b19b-4d916fc7a9dd",
               "name": "OK: { data: [{ id, action, entity, entityId, before, after, ip, requestId, createdAt, actorId, actorName, actorEmail }], meta }",
               "originalRequest": {
                 "url": {
@@ -1966,15 +1966,15 @@
                     },
                     {
                       "key": "actorId",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "from",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "to",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "page",
@@ -2013,7 +2013,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "c96796f9-21fa-4a7d-afad-f08a949ed8e1",
+              "id": "3fae0b98-ba1c-47e5-8f32-19ab89f7ea57",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -2040,15 +2040,15 @@
                     },
                     {
                       "key": "actorId",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "from",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "to",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "page",
@@ -2091,7 +2091,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "627c1130-0c79-412d-8b8e-55fbce482629",
+              "id": "f49660b6-2e82-4571-a6fb-3a38cf2e6524",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -2118,15 +2118,15 @@
                     },
                     {
                       "key": "actorId",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "from",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "to",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "page",
@@ -2169,7 +2169,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a8eb9a2d-2b6a-4ab6-ad0f-f17c4004672c",
+              "id": "134c9d6c-1d75-425d-90c3-beddb4acdc2e",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -2196,15 +2196,15 @@
                     },
                     {
                       "key": "actorId",
-                      "value": "4002"
+                      "value": "4767"
                     },
                     {
                       "key": "from",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "to",
-                      "value": "2025-02-11"
+                      "value": "1998-10-22"
                     },
                     {
                       "key": "page",
@@ -2256,7 +2256,7 @@
       "event": []
     },
     {
-      "id": "2c8cc79c-23fa-40b0-bf8c-3e728f60db7d",
+      "id": "07507a1f-9c2c-487e-a78e-fe07805f1deb",
       "name": "Xác thực",
       "description": {
         "content": "",
@@ -2264,7 +2264,7 @@
       },
       "item": [
         {
-          "id": "3279111a-eaf3-4403-a11f-3d233f6b2529",
+          "id": "82a8186b-5d65-407a-bd60-b77a0ee4671a",
           "name": "Đăng ký tài khoản Khách (MB01-83)",
           "request": {
             "name": "Đăng ký tài khoản Khách (MB01-83)",
@@ -2298,7 +2298,7 @@
             "auth": null,
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"kAC@jaRydzEFUyFGkrYOsoo.ht\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
+              "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"Rs8Z6f9u@iRRZoosZfTfViPPtQnjCxuNBM.xhtr\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2308,7 +2308,7 @@
           },
           "response": [
             {
-              "id": "3093032f-5d65-4aa3-b93d-1c97e8e7e323",
+              "id": "3b534118-a62b-402e-a84f-2b32d5be0785",
               "name": "OK: { data: { accessToken, refreshToken, expiresIn (giây), user: { id, email, fullName, phone, role } } }",
               "originalRequest": {
                 "url": {
@@ -2332,7 +2332,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"kAC@jaRydzEFUyFGkrYOsoo.ht\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"Rs8Z6f9u@iRRZoosZfTfViPPtQnjCxuNBM.xhtr\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2348,12 +2348,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 9658,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"guest\"\n    }\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 6913,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"admin\"\n    }\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3b625499-06f6-48cc-9906-246949deae3c",
+              "id": "0d2ef09f-3cc0-4226-9a41-44c84b707b61",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -2377,7 +2377,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"kAC@jaRydzEFUyFGkrYOsoo.ht\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"Rs8Z6f9u@iRRZoosZfTfViPPtQnjCxuNBM.xhtr\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2398,7 +2398,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9752a676-e4b7-4679-9530-6b0b39906e9e",
+              "id": "5da48441-5c94-4068-92a4-93f9c8fd10c9",
               "name": "EMAIL_EXISTS: email đã được đăng ký",
               "originalRequest": {
                 "url": {
@@ -2422,7 +2422,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"kAC@jaRydzEFUyFGkrYOsoo.ht\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"Rs8Z6f9u@iRRZoosZfTfViPPtQnjCxuNBM.xhtr\",\n  \"password\": \"stringstring\",\n  \"phone\": \"0912345678\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2449,7 +2449,7 @@
           }
         },
         {
-          "id": "b9cf0b14-e23f-42bd-8e87-aa6a397f6171",
+          "id": "1df16efe-16c4-49f8-8c1e-1651e8320ac6",
           "name": "Đăng nhập bằng email và mật khẩu (MB01-83)",
           "request": {
             "name": "Đăng nhập bằng email và mật khẩu (MB01-83)",
@@ -2493,7 +2493,7 @@
           },
           "response": [
             {
-              "id": "74bf8832-6a2e-463e-bc40-7b8235f2b7b6",
+              "id": "0e50f30f-9b5e-48e7-bfd8-ee10aee105f8",
               "name": "OK: { data: { accessToken, refreshToken, expiresIn (giây), user: { id, email, fullName, phone, role } } }",
               "originalRequest": {
                 "url": {
@@ -2533,12 +2533,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 9658,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"guest\"\n    }\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 6913,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"admin\"\n    }\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "57bf695d-7494-44f9-a5f3-b9132def8e7d",
+              "id": "0d16c3d0-308e-42d6-94c3-32a829c9cd99",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -2583,7 +2583,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "70550e36-537f-4969-8146-0e9e091eb1cf",
+              "id": "de3103b9-29bf-4ffc-84bc-7c0525d498ec",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -2628,7 +2628,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ccd87b53-166d-4ee3-b1d1-dc1a744fc18f",
+              "id": "df23571d-4b91-4ef9-9458-59cfa0e0ca6c",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -2679,7 +2679,7 @@
           }
         },
         {
-          "id": "fc6a5be6-3613-4056-bd1a-92876ac6bf83",
+          "id": "297c47cd-963e-42ce-adc9-529346a88fa7",
           "name": "Đổi Refresh Token lấy cặp token mới (MB01-83)",
           "request": {
             "name": "Đổi Refresh Token lấy cặp token mới (MB01-83)",
@@ -2723,7 +2723,7 @@
           },
           "response": [
             {
-              "id": "bef726d0-0c7c-40d9-bddb-4777eb179af2",
+              "id": "a14cfaaa-c275-4755-841c-a731bb7eeb8f",
               "name": "OK: { data: { accessToken, refreshToken, expiresIn (giây), user: { id, email, fullName, phone, role } } }",
               "originalRequest": {
                 "url": {
@@ -2763,12 +2763,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 9658,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"guest\"\n    }\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"accessToken\": \"string\",\n    \"refreshToken\": \"string\",\n    \"expiresIn\": 900,\n    \"user\": {\n      \"id\": 6913,\n      \"email\": \"string\",\n      \"fullName\": \"string\",\n      \"phone\": \"string\",\n      \"role\": \"admin\"\n    }\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8ae27d31-f2a5-4afb-b7e9-75fe1770dad8",
+              "id": "dcf2d196-10ee-464b-aebc-67b17327b47b",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -2819,7 +2819,7 @@
           }
         },
         {
-          "id": "15ff3aa2-9b9b-476c-ac4c-1a717726d776",
+          "id": "3ab1bdcc-ab4c-4bf4-8b51-b7eb4e8dd84d",
           "name": "Đăng xuất, thu hồi phiên của Refresh Token (MB01-83)",
           "request": {
             "name": "Đăng xuất, thu hồi phiên của Refresh Token (MB01-83)",
@@ -2856,7 +2856,7 @@
           },
           "response": [
             {
-              "id": "f2d38b23-e220-43e9-86d1-d6f7274acf0b",
+              "id": "a73ecb95-f74d-48a6-9ffe-baafacde01e4",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -2901,7 +2901,7 @@
           }
         },
         {
-          "id": "54a5ae28-737b-43aa-a2fb-4212c681e073",
+          "id": "047b853a-ea59-4542-9c4c-2d384ffea703",
           "name": "Yêu cầu liên kết đặt lại mật khẩu (MB01-83)",
           "request": {
             "name": "Yêu cầu liên kết đặt lại mật khẩu (MB01-83)",
@@ -2935,7 +2935,7 @@
             "auth": null,
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"fMhxVHF2D@yEZYcYPsoyoNYYxYqxru.ybtg\"\n}",
+              "raw": "{\n  \"email\": \"XK7@fOSdXjEFCtKmRW.nci\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2945,7 +2945,7 @@
           },
           "response": [
             {
-              "id": "8aed162a-0051-4307-a4ee-900057258716",
+              "id": "2d581498-3f04-4088-ba77-c53002a4f775",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -2963,7 +2963,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fMhxVHF2D@yEZYcYPsoyoNYYxYqxru.ybtg\"\n}",
+                  "raw": "{\n  \"email\": \"XK7@fOSdXjEFCtKmRW.nci\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2984,7 +2984,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ab2dcb94-0ecf-49b7-be0a-3bc5e16cba7c",
+              "id": "7fdb50ba-e289-4d99-971f-423e355c65b9",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -3008,7 +3008,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fMhxVHF2D@yEZYcYPsoyoNYYxYqxru.ybtg\"\n}",
+                  "raw": "{\n  \"email\": \"XK7@fOSdXjEFCtKmRW.nci\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3035,7 +3035,7 @@
           }
         },
         {
-          "id": "ebfbf89f-55a6-497f-96e2-362eb4a88395",
+          "id": "f020446c-49eb-45b2-bc52-524e92c87e47",
           "name": "Hồ sơ người dùng đang đăng nhập, kèm danh sách quyền (MB01-83)",
           "request": {
             "name": "Hồ sơ người dùng đang đăng nhập, kèm danh sách quyền (MB01-83)",
@@ -3071,7 +3071,7 @@
           },
           "response": [
             {
-              "id": "c6540f4c-650f-41d8-bcc6-0cadb9344520",
+              "id": "51a0749d-e66c-4730-ab3d-e4b281ff3b1c",
               "name": "OK: { data: { id, email, fullName, phone, role, permissions[] } }",
               "originalRequest": {
                 "url": {
@@ -3112,7 +3112,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "cc868a43-9ef2-4ba5-bf3d-339f3b556b2e",
+              "id": "4ee99d29-d87f-49ea-ae59-667db9039655",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3163,7 +3163,7 @@
           }
         },
         {
-          "id": "5b9a5dcc-1962-46f1-8335-7488f8dbf51d",
+          "id": "a372e7f1-fd2b-4cbd-8c8c-ee513910f8fc",
           "name": "Nhân viên đặt mật khẩu từ link mời và kích hoạt tài khoản",
           "request": {
             "name": "Nhân viên đặt mật khẩu từ link mời và kích hoạt tài khoản",
@@ -3204,7 +3204,7 @@
           },
           "response": [
             {
-              "id": "879be406-05c1-442e-b0e5-cd63eedee4d8",
+              "id": "bc9212fd-d072-4e8a-a54d-cf02cfdd6d7a",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3243,7 +3243,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1820d8f8-8033-4b1b-b68f-9134119423a3",
+              "id": "9cacaa42-0235-4c0d-a4f7-08b82a8c7685",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3294,7 +3294,7 @@
           }
         },
         {
-          "id": "4cb74d75-a60f-4cec-9add-279916f02365",
+          "id": "573597f4-3c77-4a91-b9c1-2d75b927118e",
           "name": "Đặt mật khẩu mới từ link đặt lại",
           "request": {
             "name": "Đặt mật khẩu mới từ link đặt lại",
@@ -3335,7 +3335,7 @@
           },
           "response": [
             {
-              "id": "26cb5e9e-84e3-4db7-b572-b457a96840cd",
+              "id": "9134fba9-f62a-4dd5-815a-a6ee8bd7bb18",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3374,7 +3374,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a39b3bae-eb9b-4f08-9af7-78f8519d51b0",
+              "id": "8ae82521-008a-47d1-b93c-abd5561a8a95",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3428,7 +3428,7 @@
       "event": []
     },
     {
-      "id": "d7918fe3-4a3e-4939-8aa7-49cf3043ae3a",
+      "id": "00ab790e-c4b8-40a5-bc0c-4b97ff11bd08",
       "name": "Bảng giá (A07)",
       "description": {
         "content": "MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)",
@@ -3436,7 +3436,7 @@
       },
       "item": [
         {
-          "id": "4699ca73-86ad-4b85-948c-85cee41579a7",
+          "id": "a03d83a1-d539-4cec-9b10-b799280483d5",
           "name": "Lưới giá hạng × tháng T1–T12 theo mùa (BR11)",
           "request": {
             "name": "Lưới giá hạng × tháng T1–T12 theo mùa (BR11)",
@@ -3457,7 +3457,7 @@
                 {
                   "disabled": false,
                   "key": "year",
-                  "value": "2029"
+                  "value": "2028"
                 }
               ],
               "variable": []
@@ -3481,7 +3481,7 @@
           },
           "response": [
             {
-              "id": "64f427da-3c54-4836-bb84-bd81697c3b67",
+              "id": "99b08b31-c056-4e36-88e4-99c725055314",
               "name": "OK: { data: { year, seasons[], months[{ month, season, adjustPct, mixed, uncovered, seasonDays }], roomTypes[{ id, slug, name, basePrice, weekendSurchargePct, months[{ month, season, weekday, weekend }] }] } }",
               "originalRequest": {
                 "url": {
@@ -3496,7 +3496,7 @@
                   "query": [
                     {
                       "key": "year",
-                      "value": "2029"
+                      "value": "2028"
                     }
                   ],
                   "variable": []
@@ -3527,7 +3527,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "2febdc0d-5753-45e1-ae87-e45059896c91",
+              "id": "d1085348-e01c-4364-8794-707aeed69b41",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -3542,7 +3542,7 @@
                   "query": [
                     {
                       "key": "year",
-                      "value": "2029"
+                      "value": "2028"
                     }
                   ],
                   "variable": []
@@ -3577,7 +3577,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0b9241f5-310e-45d2-8c4e-c84aacb4fbb3",
+              "id": "4ea6c9df-9546-4f50-a137-bf62195281ab",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3592,7 +3592,7 @@
                   "query": [
                     {
                       "key": "year",
-                      "value": "2029"
+                      "value": "2028"
                     }
                   ],
                   "variable": []
@@ -3627,7 +3627,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2783de37-d963-43aa-947d-bd96442df16c",
+              "id": "8407ab9a-77cd-46ce-852f-e1da49d497a7",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3642,7 +3642,7 @@
                   "query": [
                     {
                       "key": "year",
-                      "value": "2029"
+                      "value": "2028"
                     }
                   ],
                   "variable": []
@@ -3683,7 +3683,7 @@
           }
         },
         {
-          "id": "ecbddef2-f34b-43fb-aedf-370a69029f4d",
+          "id": "c5ce4d10-78e1-42a5-814c-24bee1423750",
           "name": "Mùa giá, lịch mùa và các khoảng ngày còn trống",
           "request": {
             "name": "Mùa giá, lịch mùa và các khoảng ngày còn trống",
@@ -3719,7 +3719,7 @@
           },
           "response": [
             {
-              "id": "29edba99-1043-4d10-9383-90c95328a7f6",
+              "id": "c37bc376-3596-48ff-9033-edb73be4e8b1",
               "name": "OK: { data: { seasons[{ id, code, name, adjustPct, color }], periods[{ id, seasonCode, startDate, endDate, note }], gaps[{ from, to }] } }",
               "originalRequest": {
                 "url": {
@@ -3760,7 +3760,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "826a176a-f67d-45ea-8bc2-dfa24dd9581c",
+              "id": "1de17cce-d3cd-497f-a3cc-53a694738d2f",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3805,7 +3805,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f0ff7772-caef-48d8-a7dc-10648b8d686d",
+              "id": "16644381-17e7-4d4d-a8a4-7bb473a23a7f",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -3856,7 +3856,7 @@
           }
         },
         {
-          "id": "d7662a15-2154-44df-99f0-76e6550ac52f",
+          "id": "23f6e75b-46f0-4cf0-b753-38b930eef144",
           "name": "Sửa tên, % so với giá cơ bản (-50..200), màu của mùa",
           "request": {
             "name": "Sửa tên, % so với giá cơ bản (-50..200), màu của mùa",
@@ -3876,7 +3876,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -3904,7 +3904,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+              "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3914,7 +3914,7 @@
           },
           "response": [
             {
-              "id": "a37e661d-3270-493c-a4b1-117c5f127d9b",
+              "id": "eed672dc-6d8e-434b-b530-4b160ff80159",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3932,7 +3932,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -3951,7 +3951,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3972,7 +3972,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4e49c40c-3e6c-4b85-b1f8-b23811612e28",
+              "id": "f13a3dc6-206d-41df-b522-66d13ef77da8",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -3990,7 +3990,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -4013,7 +4013,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4034,7 +4034,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b05ba9b8-1464-45e1-b1dc-351fe68e2bae",
+              "id": "f451f36f-d9d1-4aa3-bab9-4532ae36c259",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4052,7 +4052,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -4075,7 +4075,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4096,7 +4096,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b1112edb-0f82-4c7b-808b-66c6f2ae496f",
+              "id": "d203e6e8-3a36-4ddb-970a-6500b114148a",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4114,7 +4114,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -4137,7 +4137,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4158,7 +4158,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "169fed9c-33a1-4b29-abe3-5a17c549d9fd",
+              "id": "6245bb8d-6364-4c68-88fb-64395179d4a8",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4176,7 +4176,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -4199,7 +4199,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 2699.382797396713,\n  \"color\": \"#B08D57\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"adjustPct\": 8418.786649627647,\n  \"color\": \"#B08D57\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4226,7 +4226,7 @@
           }
         },
         {
-          "id": "c84cf8ab-6510-4d41-a36d-4daf2d689436",
+          "id": "45c6a882-1f76-49c4-98dd-82e909c5ed83",
           "name": "Thay toàn bộ lịch mùa (BR30); khoảng chồng lấn trả 409 SEASON_OVERLAP",
           "request": {
             "name": "Thay toàn bộ lịch mùa (BR30); khoảng chồng lấn trả 409 SEASON_OVERLAP",
@@ -4265,7 +4265,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"high\",\n      \"startDate\": \"1997-09-27\",\n      \"endDate\": \"1993-09-30\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"high\",\n      \"startDate\": \"1992-11-02\",\n      \"endDate\": \"1972-04-07\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1998-02-13\",\n      \"endDate\": \"2011-10-30\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"2012-08-10\",\n      \"endDate\": \"2016-11-29\",\n      \"note\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4275,7 +4275,7 @@
           },
           "response": [
             {
-              "id": "d41c253d-ea89-46c0-b898-84a617324e4f",
+              "id": "f66ce609-caad-4028-9356-456a18c29da3",
               "name": "OK – trả lại như GET /api/admin/seasons",
               "originalRequest": {
                 "url": {
@@ -4303,7 +4303,7 @@
                 "method": "PUT",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1956-10-09\",\n      \"endDate\": \"1950-03-26\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1957-01-12\",\n      \"endDate\": \"2026-08-18\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1983-08-29\",\n      \"endDate\": \"1949-06-20\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"holiday\",\n      \"startDate\": \"1971-08-13\",\n      \"endDate\": \"2025-05-10\",\n      \"note\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4324,7 +4324,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "63246328-0819-4da8-97f3-2ae35e947fe9",
+              "id": "587fa562-a7a0-4db0-94c4-91f8458f426b",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -4356,7 +4356,7 @@
                 "method": "PUT",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1956-10-09\",\n      \"endDate\": \"1950-03-26\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1957-01-12\",\n      \"endDate\": \"2026-08-18\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1983-08-29\",\n      \"endDate\": \"1949-06-20\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"holiday\",\n      \"startDate\": \"1971-08-13\",\n      \"endDate\": \"2025-05-10\",\n      \"note\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4377,7 +4377,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "cae689b1-48bc-4d03-8fcd-40157cc892f0",
+              "id": "aa77d92c-586f-40be-806b-95a2efba20e8",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4409,7 +4409,7 @@
                 "method": "PUT",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1956-10-09\",\n      \"endDate\": \"1950-03-26\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1957-01-12\",\n      \"endDate\": \"2026-08-18\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1983-08-29\",\n      \"endDate\": \"1949-06-20\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"holiday\",\n      \"startDate\": \"1971-08-13\",\n      \"endDate\": \"2025-05-10\",\n      \"note\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4430,7 +4430,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9baa6200-6b7f-448d-9ecc-25aad32c1ace",
+              "id": "a8748f86-1588-4c2a-8a81-90587f706495",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4462,7 +4462,7 @@
                 "method": "PUT",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1956-10-09\",\n      \"endDate\": \"1950-03-26\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1957-01-12\",\n      \"endDate\": \"2026-08-18\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1983-08-29\",\n      \"endDate\": \"1949-06-20\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"holiday\",\n      \"startDate\": \"1971-08-13\",\n      \"endDate\": \"2025-05-10\",\n      \"note\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4483,7 +4483,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c41a2bce-1ca0-4fe8-9d3c-ace72cee94ae",
+              "id": "8f5f8dd2-d885-441b-a6ac-a0ab7385a407",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4515,7 +4515,7 @@
                 "method": "PUT",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1956-10-09\",\n      \"endDate\": \"1950-03-26\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1957-01-12\",\n      \"endDate\": \"2026-08-18\",\n      \"note\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"periods\": [\n    {\n      \"seasonCode\": \"low\",\n      \"startDate\": \"1983-08-29\",\n      \"endDate\": \"1949-06-20\",\n      \"note\": \"string\"\n    },\n    {\n      \"seasonCode\": \"holiday\",\n      \"startDate\": \"1971-08-13\",\n      \"endDate\": \"2025-05-10\",\n      \"note\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4542,7 +4542,7 @@
           }
         },
         {
-          "id": "822539d0-d1ec-4665-b5a2-62d9db1dec96",
+          "id": "2a7fe480-8748-4bfe-820a-157641fe307d",
           "name": "Danh sách gói giá kèm hạng phòng áp dụng",
           "request": {
             "name": "Danh sách gói giá kèm hạng phòng áp dụng",
@@ -4578,7 +4578,7 @@
           },
           "response": [
             {
-              "id": "619bf0dd-d204-4c76-bb4f-efc640f3a2c3",
+              "id": "1eb8a640-3350-4678-9a93-332e5b270735",
               "name": "OK: { data: [{ id, code, name, description, adjustType, adjustValue, refundable, freeCancelHours, includesBreakfast, allowPayAtHotel, isActive, roomTypeIds }] }",
               "originalRequest": {
                 "url": {
@@ -4619,7 +4619,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "55aef163-27f8-4608-96c6-b1b575d222f9",
+              "id": "bb9289b1-19f1-4d8e-bdbd-eb40480e7a7b",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4664,7 +4664,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b0ab2378-aacd-41d5-806b-e3bddbb3368c",
+              "id": "46353b0b-9469-430a-b379-f9944773cf7a",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4715,7 +4715,7 @@
           }
         },
         {
-          "id": "185a4532-e651-4416-baf2-b3893ed050be",
+          "id": "86251203-0a5b-4d1b-8a05-617a31225b68",
           "name": "Tạo gói giá (BR12, BR15, BR18)",
           "request": {
             "name": "Tạo gói giá (BR12, BR15, BR18)",
@@ -4754,7 +4754,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": false,\n  \"isActive\": true,\n  \"roomTypeIds\": [\n    7945,\n    4510\n  ]\n}",
+              "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": false,\n  \"isActive\": true,\n  \"roomTypeIds\": [\n    5191,\n    2523\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4764,7 +4764,7 @@
           },
           "response": [
             {
-              "id": "0049e151-3e01-4eb4-92ac-951090795b0f",
+              "id": "881ba955-5c85-46b7-9269-8d5bb850568f",
               "name": "Đã tạo",
               "originalRequest": {
                 "url": {
@@ -4792,7 +4792,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4813,7 +4813,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "9b41b027-6d6a-497a-a651-6da81f3e8576",
+              "id": "1cd09df4-9f20-42df-b89e-709001ce6e90",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -4845,7 +4845,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4866,7 +4866,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f724012e-3fb9-4b05-a63f-9194bd625e6c",
+              "id": "b9787e49-3ed9-43b6-bd66-f3be644e3e53",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4898,7 +4898,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4919,7 +4919,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "44f43bb0-7578-49be-9a11-48f1f4490b22",
+              "id": "79cc07a4-1628-4d24-a887-60cf4f9bf107",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -4951,7 +4951,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4972,7 +4972,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "8b270b26-67f3-4da2-8100-3b54691e09a0",
+              "id": "dabd720d-9b98-4988-a9d4-9ff3b2acca9b",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5004,7 +5004,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5031,7 +5031,7 @@
           }
         },
         {
-          "id": "677fe4a9-deed-4b65-8e6f-a7e5392708fd",
+          "id": "e69bf692-3d73-4134-9d04-0a4e3d029254",
           "name": "Sửa gói giá. % từ -90 đến 100; gói không hoàn hủy không có giờ hủy miễn phí",
           "request": {
             "name": "Sửa gói giá. % từ -90 đến 100; gói không hoàn hủy không có giờ hủy miễn phí",
@@ -5051,7 +5051,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -5079,7 +5079,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+              "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5089,7 +5089,7 @@
           },
           "response": [
             {
-              "id": "c1246dbb-912b-46bd-b1ea-111fcab58887",
+              "id": "4a140f5b-b6a9-4718-8349-546c9d922fe3",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5107,7 +5107,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5126,7 +5126,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5147,7 +5147,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1f12aa3d-5326-4ca2-b3ca-e686d8fd4cce",
+              "id": "2221aa62-5ea2-45b8-b23e-af380419aa86",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -5165,7 +5165,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5188,7 +5188,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5209,7 +5209,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ac7b1dea-b5eb-481e-9035-268697ed3059",
+              "id": "f9539f6b-95ad-464c-a2dd-08791f63e36c",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5227,7 +5227,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5250,7 +5250,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5271,7 +5271,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0225f767-4801-41db-ab6c-2a1ceaa3be30",
+              "id": "432206ba-347f-474f-80cf-26efeeed32df",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5289,7 +5289,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5312,7 +5312,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5333,7 +5333,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2b75b0d6-5d82-4205-a168-c9dacf693ed4",
+              "id": "26bd308e-fb56-4926-ad0f-dfb9db3ddefa",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5351,7 +5351,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5374,7 +5374,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"percent\",\n  \"adjustValue\": -15,\n  \"refundable\": true,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": true,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    1041,\n    7625\n  ]\n}",
+                  "raw": "{\n  \"code\": \"long_stay\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"adjustType\": \"amount\",\n  \"adjustValue\": -15,\n  \"refundable\": false,\n  \"freeCancelHours\": 48,\n  \"includesBreakfast\": false,\n  \"allowPayAtHotel\": true,\n  \"isActive\": false,\n  \"roomTypeIds\": [\n    2340,\n    8067\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5401,7 +5401,7 @@
           }
         },
         {
-          "id": "4e5015db-18de-44a8-a683-a02044f7700b",
+          "id": "922c151e-9d9b-4fe2-9642-8a66c89101f7",
           "name": "Danh sách dịch vụ thêm",
           "request": {
             "name": "Danh sách dịch vụ thêm",
@@ -5437,7 +5437,7 @@
           },
           "response": [
             {
-              "id": "5274a6b3-b71b-41bc-a2a2-99ae198c56c2",
+              "id": "f2acbf8c-194b-4797-9704-710c0ec65ac7",
               "name": "OK: { data: [{ id, code, name, description, price, unit, maxQuantity, limitScope, priceOnRequest, requiresConfirmation, isActive }] }",
               "originalRequest": {
                 "url": {
@@ -5478,7 +5478,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "50ec097c-7a6e-4ae6-ad2f-c9ffcba19b84",
+              "id": "df0b105e-2094-440d-981d-ce767f22b6d5",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5523,7 +5523,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "74466533-e3f4-4ae3-aa1b-b7d2f9b7ad41",
+              "id": "f5ef17c2-971d-4fd6-b019-d484dce2f234",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5574,7 +5574,7 @@
           }
         },
         {
-          "id": "88faf9b3-44af-4036-8324-c3dd904a35d0",
+          "id": "517f4fb3-19f4-4ff7-8350-ffd6e4569a9c",
           "name": "Tạo dịch vụ thêm (FR06.04)",
           "request": {
             "name": "Tạo dịch vụ thêm (FR06.04)",
@@ -5613,7 +5613,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+              "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5623,7 +5623,7 @@
           },
           "response": [
             {
-              "id": "15bb6f01-eea4-4746-a3ae-badda1dc4c06",
+              "id": "12819094-b221-4ec1-ae13-9d800873e113",
               "name": "Đã tạo",
               "originalRequest": {
                 "url": {
@@ -5651,7 +5651,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5672,7 +5672,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "6296da43-eede-4acb-b15f-5e4e660e224a",
+              "id": "021bd71a-9adf-4f50-96ea-86be37b5f365",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -5704,7 +5704,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5725,7 +5725,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d300bf67-dae5-4a04-a4cb-b07e69c29ed0",
+              "id": "21f405ca-c091-4650-a49b-38378af1a95b",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5757,7 +5757,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5778,7 +5778,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ea4b6931-c16c-489c-b195-4c5b48f1ce6f",
+              "id": "73386d41-4a8a-47ed-9ec0-8745a3a12576",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5810,7 +5810,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5831,7 +5831,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e3e882e1-c7fd-49e1-bb95-1a22ec831b8c",
+              "id": "91d9b0bd-71f9-42da-93ea-2eb0fac6ffd4",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -5863,7 +5863,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -5890,7 +5890,7 @@
           }
         },
         {
-          "id": "bc89ca75-43fe-4ccf-b177-7ff675511302",
+          "id": "de772a23-7bb7-4c8a-87d4-7bc8de8b42d6",
           "name": "Sửa giá, đơn vị, giới hạn, trạng thái dịch vụ thêm",
           "request": {
             "name": "Sửa giá, đơn vị, giới hạn, trạng thái dịch vụ thêm",
@@ -5910,7 +5910,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "id",
                   "description": "(Required) "
                 }
@@ -5938,7 +5938,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+              "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5948,7 +5948,7 @@
           },
           "response": [
             {
-              "id": "a50e8f00-2938-4827-be15-3a5df4bf7dd8",
+              "id": "24e6260f-f1b1-41eb-80a5-c4233f224c8d",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5966,7 +5966,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -5985,7 +5985,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -6006,7 +6006,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8bc5b3d2-57e9-4c02-889e-538a57dfb07d",
+              "id": "c63c603b-c816-439b-8d4d-2d68ee2ffbdc",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -6024,7 +6024,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -6047,7 +6047,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -6068,7 +6068,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a2e9beae-5629-42d3-9d88-ff4cbd513ef6",
+              "id": "1ea5deca-225a-4d85-92e0-1b1a07acccb4",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6086,7 +6086,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -6109,7 +6109,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -6130,7 +6130,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b7852fd6-c3b5-44fb-be53-48a26e1d7d19",
+              "id": "5540c78c-fb62-4cc5-8b22-e9e3456647b1",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6148,7 +6148,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -6171,7 +6171,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -6192,7 +6192,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2e6b57f7-9d35-4a0b-bbba-bbba3f6b440c",
+              "id": "99be8dbb-71c7-449d-9f96-618ae34be2d9",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6210,7 +6210,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "id",
                       "description": "(Required) "
                     }
@@ -6233,7 +6233,7 @@
                 "method": "PATCH",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 3513,\n  \"unit\": \"per_booking\",\n  \"maxQuantity\": 9117,\n  \"limitScope\": \"per_room\",\n  \"priceOnRequest\": true,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\",\n  \"nameEn\": \"string\",\n  \"description\": \"string\",\n  \"price\": 8153,\n  \"unit\": \"per_unit\",\n  \"maxQuantity\": 5736,\n  \"limitScope\": \"per_booking\",\n  \"priceOnRequest\": false,\n  \"requiresConfirmation\": true,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -6263,7 +6263,7 @@
       "event": []
     },
     {
-      "id": "30ae6641-7014-461f-a64b-00fc63ff1a31",
+      "id": "e65f42f3-ec1e-4d82-a068-3b81c7d4b482",
       "name": "Đặt phòng",
       "description": {
         "content": "MB01-101 – khóa giữ phòng tạm thời 10 phút (BR09, BR10)",
@@ -6271,7 +6271,7 @@
       },
       "item": [
         {
-          "id": "b2f76720-5433-4607-ba7d-326d0531e895",
+          "id": "6671be31-3537-4dad-a38e-16df3309e67e",
           "name": "Giữ phòng 10 phút (không bắt buộc đăng nhập)",
           "request": {
             "name": "Giữ phòng 10 phút (không bắt buộc đăng nhập)",
@@ -6314,7 +6314,7 @@
           },
           "response": [
             {
-              "id": "e7c093e9-6bcc-4a0d-9bf0-30fb265d9e0f",
+              "id": "7865fe78-57af-4504-b9fe-f905d1398636",
               "name": "Đã giữ phòng: code, holdToken, expiresAt, holdMinutes, checkIn, checkOut, nights, rooms",
               "originalRequest": {
                 "url": {
@@ -6352,7 +6352,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "e6e825de-67a6-40a5-83c7-e7a35eec8388",
+              "id": "6aeece3e-baeb-42ec-9f83-2c54cc4c125e",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -6396,7 +6396,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a76adf0f-5ee5-4eb7-8f29-380e12183af5",
+              "id": "a3812e5b-1128-40ff-8b1c-861ec5bdf106",
               "name": "Không tìm thấy hạng phòng",
               "originalRequest": {
                 "url": {
@@ -6434,7 +6434,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "06734b12-c708-49b3-8c7a-85e3a9f1fbda",
+              "id": "1e896465-247b-4832-aed7-ea7786e57df2",
               "name": "ROOMS_UNAVAILABLE – không còn đủ phòng",
               "originalRequest": {
                 "url": {
@@ -6472,7 +6472,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "3f05048d-c491-480a-bfb9-bf7149e143ab",
+              "id": "0ae55d4e-8bf4-4341-9efd-52c317328471",
               "name": "Gọi quá nhiều lần",
               "originalRequest": {
                 "url": {
@@ -6514,12 +6514,200 @@
           "protocolProfileBehavior": {
             "disableBodyPruning": true
           }
+        },
+        {
+          "id": "bd4c20ea-24f9-4b7b-8ce3-1c762fda3ecb",
+          "name": "Khách hủy giữ phòng, phòng trống lại ngay",
+          "request": {
+            "name": "Khách hủy giữ phòng, phòng trống lại ngay",
+            "description": {
+              "content": "Gửi `holdToken` nhận được lúc giữ phòng. Gọi lại trên đơn đã hủy hoặc hết hạn vẫn trả 204.\nĐơn hết 10 phút mà chưa thanh toán được server tự chuyển sang `expired` (chu kỳ mặc định 30 giây).\n",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "booking-holds",
+                ":code"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "ML-1312-0001",
+                  "key": "code",
+                  "description": "(Required) "
+                }
+              ]
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": "(Required) ",
+                "key": "X-Hold-Token",
+                "value": "string"
+              }
+            ],
+            "method": "DELETE",
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "94875c95-7840-40f2-b8ba-cb2744f3c898",
+              "name": "Đã nhả phòng",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "booking-holds",
+                    ":code"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "ML-1312-0001",
+                      "key": "code",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": "(Required) ",
+                    "key": "X-Hold-Token",
+                    "value": "string"
+                  }
+                ],
+                "method": "DELETE",
+                "body": {}
+              },
+              "status": "No Content",
+              "code": 204,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2a6959eb-9ab5-4169-8787-dee5af8eac23",
+              "name": "Mã đơn hoặc holdToken không đúng",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "booking-holds",
+                    ":code"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "ML-1312-0001",
+                      "key": "code",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": "(Required) ",
+                    "key": "X-Hold-Token",
+                    "value": "string"
+                  }
+                ],
+                "method": "DELETE",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "a0c5766c-140d-4aed-a0a1-f24d43e9bbab",
+              "name": "BOOKING_NOT_RELEASABLE – đơn đã xác nhận hoặc đã thanh toán",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "booking-holds",
+                    ":code"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "ML-1312-0001",
+                      "key": "code",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": "(Required) ",
+                    "key": "X-Hold-Token",
+                    "value": "string"
+                  }
+                ],
+                "method": "DELETE",
+                "body": {}
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
         }
       ],
       "event": []
     },
     {
-      "id": "7a71d5c4-eb5d-4ece-b112-06bbdf032b18",
+      "id": "e152fe2c-a2eb-4e40-a825-ed1758d453ac",
       "name": "Yêu thích",
       "description": {
         "content": "MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)",
@@ -6527,7 +6715,7 @@
       },
       "item": [
         {
-          "id": "4bd1b5c3-2660-4c04-b661-1999db0c18bc",
+          "id": "2d0ba4e1-d1b6-431c-9fb1-6cc7d04d7290",
           "name": "Danh sách hạng phòng yêu thích, mới lưu trước (P15)",
           "request": {
             "name": "Danh sách hạng phòng yêu thích, mới lưu trước (P15)",
@@ -6563,7 +6751,7 @@
           },
           "response": [
             {
-              "id": "09100b4c-2d60-4ba9-9e00-80509bb9a481",
+              "id": "6700724e-a7f6-4eb6-8934-19f9b0063b71",
               "name": "OK: { data: [{ roomTypeId, slug, name, shortDescription, areaM2, capacity, priceFrom, coverImage, savedAt }], meta: { total } }",
               "originalRequest": {
                 "url": {
@@ -6604,7 +6792,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8f1110fd-0bcb-4f88-ab5c-494ff6ac1831",
+              "id": "9b611689-c5bf-4f31-a251-06e27ad229e8",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6649,7 +6837,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5c1be7ba-36bb-44bd-baab-69072ff054e7",
+              "id": "640ff2d6-555f-48f7-b165-3ba385e0dd85",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6700,7 +6888,7 @@
           }
         },
         {
-          "id": "aa043ccd-8ec7-47a4-9d33-51af39878b64",
+          "id": "d0bf9125-ab42-4227-b8bb-4ed5c69836dc",
           "name": "Lưu yêu thích (idempotent, tối đa 50 hạng)",
           "request": {
             "name": "Lưu yêu thích (idempotent, tối đa 50 hạng)",
@@ -6720,7 +6908,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "roomTypeId",
                   "description": "(Required) "
                 }
@@ -6745,7 +6933,7 @@
           },
           "response": [
             {
-              "id": "57a2f376-7072-43bc-9207-1a4da080ed77",
+              "id": "9881fc11-c9da-4a9c-9cac-5a3446a773ea",
               "name": "Đã lưu",
               "originalRequest": {
                 "url": {
@@ -6763,7 +6951,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -6795,7 +6983,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "58c28d19-55eb-489d-95c1-8cef405ec105",
+              "id": "46bdc602-2f04-4370-853c-240216cba63f",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -6813,7 +7001,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -6849,7 +7037,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "90b574e0-587c-4114-905e-cc30889d8791",
+              "id": "c44c0a84-fd9b-4026-bbac-db8a2503219c",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6867,7 +7055,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -6903,7 +7091,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "538c6ee7-df6e-4332-9ffe-c9471f41a6c5",
+              "id": "b43bc5fe-3958-489b-b1fc-914f6a28524e",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6921,7 +7109,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -6957,7 +7145,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "820557f4-b871-40ad-8cf3-b93cc6c1a47e",
+              "id": "46347c88-a722-4086-b13e-00556a94c563",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -6975,7 +7163,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -7017,7 +7205,7 @@
           }
         },
         {
-          "id": "c86f3de6-5c4d-4ab6-95fb-ccdd2745532e",
+          "id": "5bf75998-7095-4cba-81db-271733d07f86",
           "name": "Bỏ yêu thích (idempotent)",
           "request": {
             "name": "Bỏ yêu thích (idempotent)",
@@ -7037,7 +7225,7 @@
                 {
                   "disabled": false,
                   "type": "any",
-                  "value": "4002",
+                  "value": "4767",
                   "key": "roomTypeId",
                   "description": "(Required) "
                 }
@@ -7062,7 +7250,7 @@
           },
           "response": [
             {
-              "id": "3f2772ba-e2bf-453a-8429-b19eee255842",
+              "id": "6d16a143-1977-4d12-be9d-6a01b15a9a7b",
               "name": "Đã bỏ",
               "originalRequest": {
                 "url": {
@@ -7080,7 +7268,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -7112,7 +7300,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "6c5fd5de-4b90-4ed5-94ed-9e93659b719d",
+              "id": "a45ae58f-2d60-4cbc-8712-ee0a5fc8e2c4",
               "name": "Dữ liệu không hợp lệ",
               "originalRequest": {
                 "url": {
@@ -7130,7 +7318,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -7166,7 +7354,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9051d475-37f5-42e6-88c3-009bfd85bdbd",
+              "id": "0bb9aa35-b15c-4316-9acf-f8333ec9030b",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -7184,7 +7372,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -7220,7 +7408,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f36d42be-86c8-455e-a81c-d09507940dde",
+              "id": "b9d940ae-a9f8-4383-b39d-0817398350b4",
               "name": "Lỗi",
               "originalRequest": {
                 "url": {
@@ -7238,7 +7426,7 @@
                     {
                       "disabled": false,
                       "type": "any",
-                      "value": "4002",
+                      "value": "4767",
                       "key": "roomTypeId",
                       "description": "(Required) "
                     }
@@ -7291,7 +7479,7 @@
     }
   ],
   "info": {
-    "_postman_id": "d0356056-e0f1-4a81-ae55-14f1e0aefe7c",
+    "_postman_id": "5e7dff1c-32ba-4f53-b294-7b1b1b607a8a",
     "name": "Mộc Lam Boutique API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {

@@ -250,6 +250,20 @@ paths:
         '404': { description: Không tìm thấy hạng phòng }
         '409': { description: 'ROOMS_UNAVAILABLE – không còn đủ phòng' }
         '429': { description: Gọi quá nhiều lần }
+  /api/booking-holds/{code}:
+    delete:
+      tags: [Đặt phòng]
+      summary: Khách hủy giữ phòng, phòng trống lại ngay
+      description: |
+        Gửi `holdToken` nhận được lúc giữ phòng. Gọi lại trên đơn đã hủy hoặc hết hạn vẫn trả 204.
+        Đơn hết 10 phút mà chưa thanh toán được server tự chuyển sang `expired` (chu kỳ mặc định 30 giây).
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string }, example: ML-1312-0001 }
+        - { name: X-Hold-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        '204': { description: Đã nhả phòng }
+        '404': { description: Mã đơn hoặc holdToken không đúng }
+        '409': { description: 'BOOKING_NOT_RELEASABLE – đơn đã xác nhận hoặc đã thanh toán' }
   /api/room-types:
     get:
       tags: [Hạng phòng]

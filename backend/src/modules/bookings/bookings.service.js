@@ -92,4 +92,28 @@ async function createHold({ stay, adults, children, rooms }, userId = null, now 
   });
 }
 
-module.exports = { createHold, holdToken };
+const releaseExpired = () => repo.expireOverdue(db);
+
+function isHoldToken(code, token) {
+  const expected = Buffer.from(holdToken(code));
+  const given = Buffer.from(String(token ?? ''));
+  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+}
+
+/** MB01-102: khách bỏ giữ phòng. Gọi lại trên đơn đã hủy hoặc hết hạn thì không làm gì. */
+async function releaseHold(code, token) {
+  // Sai token trả 404 như mã đơn không tồn tại, để không dò được mã đơn của người khác
+  const missing = () => notFound('Không tìm thấy phiên giữ phòng');
+  if (!isHoldToken(code, token)) throw missing();
+  await inTransaction(async (client) => {
+    const booking = await repo.findBookingForUpdate(client, code);
+    if (!booking) throw missing();
+    if (['cancelled', 'expired'].includes(booking.status)) return;
+    if (!['holding', 'pending_payment'].includes(booking.status) || booking.payment_status !== 'unpaid') {
+      throw conflict('Đơn đã xác nhận hoặc đã thanh toán, không hủy được ở bước giữ phòng', 'BOOKING_NOT_RELEASABLE');
+    }
+    await repo.cancelBooking(client, booking.id, 'Khách hủy giữ phòng');
+  });
+}
+
+module.exports = { createHold, releaseHold, releaseExpired, holdToken };
