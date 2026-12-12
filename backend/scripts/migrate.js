@@ -28,7 +28,7 @@ async function migrate({ reset = false } = {}) {
       console.log(`✓ ${file}`);
     } catch (err) {
       await client.query('ROLLBACK');
-      throw new Error(`${file}: ${err.message}`);
+      throw new Error(`${file}: ${err.message}`, { cause: err });
     } finally {
       client.release();
     }

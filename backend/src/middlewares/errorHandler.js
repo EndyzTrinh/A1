@@ -6,7 +6,6 @@ function notFoundRoute(req, res, next) {
 }
 
 // Middleware bắt lỗi tập trung; MB01-87: lỗi 500 được ghi log kèm mã yêu cầu và trả mã này cho client
-// eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     err = new HttpError(400, 'INVALID_JSON', 'Dữ liệu gửi lên không phải JSON hợp lệ');
