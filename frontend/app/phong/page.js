@@ -2,6 +2,7 @@ import Link from 'next/link';
 import SearchBar from '../SearchBar';
 import { apiGet, formatVnd } from '@/lib/api';
 import RoomImage from '@/components/RoomImage';
+import FavoriteButton from '@/components/FavoriteButton';
 import FilterPanel from './FilterPanel';
 
 export const metadata = { title: 'Phòng nghỉ – Mộc Lam Boutique Hotel' };
@@ -88,7 +89,10 @@ function RoomCard({ room, stay }) {
         <RoomImage src={room.coverImage} alt="" />
       </Link>
       <div className="flex flex-col p-5">
-        <h2 className="font-display text-2xl font-semibold text-moss-900 md:text-[28px]"><Link href={href}>{room.name}</Link></h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="font-display text-2xl font-semibold text-moss-900 md:text-[28px]"><Link href={href}>{room.name}</Link></h2>
+          <FavoriteButton roomTypeId={room.id} roomName={room.name} />
+        </div>
         <ul className="mt-2 flex flex-wrap gap-2 text-xs text-ink-2">
           {[`${room.areaM2} m²`, `${room.capacity.adults} người lớn${room.capacity.children ? ` + ${room.capacity.children} trẻ em` : ''}`, BED_LABEL[room.bedType],
             room.hasBalcony && 'Ban công', room.bathtub && `Bồn tắm${room.bathtub === 'lo-thien' ? ' lộ thiên' : ''}`].filter(Boolean)

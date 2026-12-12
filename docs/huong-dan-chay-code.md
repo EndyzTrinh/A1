@@ -54,6 +54,22 @@ Dán vào nút **Authorize** trên Swagger.
 - Chức năng: tìm, lọc theo vai trò và trạng thái, mời nhân viên (dev trả link kích hoạt mở trang /admin/kich-hoat), đổi vai trò Lễ tân ↔ Quản trị viên, khóa / mở khóa, tạo link đặt lại mật khẩu, xem ma trận quyền.
 - Khi MB01-83 xong, trang đăng nhập lưu token vào sessionStorage khóa `moclam.accessToken` (xem frontend/lib/clientApi.js) là trang A10 dùng được ngay.
 
+## Bảng giá và dịch vụ (A07, MB01-42)
+
+Mở http://localhost:3000/admin/bang-gia bằng token Quản trị viên (`npm run dev:token -- admin@moclam.local`).
+Có 4 tab: lưới giá hạng × tháng (giá ngày thường / cuối tuần theo mùa), sửa % mùa và lịch mùa (không cho chồng lấn, báo ngày còn trống),
+gói giá (điều chỉnh %, số tiền/đêm, hoàn hủy, hạng áp dụng) và dịch vụ thêm. API: `GET /api/admin/rates`, `GET /api/admin/seasons`,
+`PATCH /api/admin/seasons/{id}`, `PUT /api/admin/season-periods`, `GET|POST /api/admin/rate-plans`, `PATCH /api/admin/rate-plans/{id}`,
+`GET|POST /api/admin/addons`, `PATCH /api/admin/addons/{id}` (quyền `rates.manage`, có ghi nhật ký thao tác).
+Chưa làm: sửa giá riêng từng ngày (bảng `seasonal_rates`), để Sprint sau nếu khách sạn cần.
+
+## Hạng phòng yêu thích (MB01-43)
+
+Khách đăng nhập bấm biểu tượng trái tim ở trang Phòng nghỉ (P03) hoặc Chi tiết phòng (P04); danh sách xem ở Tài khoản → tab Yêu thích.
+Chưa đăng nhập thì chuyển sang trang Đăng nhập. API: `GET /api/me/favorites`, `PUT|DELETE /api/me/favorites/{roomTypeId}` (quyền `favorites.manage`,
+chỉ vai trò Khách; tối đa 50 hạng). Trong lúc chờ API đăng nhập (MB01-83), có thể thử bằng token `npm run dev:token -- khach@moclam.local`
+dán vào sessionStorage khóa `moclam.accessToken`.
+
 ## Giao diện khách hàng (Sprint 3: MB01-36, 37, 38, 90)
 
 | Đường dẫn | Màn hình Figma | API dùng |

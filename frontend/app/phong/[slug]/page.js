@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import SearchBar from '../../SearchBar';
 import Icon from '@/components/Icon';
 import RoomImage from '@/components/RoomImage';
+import FavoriteButton from '@/components/FavoriteButton';
 import { apiGet, formatVnd } from '@/lib/api';
 
 // P04 – Chi tiết hạng phòng (MB01-38), dùng API GET /api/room-types/:slug (MB01-85).
@@ -113,7 +114,10 @@ export default async function RoomDetailPage({ params, searchParams }) {
         </ol>
       </nav>
 
-      <h1 className="mt-4 font-display text-[36px] font-semibold leading-tight text-moss-900 md:text-[48px]">{room.name}</h1>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <h1 className="font-display text-[36px] font-semibold leading-tight text-moss-900 md:text-[48px]">{room.name}</h1>
+        <FavoriteButton roomTypeId={room.id} roomName={room.name} className="mt-2" />
+      </div>
       {room.nameEn && <p className="text-ink-2">{room.nameEn}</p>}
 
       {/* Gallery: 1 ảnh lớn + 2 ảnh nhỏ (desktop), vuốt ngang (mobile) */}
