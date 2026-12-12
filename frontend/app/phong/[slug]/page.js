@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import BookNowButton from '@/components/BookNowButton';
 import SearchBar from '../../SearchBar';
 import Icon from '@/components/Icon';
 import RoomImage from '@/components/RoomImage';
@@ -55,10 +56,11 @@ function PriceWidget({ room, stay }) {
             : <p className="mt-3 text-sm text-success">Còn {a.availableRooms} phòng trống.</p>}
         </>
       )}
-      <button type="button" disabled className="btn-primary mt-4 w-full" aria-describedby="dat-phong-note">Đặt ngay</button>
-      <p id="dat-phong-note" className="mt-2 text-xs text-ink-2">
-        Đặt phòng trực tuyến mở ở Sprint 4. Hiện vui lòng gọi <a className="underline" href="tel:028xxxxxxxx">028 xxxx xxxx</a>.
-      </p>
+      <BookNowButton
+        roomTypeSlug={room.slug}
+        stay={stay}
+        ready={Boolean(a && room.fitsGuests && !a.soldOut)}
+      />
       <div className="mt-5 border-t border-line pt-4">
         <p className="mb-2 text-sm font-semibold text-moss-900">{a ? 'Đổi ngày' : 'Chọn ngày'}</p>
         <SearchBar key={`${stay.checkin}-${stay.checkout}`} variant="panel" action="" values={stay} />
