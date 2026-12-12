@@ -86,7 +86,16 @@ async function pickAvailableRooms(client, roomTypeId, checkIn, checkOut, count, 
       LIMIT $6`,
     [checkIn, checkOut, roomTypeId, BLOCKING_BOOKING_STATUSES, excludeBookingId, count],
   );
-  return rows.map((r) => r.id);
+  const ids = rows.map((r) => r.id);
+  // MB01-101: khóa giữ quá hạn chưa được dọn vẫn chiếm chỗ trong ràng buộc room_locks_no_overlap, nên xóa trước
+  if (ids.length) {
+    await client.query(
+      `DELETE FROM room_locks
+        WHERE lock_type = 'hold' AND expires_at <= now() AND room_id = ANY($1) AND start_date < $3 AND end_date > $2`,
+      [ids, checkIn, checkOut],
+    );
+  }
+  return ids;
 }
 
 module.exports = { countAvailableRooms, nightlyAvailability, pickAvailableRooms, BLOCKING_BOOKING_STATUSES };
