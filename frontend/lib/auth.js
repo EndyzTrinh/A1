@@ -1,6 +1,6 @@
 'use client';
 
-import { api, setToken } from './clientApi';
+import { api, setRefreshToken, setToken } from './clientApi';
 
 // Gọi API xác thực của MB01-83. Tên đường dẫn theo dự kiến trong auth.routes.js;
 // khi backend chốt khác, chỉ cần sửa ở đây.
@@ -22,7 +22,10 @@ export async function authRequest(key, body) {
     const field = res.error?.details?.field;
     return { ok: false, error: res.error?.message || 'Có lỗi xảy ra, vui lòng thử lại', fieldErrors: field ? { [field]: res.error.message } : {} };
   }
-  if (res.data?.accessToken) setToken(res.data.accessToken);
+  if (res.data?.accessToken) {
+    setToken(res.data.accessToken);
+    setRefreshToken(res.data.refreshToken);
+  }
   return { ok: true, data: res.data };
 }
 
