@@ -5,6 +5,9 @@ const request = require('supertest');
 const app = require('../../src/app');
 const { db, tokenFor } = require('../helpers');
 
+// Ép phiên CSDL sang UTC (như máy chủ thật và CI) để lỗi múi giờ lộ ra trên mọi máy
+db.pool.on('connect', (client) => client.query("SET timezone = 'UTC'"));
+
 let admin;
 let receptionist;
 beforeAll(async () => {
@@ -99,5 +102,22 @@ describe('MB01-87 – Nhật ký thao tác quản trị (audit_logs)', () => {
     const res = await request(app).get('/api/admin/permissions/matrix').set('Authorization', admin).expect(200);
     const perm = Object.fromEntries(res.body.data.permissions.map((p) => [p.code, p.roles]));
     expect(perm['audit.view']).toEqual({ guest: false, receptionist: false, admin: true });
+  });
+});
+
+describe('MB01-87 – lọc theo ngày tính theo giờ Việt Nam, không theo múi giờ của máy chủ CSDL', () => {
+  // 18:30 UTC ngày 10/05 là 01:30 ngày 11/05 ở Việt Nam
+  const AT = '2026-05-10T18:30:00Z';
+  const count = async (from, to) => (await request(app)
+    .get(`/api/admin/audit-logs?entity=kiem-thu-ngay&from=${from}&to=${to}`).set('Authorization', admin).expect(200)).body.meta.total;
+
+  beforeAll(async () => {
+    await db.query("INSERT INTO audit_logs (action, entity, created_at) VALUES ('test.ngay', 'kiem-thu-ngay', $1)", [AT]);
+  });
+  afterAll(() => db.query("DELETE FROM audit_logs WHERE entity = 'kiem-thu-ngay'"));
+
+  test('thao tác lúc 01:30 giờ Việt Nam thuộc ngày hôm đó, không thuộc ngày trước', async () => {
+    expect(await count('2026-05-11', '2026-05-11')).toBe(1);
+    expect(await count('2026-05-10', '2026-05-10')).toBe(0);
   });
 });
