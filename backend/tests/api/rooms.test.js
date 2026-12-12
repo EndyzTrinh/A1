@@ -1,6 +1,6 @@
 const request = require('supertest');
 const app = require('../../src/app');
-const { db, nextMonday, roomIds, clearBookings, addDays, today } = require('../helpers');
+const { db, nextMonday, roomIds, clearBookings, addDays, today, weekdayPrice } = require('../helpers');
 
 afterEach(clearBookings);
 afterAll(() => db.pool.end());
@@ -34,8 +34,11 @@ describe('MB01-85 – Danh mục hạng phòng', () => {
       name: 'Phòng Đôi Ban Công Sài Gòn',
       capacity: { adults: 2, children: 1 },
       totalRooms: 7,
-      availability: { availableRooms: 7, nights: 2, total: 4200000, soldOut: false },
+      availability: { availableRooms: 7, nights: 2, soldOut: false },
     });
+    // MB01-104: giá theo mùa của từng đêm (đêm thứ Hai, thứ Ba không phụ thu cuối tuần)
+    const expected = (await weekdayPrice(2100000, MON)) + (await weekdayPrice(2100000, addDays(MON, 1)));
+    expect(res.body.data.availability.total).toBe(expected);
     expect(res.body.data.amenities.length).toBeGreaterThan(0);
   });
 
@@ -166,7 +169,8 @@ describe('MB01-88 – Lọc phòng nâng cao (FR02.04)', () => {
       .get(`/api/room-types?checkin=${MON}&checkout=${WED}&adults=2&view=song&balcony=true&sort=price_desc`)
       .expect(200);
     expect(slugs(res)).toEqual(['saigon-balcony-twin', 'saigon-balcony-double']);
-    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 5, total: 2200000 * 2 });
+    const expected = (await weekdayPrice(2200000, MON)) + (await weekdayPrice(2200000, addDays(MON, 1)));
+    expect(res.body.data[0].availability).toMatchObject({ availableRooms: 5, total: expected });
   });
 
   test('GET /api/room-types/filters trả dữ liệu dựng bộ lọc', async () => {

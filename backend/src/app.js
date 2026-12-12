@@ -14,6 +14,7 @@ const auditRoutes = require('./modules/audit/audit.routes');
 const ratesRoutes = require('./modules/rates/rates.routes');
 const favoritesRoutes = require('./modules/favorites/favorites.routes');
 const availabilityRoutes = require('./modules/availability/availability.routes');
+const pricingRoutes = require('./modules/pricing/pricing.routes');
 const { requestLogger } = require('./middlewares/requestLogger');
 const { createLimiters } = require('./middlewares/rateLimit');
 const { notFoundRoute, errorHandler } = require('./middlewares/errorHandler');
@@ -55,6 +56,7 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 app.get('/api/openapi.json', (req, res) => res.json(openapi));
 
 app.use('/api', availabilityRoutes); // MB01-103
+app.use('/api', pricingRoutes); // MB01-104
 app.use('/api', roomsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', auditRoutes);

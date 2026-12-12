@@ -3,6 +3,8 @@ const roomsRepo = require('../rooms/rooms.repository');
 const repo = require('./availability.repository');
 const { fitsGuests } = require('../rooms/rooms.service');
 const { badRequest, notFound } = require('../../utils/httpError');
+const { loadCalendar } = require('../pricing/pricing.repository');
+const { quoteStay } = require('../../utils/pricing');
 const { isValidDate, addDays, diffDays, todayIn } = require('../../utils/dates');
 
 const MAX_CALENDAR_DAYS = 62;
@@ -59,12 +61,22 @@ async function calendar(slug, query) {
   const { from, to } = parseRange(query);
   const [rt] = await roomsRepo.findRoomTypes({ slug });
   if (!rt) throw notFound('Không tìm thấy hạng phòng');
-  const nights = (await repo.nightlyAvailability(from, to, [rt.id])).get(rt.id);
+  const [availability, prices] = await Promise.all([
+    repo.nightlyAvailability(from, to, [rt.id]),
+    loadCalendar(from, to, [rt.id]).then((cal) => quoteStay(rt, from, to, cal.forRoomType(rt.id))),
+  ]);
+  const priceByDate = new Map(prices.nightly.map((n) => [n.date, n]));
   return {
     data: {
       slug: rt.slug,
       totalRooms: rt.total_rooms,
-      nights: nights.map((n) => ({ ...n, soldOut: n.available === 0 })),
+      // giá gói Linh hoạt của từng đêm (MB01-104) để lịch P04 hiển thị giá dưới ngày
+      nights: availability.get(rt.id).map((n) => ({
+        ...n,
+        soldOut: n.available === 0,
+        price: priceByDate.get(n.date).price,
+        season: priceByDate.get(n.date).season,
+      })),
     },
     meta: { from, to },
   };
