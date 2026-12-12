@@ -69,7 +69,7 @@ export async function signOut() {
   } catch { /* server không phản hồi thì thôi, token đã xóa ở máy */ }
 }
 
-export async function api(path, { method = 'GET', body, params } = {}, retried = false) {
+export async function api(path, { method = 'GET', body, params, headers } = {}, retried = false) {
   const qs = params
     ? new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '')).toString()
     : '';
@@ -79,6 +79,7 @@ export async function api(path, { method = 'GET', body, params } = {}, retried =
     res = await fetch(`${API_URL}${path}${qs ? `?${qs}` : ''}`, {
       method,
       headers: {
+        ...headers,
         ...(body ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
@@ -88,7 +89,7 @@ export async function api(path, { method = 'GET', body, params } = {}, retried =
     return { ok: false, status: 0, error: { message: 'Không kết nối được API, hãy chạy backend (npm run dev trong thư mục backend)' } };
   }
   if (res.status === 401 && !retried && token && !path.startsWith('/api/auth/') && (await refreshSession())) {
-    return api(path, { method, body, params }, true);
+    return api(path, { method, body, params, headers }, true);
   }
   const json = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data: json.data, meta: json.meta, error: json.error };
