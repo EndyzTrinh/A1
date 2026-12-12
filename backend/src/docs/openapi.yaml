@@ -17,6 +17,8 @@ tags:
   - name: Xác thực
   - name: Bảng giá (A07)
     description: MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)
+  - name: Đặt phòng
+    description: MB01-105 – tạo đơn từ giỏ
   - name: Yêu thích
     description: MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)
   - name: Phòng trống
@@ -370,6 +372,44 @@ paths:
         '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
+  /api/bookings:
+    post:
+      tags: [Đặt phòng]
+      summary: Tạo đơn đặt phòng từ giỏ (MB01-105)
+      description: |
+        Gửi `X-Cart-Token` của giỏ, hoặc Bearer token nếu giỏ thuộc tài khoản đang đăng nhập.
+        Thanh toán `vnpay` / `momo`: đơn `pending_payment`, giữ nguyên hạn giữ phòng của giỏ (không gia hạn).
+        `pay_at_hotel` (chỉ khi mọi gói giá cho phép, BR15): đơn `confirmed` ngay.
+      parameters:
+        - { name: X-Cart-Token, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cartId, guest, paymentMethod]
+              properties:
+                cartId: { type: integer }
+                guest:
+                  type: object
+                  required: [fullName, email, phone]
+                  properties:
+                    fullName: { type: string }
+                    email: { type: string, format: email }
+                    phone: { type: string }
+                paymentMethod: { type: string, enum: [vnpay, momo, pay_at_hotel] }
+                specialRequests: { type: string, maxLength: 500 }
+            example:
+              cartId: 1
+              guest: { fullName: Nguyễn Văn A, email: a@example.com, phone: '0901234567' }
+              paymentMethod: vnpay
+      responses:
+        '201': { description: 'Đơn đã tạo: bookingId, code (ML-ddmm-nnnn), status, pricing, rooms, addons, guest' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { description: Không tìm thấy giỏ (hoặc sai token) }
+        '409': { description: 'HOLD_EXPIRED, hoặc CART_CLOSED kèm details.code nếu giỏ đã được đặt' }
+        '422': { description: PAY_AT_HOTEL_NOT_ALLOWED }
   /api/room-types:
     get:
       tags: [Hạng phòng]

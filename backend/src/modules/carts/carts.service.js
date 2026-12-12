@@ -355,4 +355,4 @@ async function cancelCart(id, access) {
   });
 }
 
-module.exports = { createCart, getCart, addRoom, updateRoom, removeRoom, setAddons, cancelCart, hashToken };
+module.exports = { createCart, getCart, addRoom, updateRoom, removeRoom, setAddons, cancelCart, hashToken, loadCart, assertOpen, toDto };
