@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { api, getToken, setToken, tokenPayload } from '@/lib/clientApi';
 import { AUTH_ENDPOINTS } from '@/lib/auth';
+import Favorites from './Favorites';
 
 const TABS = ['Hồ sơ', 'Đơn đặt phòng', 'Yêu thích'];
 
@@ -61,7 +62,8 @@ export default function Account() {
             <dt className="font-semibold text-moss-900">Số điện thoại</dt><dd className="text-ink-2">{profile?.phone || '—'}</dd>
           </dl>
         )}
-        {tab > 0 && <p className="text-ink-2">Chức năng này sẽ có khi API đặt phòng hoàn thành (Sprint 4).</p>}
+        {tab === 1 && <p className="text-ink-2">Chức năng này sẽ có khi API đặt phòng hoàn thành (Sprint 4).</p>}
+        {tab === 2 && <Favorites />}
       </section>
     </div>
   );

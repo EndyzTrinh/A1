@@ -11,6 +11,8 @@ const roomsRoutes = require('./modules/rooms/rooms.routes');
 const usersRoutes = require('./modules/users/users.routes');
 const authRoutes = require('./modules/auth/auth.routes');
 const auditRoutes = require('./modules/audit/audit.routes');
+const ratesRoutes = require('./modules/rates/rates.routes');
+const favoritesRoutes = require('./modules/favorites/favorites.routes');
 const { requestLogger } = require('./middlewares/requestLogger');
 const { notFoundRoute, errorHandler } = require('./middlewares/errorHandler');
 
@@ -36,6 +38,8 @@ app.use('/api', roomsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', auditRoutes);
 app.use('/api/admin', usersRoutes);
+app.use('/api/admin', ratesRoutes); // MB01-42
+app.use('/api/me', favoritesRoutes); // MB01-43
 
 app.use(notFoundRoute);
 app.use(errorHandler);

@@ -15,7 +15,179 @@ tags:
   - name: Nhật ký thao tác
     description: MB01-87 (audit_logs, PF04.3). Mỗi response có header X-Request-Id; lỗi 500 trả kèm error.requestId để tra log.
   - name: Xác thực
+  - name: Bảng giá (A07)
+    description: MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)
+  - name: Yêu thích
+    description: MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)
 paths:
+  /api/admin/rates:
+    get:
+      tags: [Bảng giá (A07)]
+      summary: Lưới giá hạng × tháng T1–T12 theo mùa (BR11)
+      description: Mỗi tháng lấy mùa chiếm nhiều ngày nhất; `mixed` = tháng có nhiều mùa, `uncovered` = số ngày chưa có lịch mùa (tính giá cơ bản). Giá cuối tuần = giá ngày thường × (1 + phụ thu cuối tuần).
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: year, in: query, schema: { type: integer, minimum: 2026, maximum: 2030 } }
+      responses:
+        '200': { description: 'OK: { data: { year, seasons[], months[{ month, season, adjustPct, mixed, uncovered, seasonDays }], roomTypes[{ id, slug, name, basePrice, weekendSurchargePct, months[{ month, season, weekday, weekend }] }] } }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/admin/seasons:
+    get:
+      tags: [Bảng giá (A07)]
+      summary: Mùa giá, lịch mùa và các khoảng ngày còn trống
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'OK: { data: { seasons[{ id, code, name, adjustPct, color }], periods[{ id, seasonCode, startDate, endDate, note }], gaps[{ from, to }] } }' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/admin/seasons/{id}:
+    patch:
+      tags: [Bảng giá (A07)]
+      summary: Sửa tên, % so với giá cơ bản (-50..200), màu của mùa
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { name: { type: string }, adjustPct: { type: number }, color: { type: string, example: '#B08D57' } } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/admin/season-periods:
+    put:
+      tags: [Bảng giá (A07)]
+      summary: Thay toàn bộ lịch mùa (BR30); khoảng chồng lấn trả 409 SEASON_OVERLAP
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [periods]
+              properties:
+                periods:
+                  type: array
+                  items: { type: object, required: [seasonCode, startDate, endDate], properties: { seasonCode: { type: string, enum: [low, high, holiday] }, startDate: { type: string, format: date }, endDate: { type: string, format: date }, note: { type: string } } }
+      responses:
+        '200': { description: OK – trả lại như GET /api/admin/seasons }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/rate-plans:
+    get:
+      tags: [Bảng giá (A07)]
+      summary: Danh sách gói giá kèm hạng phòng áp dụng
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'OK: { data: [{ id, code, name, description, adjustType, adjustValue, refundable, freeCancelHours, includesBreakfast, allowPayAtHotel, isActive, roomTypeIds }] }' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Bảng giá (A07)]
+      summary: Tạo gói giá (BR12, BR15, BR18)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RatePlanInput' }
+      responses:
+        '201': { description: Đã tạo }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/rate-plans/{id}:
+    patch:
+      tags: [Bảng giá (A07)]
+      summary: Sửa gói giá. % từ -90 đến 100; gói không hoàn hủy không có giờ hủy miễn phí
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RatePlanInput' }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/admin/addons:
+    get:
+      tags: [Bảng giá (A07)]
+      summary: Danh sách dịch vụ thêm
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'OK: { data: [{ id, code, name, description, price, unit, maxQuantity, limitScope, priceOnRequest, requiresConfirmation, isActive }] }' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Bảng giá (A07)]
+      summary: Tạo dịch vụ thêm (FR06.04)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddonInput' }
+      responses:
+        '201': { description: Đã tạo }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/admin/addons/{id}:
+    patch:
+      tags: [Bảng giá (A07)]
+      summary: Sửa giá, đơn vị, giới hạn, trạng thái dịch vụ thêm
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddonInput' }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/me/favorites:
+    get:
+      tags: [Yêu thích]
+      summary: Danh sách hạng phòng yêu thích, mới lưu trước (P15)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'OK: { data: [{ roomTypeId, slug, name, shortDescription, areaM2, capacity, priceFrom, coverImage, savedAt }], meta: { total } }' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/me/favorites/{roomTypeId}:
+    put:
+      tags: [Yêu thích]
+      summary: Lưu yêu thích (idempotent, tối đa 50 hạng)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: roomTypeId, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Đã lưu }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Yêu thích]
+      summary: Bỏ yêu thích (idempotent)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: roomTypeId, in: path, required: true, schema: { type: integer } }]
+      responses:
+        '204': { description: Đã bỏ }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
   /api/admin/audit-logs:
     get:
       tags: [Nhật ký thao tác]
@@ -223,6 +395,35 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
   schemas:
+    RatePlanInput:
+      type: object
+      properties:
+        code: { type: string, description: 'Chỉ khi tạo; chữ thường, số, _', example: long_stay }
+        name: { type: string }
+        nameEn: { type: string }
+        description: { type: string, nullable: true }
+        adjustType: { type: string, enum: [percent, amount] }
+        adjustValue: { type: number, example: -15 }
+        refundable: { type: boolean }
+        freeCancelHours: { type: integer, nullable: true, example: 48 }
+        includesBreakfast: { type: boolean }
+        allowPayAtHotel: { type: boolean }
+        isActive: { type: boolean }
+        roomTypeIds: { type: array, items: { type: integer } }
+    AddonInput:
+      type: object
+      properties:
+        code: { type: string, description: Chỉ khi tạo }
+        name: { type: string }
+        nameEn: { type: string }
+        description: { type: string, nullable: true }
+        price: { type: integer, minimum: 0 }
+        unit: { type: string, enum: [per_booking, per_person_night, per_unit] }
+        maxQuantity: { type: integer, nullable: true }
+        limitScope: { type: string, enum: [per_booking, per_room] }
+        priceOnRequest: { type: boolean }
+        requiresConfirmation: { type: boolean }
+        isActive: { type: boolean }
     Error:
       type: object
       properties:
