@@ -8,6 +8,7 @@ const swaggerUi = require('swagger-ui-express');
 const config = require('./config');
 const db = require('./db');
 const roomsRoutes = require('./modules/rooms/rooms.routes');
+const bookingsRoutes = require('./modules/bookings/bookings.routes');
 const usersRoutes = require('./modules/users/users.routes');
 const authRoutes = require('./modules/auth/auth.routes');
 const auditRoutes = require('./modules/audit/audit.routes');
@@ -45,6 +46,8 @@ app.post('/api/auth/login', limiters.login); // chống brute-force, đếm theo
 app.use(['/api/auth/register', '/api/auth/forgot-password', '/api/auth/reset-password',
   '/api/auth/accept-invite', '/api/auth/refresh'], limiters.authSensitive);
 
+app.post('/api/booking-holds', limiters.hold); // MB01-101: chặn giữ phòng hàng loạt
+
 app.get('/api/health', async (req, res) => {
   await db.query('SELECT 1');
   res.json({ status: 'ok' });
@@ -54,6 +57,7 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 app.get('/api/openapi.json', (req, res) => res.json(openapi));
 
 app.use('/api', roomsRoutes);
+app.use('/api', bookingsRoutes); // MB01-101
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', auditRoutes);
 app.use('/api/admin', usersRoutes);

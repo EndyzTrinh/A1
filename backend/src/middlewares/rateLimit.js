@@ -44,6 +44,7 @@ function createLimiters(cfg) {
       keyGenerator: ipAndEmailKey,
     }),
     authSensitive: createLimiter({ windowMs: cfg.windowMs, limit: cfg.authSensitive }),
+    hold: createLimiter({ windowMs: cfg.windowMs, limit: cfg.hold }),
   };
 }
 

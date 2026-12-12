@@ -44,6 +44,23 @@ async function findRoomTypes({ filters = {}, slug } = {}) {
 }
 
 /**
+ * Điều kiện SQL "phòng r còn trống cho [$1, $2)": không có khóa giữ còn hạn / khóa bảo trì, không thuộc đơn
+ * đang chiếm phòng. Đơn đang giữ đã quá hạn 10 phút (BR09) không còn tính, kể cả khi chưa được dọn.
+ * `statusParam` là số thứ tự tham số chứa BLOCKING_BOOKING_STATUSES. Dùng chung cho đếm phòng và giữ phòng.
+ */
+const freeRoomCondition = (statusParam) => `NOT EXISTS (
+              SELECT 1 FROM room_locks l
+               WHERE l.room_id = r.id
+                 AND l.start_date < $2 AND l.end_date > $1
+                 AND (l.lock_type = 'maintenance' OR l.expires_at > now()))
+        AND NOT EXISTS (
+              SELECT 1 FROM booking_details d JOIN bookings b ON b.id = d.booking_id
+               WHERE d.room_id = r.id
+                 AND b.status = ANY($${statusParam})
+                 AND (b.status <> 'holding' OR b.hold_expires_at IS NULL OR b.hold_expires_at > now())
+                 AND b.check_in < $2 AND b.check_out > $1)`;
+
+/**
  * Số phòng còn trống của từng hạng cho MỌI đêm trong [checkIn, checkOut) (BR10):
  * phòng đang hoạt động, không có khóa giữ còn hạn / khóa bảo trì, không thuộc đơn
  * đang giữ, chờ thanh toán, đã xác nhận, đã nhận phòng giao với khoảng ngày.
@@ -55,16 +72,7 @@ async function countAvailableRooms(checkIn, checkOut, roomTypeIds) {
        FROM rooms r
       WHERE r.status = 'active'
         AND r.room_type_id = ANY($3)
-        AND NOT EXISTS (
-              SELECT 1 FROM room_locks l
-               WHERE l.room_id = r.id
-                 AND l.start_date < $2 AND l.end_date > $1
-                 AND (l.lock_type = 'maintenance' OR l.expires_at > now()))
-        AND NOT EXISTS (
-              SELECT 1 FROM booking_details d JOIN bookings b ON b.id = d.booking_id
-               WHERE d.room_id = r.id
-                 AND b.status = ANY($4)
-                 AND b.check_in < $2 AND b.check_out > $1)
+        AND ${freeRoomCondition(4)}
       GROUP BY r.room_type_id`,
     [checkIn, checkOut, roomTypeIds, BLOCKING_BOOKING_STATUSES],
   );
@@ -85,4 +93,4 @@ async function priceRange() {
   return rows[0];
 }
 
-module.exports = { findRoomTypes, countAvailableRooms, findAmenities, priceRange, BLOCKING_BOOKING_STATUSES };
+module.exports = { findRoomTypes, countAvailableRooms, findAmenities, priceRange, freeRoomCondition, BLOCKING_BOOKING_STATUSES };

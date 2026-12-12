@@ -21,6 +21,7 @@ const config = {
     global: Number(process.env.RATE_LIMIT_GLOBAL) || (env === 'test' ? 1e6 : 1000), // mọi API, mỗi IP
     login: Number(process.env.RATE_LIMIT_LOGIN) || (env === 'test' ? 1e6 : 10), // đăng nhập sai, mỗi IP + email
     authSensitive: Number(process.env.RATE_LIMIT_AUTH) || (env === 'test' ? 1e6 : 20), // đăng ký, quên mật khẩu..., mỗi IP
+    hold: Number(process.env.RATE_LIMIT_HOLD) || (env === 'test' ? 1e6 : 20), // giữ phòng (MB01-101), mỗi IP
   },
   corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
   appUrl: process.env.APP_URL || 'http://localhost:3000',

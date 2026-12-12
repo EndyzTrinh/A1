@@ -17,6 +17,8 @@ tags:
   - name: Xác thực
   - name: Bảng giá (A07)
     description: MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)
+  - name: Đặt phòng
+    description: MB01-101 – khóa giữ phòng tạm thời 10 phút (BR09, BR10)
   - name: Yêu thích
     description: MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)
 paths:
@@ -207,6 +209,47 @@ paths:
         '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
+  /api/booking-holds:
+    post:
+      tags: [Đặt phòng]
+      summary: Giữ phòng 10 phút (không bắt buộc đăng nhập)
+      description: |
+        Giữ đủ mọi phòng đã chọn hoặc không giữ phòng nào. Gửi Bearer token thì đơn gắn với tài khoản.
+        `holdToken` chứng minh người gọi là người đã giữ phòng, cần cho các bước sau.
+        Giới hạn 20 lần mỗi 15 phút cho mỗi IP.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [checkin, checkout, rooms]
+              properties:
+                checkin: { type: string, format: date }
+                checkout: { type: string, format: date }
+                adults: { type: integer, minimum: 1, default: 2 }
+                children: { type: integer, minimum: 0, default: 0 }
+                rooms:
+                  type: array
+                  description: Tổng số lượng tối đa 3 phòng mỗi đơn
+                  items:
+                    type: object
+                    required: [roomType, quantity]
+                    properties:
+                      roomType: { type: string, description: slug hạng phòng }
+                      quantity: { type: integer, minimum: 1 }
+            example:
+              checkin: '2027-01-11'
+              checkout: '2027-01-13'
+              adults: 2
+              children: 0
+              rooms: [{ roomType: saigon-balcony-double, quantity: 1 }]
+      responses:
+        '201': { description: 'Đã giữ phòng: code, holdToken, expiresAt, holdMinutes, checkIn, checkOut, nights, rooms' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { description: Không tìm thấy hạng phòng }
+        '409': { description: 'ROOMS_UNAVAILABLE – không còn đủ phòng' }
+        '429': { description: Gọi quá nhiều lần }
   /api/room-types:
     get:
       tags: [Hạng phòng]
