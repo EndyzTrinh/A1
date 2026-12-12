@@ -61,15 +61,7 @@ function PriceWidget({ room, stay }) {
       </p>
       <div className="mt-5 border-t border-line pt-4">
         <p className="mb-2 text-sm font-semibold text-moss-900">{a ? 'Đổi ngày' : 'Chọn ngày'}</p>
-        <form action="" className="grid gap-3 text-ink">
-          <label className="label">Nhận phòng<input type="date" name="checkin" required defaultValue={stay.checkin} className="field" /></label>
-          <label className="label">Trả phòng<input type="date" name="checkout" required defaultValue={stay.checkout} className="field" /></label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="label">Người lớn<input type="number" name="adults" min="1" max="20" defaultValue={stay.adults || 2} className="field" /></label>
-            <label className="label">Trẻ em<input type="number" name="children" min="0" max="20" defaultValue={stay.children || 0} className="field" /></label>
-          </div>
-          <button type="submit" className="btn-secondary">Kiểm tra phòng trống</button>
-        </form>
+        <SearchBar key={`${stay.checkin}-${stay.checkout}`} variant="panel" action="" values={stay} />
       </div>
     </div>
   );
