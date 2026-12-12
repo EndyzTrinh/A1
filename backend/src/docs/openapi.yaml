@@ -350,6 +350,89 @@ paths:
       security: [{ bearerAuth: [] }]
       responses:
         '200': { description: OK }
+  /api/auth/register:
+    post:
+      tags: [Xác thực]
+      summary: Đăng ký tài khoản Khách (MB01-83)
+      description: Email duy nhất, không phân biệt hoa thường (BR01). Mật khẩu tối thiểu 8 ký tự, có cả chữ và số (BR02), lưu bcrypt. Đăng ký xong được đăng nhập luôn.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fullName, email, password]
+              properties:
+                fullName: { type: string, minLength: 2, maxLength: 120 }
+                email: { type: string, format: email }
+                phone: { type: string, example: '0912345678' }
+                password: { type: string, minLength: 8 }
+      responses:
+        '201': { $ref: '#/components/responses/Session' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { description: 'EMAIL_EXISTS: email đã được đăng ký', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/auth/login:
+    post:
+      tags: [Xác thực]
+      summary: Đăng nhập bằng email và mật khẩu (MB01-83)
+      description: Trả Access Token (JWT, 15 phút) và Refresh Token (7 ngày). Sai email hoặc mật khẩu đều trả cùng lỗi 401 INVALID_CREDENTIALS. Tài khoản bị khóa trả 403 ACCOUNT_LOCKED (chỉ khi mật khẩu đúng).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties: { email: { type: string }, password: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/auth/refresh:
+    post:
+      tags: [Xác thực]
+      summary: Đổi Refresh Token lấy cặp token mới (MB01-83)
+      description: Mỗi Refresh Token chỉ dùng một lần (xoay vòng). Dùng lại token đã thu hồi sẽ thu hồi cả phiên đăng nhập.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [refreshToken], properties: { refreshToken: { type: string } } }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/auth/logout:
+    post:
+      tags: [Xác thực]
+      summary: Đăng xuất, thu hồi phiên của Refresh Token (MB01-83)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { refreshToken: { type: string } } }
+      responses:
+        '200': { description: OK }
+  /api/auth/forgot-password:
+    post:
+      tags: [Xác thực]
+      summary: Yêu cầu liên kết đặt lại mật khẩu (MB01-83)
+      description: Luôn trả cùng một thông báo dù email có tồn tại hay không. Liên kết hiệu lực 30 phút, dùng một lần (BR04). Việc gửi email làm ở MB01-117; ngoài production, liên kết được ghi vào log.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [email], properties: { email: { type: string, format: email } } }
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/ValidationError' }
+  /api/auth/me:
+    get:
+      tags: [Xác thực]
+      summary: Hồ sơ người dùng đang đăng nhập, kèm danh sách quyền (MB01-83)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'OK: { data: { id, email, fullName, phone, role, permissions[] } }' }
+        '401': { $ref: '#/components/responses/Error' }
   /api/auth/accept-invite:
     post:
       tags: [Xác thực]
@@ -389,12 +472,34 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
+    Session:
+      description: 'OK: { data: { accessToken, refreshToken, expiresIn (giây), user: { id, email, fullName, phone, role } } }'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Session' }
     ValidationError:
       description: Dữ liệu không hợp lệ
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
   schemas:
+    Session:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            accessToken: { type: string }
+            refreshToken: { type: string }
+            expiresIn: { type: integer, example: 900 }
+            user:
+              type: object
+              properties:
+                id: { type: integer }
+                email: { type: string }
+                fullName: { type: string }
+                phone: { type: string, nullable: true }
+                role: { type: string, enum: [guest, receptionist, admin] }
     RatePlanInput:
       type: object
       properties:
