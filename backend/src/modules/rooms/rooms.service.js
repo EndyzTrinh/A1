@@ -1,6 +1,7 @@
 const config = require('../../config');
 const repo = require('./rooms.repository');
 const { quoteStay } = require('../../utils/pricing');
+const { loadCalendar } = require('../pricing/pricing.repository');
 const { addDays, todayIn } = require('../../utils/dates');
 const { badRequest, notFound } = require('../../utils/httpError');
 const { VIEWS, BEDS, BATHTUBS, SORTS } = require('./rooms.validators');
@@ -11,8 +12,9 @@ function fitsGuests(rt, guests) {
   return guests.adults <= rt.max_adults && guests.adults + guests.children <= rt.max_adults + rt.max_children;
 }
 
-function toDto(rt, stay, available) {
-  const pricing = stay ? quoteStay(rt, stay.checkIn, stay.checkOut) : null;
+// MB01-104: giá trong kết quả tìm phòng tính theo lịch mùa (BR11, BR30), cùng công thức với giỏ đặt phòng.
+function toDto(rt, stay, available, calendar) {
+  const pricing = stay ? quoteStay(rt, stay.checkIn, stay.checkOut, calendar && calendar.forRoomType(rt.id)) : null;
   return {
     id: rt.id,
     slug: rt.slug,
@@ -83,11 +85,12 @@ async function searchRoomTypes({ stay, guests, filters, sort, includeSoldOut, pa
 
   const visible = await repo.findRoomTypes({ filters });
   const candidates = visible.filter((rt) => fitsGuests(rt, guests));
-  const counts = stay
-    ? await repo.countAvailableRooms(stay.checkIn, stay.checkOut, candidates.map((c) => c.id))
-    : new Map();
+  const ids = candidates.map((c) => c.id);
+  const [counts, calendar] = stay
+    ? await Promise.all([repo.countAvailableRooms(stay.checkIn, stay.checkOut, ids), loadCalendar(stay.checkIn, stay.checkOut, ids)])
+    : [new Map(), null];
 
-  let items = candidates.map((rt) => toDto(rt, stay, counts.get(rt.id) || 0));
+  let items = candidates.map((rt) => toDto(rt, stay, counts.get(rt.id) || 0, calendar));
 
   // Lọc khoảng giá theo giá/đêm thực tế của kỳ lưu trú (hoặc giá "từ" khi chưa chọn ngày)
   if (filters.minPrice !== undefined) items = items.filter((i) => i.pricePerNight >= filters.minPrice);
@@ -145,12 +148,14 @@ async function getRoomType(slug, { stay, guests }) {
   const [rt] = await repo.findRoomTypes({ slug });
   if (!rt) throw notFound('Không tìm thấy hạng phòng');
   let available = 0;
+  let calendar = null;
   if (stay) {
     const counts = await repo.countAvailableRooms(stay.checkIn, stay.checkOut, [rt.id]);
     available = counts.get(rt.id) || 0;
+    calendar = await loadCalendar(stay.checkIn, stay.checkOut, [rt.id]);
   }
   return {
-    ...strip(toDto(rt, stay, available)),
+    ...strip(toDto(rt, stay, available, calendar)),
     description: rt.description,
     totalRooms: rt.total_rooms,
     fitsGuests: fitsGuests(rt, guests),

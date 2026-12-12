@@ -3,7 +3,7 @@ info:
   title: API Website đặt phòng Mộc Lam Boutique – Nhóm 8 SCD
   version: 0.1.0
   description: |
-    REST API Sprint 3. Ngày dùng định dạng YYYY-MM-DD theo giờ Việt Nam; tiền tệ VNĐ.
+    REST API Sprint 3 – 4. Ngày dùng định dạng YYYY-MM-DD theo giờ Việt Nam; tiền tệ VNĐ.
     Lỗi trả về dạng `{ "error": { "code", "message", "details" } }`.
 servers:
   - url: http://localhost:4000
@@ -19,7 +19,170 @@ tags:
     description: MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)
   - name: Yêu thích
     description: MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)
+  - name: Phòng trống
+    description: MB01-103 – kiểm tra phòng trống theo khoảng ngày (BR10)
+  - name: Tính giá
+    description: MB01-104 – tiền phòng theo mùa, gói giá, add-on, phí dịch vụ, VAT (BR11 – BR13)
+  - name: Giỏ đặt phòng
+    description: |
+      MB01-100 – giỏ = booking trạng thái holding, giữ phòng HOLD_MINUTES phút (BR09), tối đa 3 phòng (BR08).
+      Khách vãng lai gửi header X-Cart-Token (trả về một lần khi tạo giỏ); khách đăng nhập dùng Bearer token.
+      Lỗi: 404 khi sai token (không lộ giỏ người khác), 409 HOLD_EXPIRED / CART_CLOSED / ROOM_UNAVAILABLE,
+      422 MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.
 paths:
+  /api/carts:
+    post:
+      tags: [Giỏ đặt phòng]
+      summary: Tạo giỏ và giữ phòng vật lý 10 phút
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/BookingRequest'
+                - type: object
+                  properties:
+                    source: { type: string, enum: [website, chatbot], default: website }
+      responses:
+        '201': { description: 'Cart + cartToken (64 ký tự, chỉ trả một lần)', content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { description: ROOM_UNAVAILABLE }
+        '422': { description: 'MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_LIMIT' }
+  /api/carts/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+      - { name: X-Cart-Token, in: header, schema: { type: string } }
+    get:
+      tags: [Giỏ đặt phòng]
+      summary: Xem giỏ, số giây giữ phòng còn lại và tổng tiền
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: HOLD_EXPIRED hoặc CART_CLOSED }
+    delete:
+      tags: [Giỏ đặt phòng]
+      summary: Hủy giỏ, nhả phòng ngay
+      responses:
+        '204': { description: Đã hủy }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: CART_CLOSED }
+  /api/carts/{id}/rooms:
+    post:
+      tags: [Giỏ đặt phòng]
+      summary: Thêm một phòng (không gia hạn thời gian giữ)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: X-Cart-Token, in: header, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { roomTypeSlug: { type: string }, ratePlan: { type: string }, adults: { type: integer }, children: { type: integer } } }
+      responses:
+        '201': { description: Cart }
+        '409': { description: ROOM_UNAVAILABLE, HOLD_EXPIRED }
+        '422': { description: MAX_ROOMS }
+  /api/carts/{id}/rooms/{detailId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+      - { name: detailId, in: path, required: true, schema: { type: integer } }
+      - { name: X-Cart-Token, in: header, schema: { type: string } }
+    patch:
+      tags: [Giỏ đặt phòng]
+      summary: Đổi gói giá hoặc số khách của một phòng
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { ratePlan: { type: string }, adults: { type: integer }, children: { type: integer } } }
+      responses:
+        '200': { description: Cart }
+        '422': { description: CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE }
+    delete:
+      tags: [Giỏ đặt phòng]
+      summary: Bỏ một phòng (giỏ phải còn ít nhất 1 phòng)
+      responses:
+        '200': { description: Cart }
+        '422': { description: CART_EMPTY }
+  /api/carts/{id}/addons:
+    put:
+      tags: [Giỏ đặt phòng]
+      summary: Đặt lại toàn bộ dịch vụ thêm của giỏ
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: X-Cart-Token, in: header, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items: { type: array, items: { type: object, properties: { code: { type: string }, quantity: { type: integer } } } }
+      responses:
+        '200': { description: Cart }
+        '422': { description: ADDON_NOT_FOUND, ADDON_LIMIT }
+  /api/availability:
+    get:
+      tags: [Phòng trống]
+      summary: Hạng phòng còn đủ N phòng cho mọi đêm của kỳ lưu trú
+      description: |
+        Phòng bận khi có khóa bảo trì, khóa giữ còn hạn, hoặc đơn pending_payment / confirmed / checked_in /
+        holding còn hạn giao khoảng ngày [checkin, checkout). Giỏ, khóa giữ quá hạn coi là trống ngay.
+      parameters:
+        - { name: checkin, in: query, required: true, schema: { type: string, format: date } }
+        - { name: checkout, in: query, required: true, schema: { type: string, format: date } }
+        - { name: roomType, in: query, description: 'Slug, nhiều giá trị cách nhau dấu phẩy; bỏ trống = mọi hạng', schema: { type: string } }
+        - { name: rooms, in: query, schema: { type: integer, minimum: 1, maximum: 3, default: 1 } }
+        - { name: adults, in: query, schema: { type: integer } }
+        - { name: children, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: 'OK: { data: [{ roomTypeId, slug, name, totalRooms, availableRooms, roomsRequested, available, fitsGuests }], meta }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/room-types/{slug}/calendar:
+    get:
+      tags: [Phòng trống]
+      summary: Số phòng trống và giá gói Linh hoạt từng đêm (lịch chọn ngày P04)
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+        - { name: from, in: query, description: Mặc định hôm nay, schema: { type: string, format: date } }
+        - { name: to, in: query, description: 'Mặc định from + 31 ngày, tối đa 62 ngày', schema: { type: string, format: date } }
+      responses:
+        '200': { description: 'OK: { data: { slug, totalRooms, nights: [{ date, available, soldOut, price, season }] }, meta }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/pricing/quote:
+    post:
+      tags: [Tính giá]
+      summary: Báo giá tổng tiền (không giữ phòng)
+      description: |
+        Giá đêm = giá ghi đè hoặc giá cơ bản × (1 + % mùa); đêm thứ Sáu, thứ Bảy × (1 + phụ thu cuối tuần);
+        gói giá percent/amount áp từng đêm. Phí dịch vụ = SERVICE_FEE_PCT × (tạm tính − giảm giá);
+        VAT = VAT_PCT × (tạm tính − giảm giá + phí dịch vụ). Hai tỷ lệ đọc từ bảng settings.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BookingRequest' }
+      responses:
+        '200': { description: 'OK: { data: { stay, rooms: [{ roomType, ratePlan, adults, children, nights, nightly, subtotal, pricePerNight }], addons, pricing } }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { description: 'MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_NOT_FOUND, ADDON_LIMIT' }
+  /api/rate-plans:
+    get:
+      tags: [Tính giá]
+      summary: Gói giá đang bán (P09); lọc theo hạng phòng
+      parameters:
+        - { name: roomType, in: query, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/addons:
+    get:
+      tags: [Tính giá]
+      summary: Dịch vụ thêm đang bán (P09)
+      responses:
+        '200': { description: OK }
   /api/admin/rates:
     get:
       tags: [Bảng giá (A07)]
@@ -483,6 +646,49 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
   schemas:
+    Cart:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            cartId: { type: integer }
+            cartToken: { type: string, description: Chỉ có trong response tạo giỏ }
+            status: { type: string, example: holding }
+            checkIn: { type: string, format: date }
+            checkOut: { type: string, format: date }
+            nights: { type: integer }
+            holdExpiresAt: { type: string, format: date-time }
+            secondsLeft: { type: integer }
+            rooms: { type: array, items: { type: object } }
+            addons: { type: array, items: { type: object } }
+            allowPayAtHotel: { type: boolean }
+            pricing: { type: object }
+    BookingRequest:
+      type: object
+      required: [checkIn, checkOut, rooms]
+      properties:
+        checkIn: { type: string, format: date, example: '2027-01-12' }
+        checkOut: { type: string, format: date, example: '2027-01-14' }
+        rooms:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            type: object
+            required: [roomTypeSlug]
+            properties:
+              roomTypeSlug: { type: string, example: saigon-balcony-double }
+              ratePlan: { type: string, enum: [flexible, breakfast, non_refundable], default: flexible }
+              adults: { type: integer, default: 2 }
+              children: { type: integer, default: 0 }
+        addons:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string, example: airport_pickup }
+              quantity: { type: integer, default: 1 }
     Session:
       type: object
       properties:

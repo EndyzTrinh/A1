@@ -26,8 +26,22 @@ async function roomIds(slug) {
   return rows.map((r) => r.id);
 }
 
-async function clearBookings() {
-  await db.query('DELETE FROM booking_details; DELETE FROM bookings; DELETE FROM room_locks;');
+/** % mùa giá của một đêm theo lịch mùa seed (BR30); 0 nếu chưa có lịch. */
+async function seasonPct(date) {
+  const { rows } = await db.query(
+    'SELECT s.adjust_pct FROM season_periods p JOIN seasons s ON s.id = p.season_id WHERE $1::date BETWEEN p.start_date AND p.end_date',
+    [date],
+  );
+  return rows[0] ? Number(rows[0].adjust_pct) : 0;
 }
 
-module.exports = { db, today, nextMonday, tokenFor, roomIds, clearBookings, addDays };
+/** Giá một đêm ngày thường (thứ Hai – thứ Năm) của giá cơ bản theo mùa. */
+async function weekdayPrice(basePrice, date) {
+  return Math.round(basePrice * (1 + (await seasonPct(date)) / 100));
+}
+
+async function clearBookings() {
+  await db.query('DELETE FROM booking_addons; DELETE FROM booking_details; DELETE FROM room_locks; DELETE FROM bookings;');
+}
+
+module.exports = { db, today, nextMonday, tokenFor, roomIds, clearBookings, addDays, seasonPct, weekdayPrice };
