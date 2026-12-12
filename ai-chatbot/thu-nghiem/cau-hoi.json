@@ -1,0 +1,18 @@
+[
+ {"q": "Mấy giờ thì được nhận phòng?", "expect": ["policy:checkin"]},
+ {"q": "Tôi muốn trả phòng muộn một chút có được không?", "expect": ["addon:late_checkout", "policy:checkin"]},
+ {"q": "Hủy đặt phòng trước một ngày thì có mất tiền không?", "expect": ["policy:cancel", "plan:flexible"]},
+ {"q": "Con tôi 8 tuổi thì tính phí thế nào?", "expect": ["policy:children"]},
+ {"q": "Tôi mang theo chó được không?", "expect": ["policy:pets"]},
+ {"q": "Giá trên web đã gồm thuế chưa?", "expect": ["policy:tax"]},
+ {"q": "Có xe đón ở sân bay Tân Sơn Nhất không, giá bao nhiêu?", "expect": ["addon:airport_pickup"]},
+ {"q": "Kỷ niệm ngày cưới, muốn trang trí phòng lãng mạn", "expect": ["addon:decoration"]},
+ {"q": "Có gói massage thư giãn nào không?", "expect": ["addon:spa_60"]},
+ {"q": "Muốn đặt giá rẻ nhất, không cần hoàn tiền", "expect": ["plan:non_refundable"]},
+ {"q": "Phòng nào có view sông và hai giường đơn?", "expect": ["room:saigon-balcony-twin", "room:serene-corner-balcony-twin"]},
+ {"q": "Phòng nào rộng nhất, sang nhất cho dịp đặc biệt?", "expect": ["room:moc-lam-suite"]},
+ {"q": "Gia đình 4 người thì ở phòng nào?", "expect": ["room:family-two-double", "room:moc-lam-suite"]},
+ {"q": "Kê thêm giường cho một người nữa hết bao nhiêu?", "expect": ["policy:extrabed"]},
+ {"q": "Is breakfast included in the room price?", "expect": ["plan:breakfast", "addon:extra_breakfast"]},
+ {"q": "What time is check-out?", "expect": ["policy:checkin"]}
+]
