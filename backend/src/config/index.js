@@ -27,6 +27,8 @@ const config = {
     alternativeDateRange: 3, // UC06 luồng 6a: gợi ý ±3 ngày
   },
   tokens: {
+    accessMinutes: 15, // Access Token (JWT) sống ngắn
+    refreshDays: 7, // Refresh Token; đăng nhập lại sau 7 ngày không hoạt động
     inviteHours: 72, // giả định: lời mời nhân viên hiệu lực 72 giờ
     resetPasswordMinutes: 30, // BR04
   },
