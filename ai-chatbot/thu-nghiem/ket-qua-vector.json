@@ -1,0 +1,55 @@
+{
+ "gemini-embedding-001": {
+  "đúng ở hạng 1": "14/16",
+  "đúng trong top 3": "15/16",
+  "MRR": "0.911",
+  "embed 25 đoạn (ms)": 1788,
+  "embed 16 câu (ms)": 1092,
+  "tìm pgvector (ms/câu)": "1.7",
+  "misses": [
+   {
+    "q": "Phòng nào rộng nhất, sang nhất cho dịp đặc biệt?",
+    "top3": [
+     "room:saigon-signature-balcony",
+     "addon:decoration",
+     "room:serene-corner-balcony-double"
+    ]
+   }
+  ]
+ },
+ "gemini-embedding-2": {
+  "đúng ở hạng 1": "12/16",
+  "đúng trong top 3": "14/16",
+  "MRR": "0.818",
+  "embed 25 đoạn (ms)": 1316,
+  "embed 16 câu (ms)": 1019,
+  "tìm pgvector (ms/câu)": "1.5",
+  "misses": [
+   {
+    "q": "Phòng nào rộng nhất, sang nhất cho dịp đặc biệt?",
+    "top3": [
+     "addon:decoration",
+     "plan:flexible",
+     "room:family-two-double"
+    ]
+   },
+   {
+    "q": "Is breakfast included in the room price?",
+    "top3": [
+     "policy:children",
+     "plan:flexible",
+     "addon:early_checkin"
+    ]
+   }
+  ]
+ },
+ "gemini-embedding-2 (có chỉ dẫn)": {
+  "đúng ở hạng 1": "16/16",
+  "đúng trong top 3": "16/16",
+  "MRR": "1.000",
+  "embed 25 đoạn (ms)": 1610,
+  "embed 16 câu (ms)": 1220,
+  "tìm pgvector (ms/câu)": "1.5",
+  "misses": []
+ }
+}

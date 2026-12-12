@@ -1,0 +1,23 @@
+{
+ "version": "1.5.9",
+ "results": {
+  "gemini-embedding-001": {
+   "đúng ở hạng 1": "14/16",
+   "đúng trong top 3": "15/16",
+   "top 3 giống hệt pgvector": "16/16",
+   "tìm ChromaDB (ms/câu)": 0.6
+  },
+  "gemini-embedding-2": {
+   "đúng ở hạng 1": "12/16",
+   "đúng trong top 3": "14/16",
+   "top 3 giống hệt pgvector": "16/16",
+   "tìm ChromaDB (ms/câu)": 0.5
+  },
+  "gemini-embedding-2 (có chỉ dẫn)": {
+   "đúng ở hạng 1": "16/16",
+   "đúng trong top 3": "16/16",
+   "top 3 giống hệt pgvector": "16/16",
+   "tìm ChromaDB (ms/câu)": 0.6
+  }
+ }
+}
