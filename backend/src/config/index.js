@@ -15,6 +15,13 @@ const config = {
       ? process.env.DATABASE_URL_TEST || 'postgresql://boutique:boutique@localhost:5432/boutique_test'
       : process.env.DATABASE_URL || 'postgresql://boutique:boutique@localhost:5432/boutique',
   jwtSecret: process.env.JWT_SECRET || (env === 'production' ? undefined : 'dev-only-secret-doi-khi-trien-khai'),
+  // MB01-89: giới hạn tốc độ; mỗi cửa sổ tính theo phút. Khi chạy test đặt rất cao để không cản các bài test khác.
+  rateLimit: {
+    windowMs: (Number(process.env.RATE_LIMIT_WINDOW_MIN) || 15) * 60 * 1000,
+    global: Number(process.env.RATE_LIMIT_GLOBAL) || (env === 'test' ? 1e6 : 1000), // mọi API, mỗi IP
+    login: Number(process.env.RATE_LIMIT_LOGIN) || (env === 'test' ? 1e6 : 10), // đăng nhập sai, mỗi IP + email
+    authSensitive: Number(process.env.RATE_LIMIT_AUTH) || (env === 'test' ? 1e6 : 20), // đăng ký, quên mật khẩu..., mỗi IP
+  },
   corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   // Số lớp proxy phía trước (Nginx trên VPS = 1) để lấy đúng IP khách trong log; dev = false
