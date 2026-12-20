@@ -410,6 +410,20 @@ paths:
         '404': { description: Không tìm thấy giỏ (hoặc sai token) }
         '409': { description: 'HOLD_EXPIRED, hoặc CART_CLOSED kèm details.code nếu giỏ đã được đặt' }
         '422': { description: PAY_AT_HOTEL_NOT_ALLOWED }
+  /api/bookings/{id}:
+    get:
+      tags: [Đặt phòng]
+      summary: Xem lại đơn đã đặt cho màn xác nhận (MB01-46)
+      description: |
+        Quyền như giỏ: `X-Cart-Token` của giỏ đã đặt, hoặc Bearer token của chủ đơn.
+        Giỏ còn đang giữ chỗ (chưa bấm Đặt phòng) trả 404.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: X-Cart-Token, in: header, required: false, schema: { type: string } }
+      responses:
+        '200': { description: 'Giống phản hồi tạo đơn: bookingId, code, status, paymentMethod, paymentStatus, pricing, rooms, addons, guest' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { description: Không tìm thấy đơn (hoặc sai token) }
   /api/room-types:
     get:
       tags: [Hạng phòng]

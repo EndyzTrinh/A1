@@ -1,14 +1,15 @@
 'use client';
 
-// P10 – Đặt phòng bước 2: xem lại giỏ (MB01-44) và thông tin người đặt, tạo đơn bằng API MB01-105.
+// P10 – Đặt phòng bước 2: xem lại giỏ (MB01-44) và thông tin người đặt, tạo đơn bằng API MB01-105,
+// rồi chuyển sang màn xác nhận (MB01-46).
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import BookingShell from '@/components/BookingShell';
 import CartSummary from '@/components/CartSummary';
 import useCart from '@/components/useCart';
 import { api } from '@/lib/clientApi';
-import { cartHeaders, clearCartRef, loadCartRef } from '@/lib/bookingCart';
-import { formatVnd } from '@/lib/api';
+import { cartHeaders, clearCartRef, loadCartRef, saveBookingRef } from '@/lib/bookingCart';
 
 const PAYMENTS = [
   ['vnpay', 'VNPay'],
@@ -25,28 +26,11 @@ function Field({ name, label, ...props }) {
   );
 }
 
-function Done({ booking }) {
-  const confirmed = booking.status === 'confirmed';
-  return (
-    <div role="status" className="mx-auto max-w-xl px-4 py-16 text-center">
-      <h1 className="font-display text-3xl text-moss-900">{confirmed ? 'Đặt phòng đã được xác nhận' : 'Đơn đang chờ thanh toán'}</h1>
-      <p className="mt-3">Mã đơn của bạn: <strong className="text-lg">{booking.code}</strong></p>
-      <p className="mt-2 text-ink-2">
-        Tổng cộng {formatVnd(booking.pricing.total)}.{' '}
-        {confirmed
-          ? 'Bạn thanh toán khi đến khách sạn.'
-          : 'Thanh toán trực tuyến chưa mở; phòng được giữ đến hết thời gian giữ chỗ. Gọi 028 xxxx xxxx nếu cần hỗ trợ.'}
-      </p>
-      <Link href="/" className="btn-primary mt-6 inline-flex">Về trang chủ</Link>
-    </div>
-  );
-}
-
 export default function GuestInfoPage() {
   const hold = useCart();
   const { cart } = hold;
   const ready = hold.status === 'ready';
-  const [booking, setBooking] = useState(null);
+  const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
 
@@ -68,11 +52,10 @@ export default function GuestInfoPage() {
     });
     setSending(false);
     if (!res.ok) return setError(res.error?.message || 'Không tạo được đơn, vui lòng thử lại');
+    saveBookingRef({ bookingId: res.data.bookingId, cartToken: ref?.cartToken });
     clearCartRef();
-    setBooking(res.data);
+    router.replace('/dat-phong/xac-nhan');
   }
-
-  if (booking) return <Done booking={booking} />;
 
   return (
     <BookingShell step={1} title="Thông tin người đặt" hold={hold} aside={ready && <CartSummary cart={cart} />}>

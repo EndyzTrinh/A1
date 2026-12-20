@@ -46,3 +46,15 @@ export async function bookRoom({ checkIn, checkOut, room }) {
   if (res.ok) saveCartRef({ cartId: res.data.cartId, cartToken: res.data.cartToken, checkIn, checkOut });
   return res;
 }
+
+// MB01-46: đơn vừa đặt. Giữ mã đơn và token để màn xác nhận đọc lại được khi tải lại trang.
+const BOOKING_KEY = 'moclam.booking';
+export const saveBookingRef = (ref) => sessionStorage.setItem(BOOKING_KEY, JSON.stringify(ref));
+export function loadBookingRef() {
+  try {
+    return JSON.parse(sessionStorage.getItem(BOOKING_KEY));
+  } catch {
+    return null;
+  }
+}
+

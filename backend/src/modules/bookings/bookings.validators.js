@@ -29,4 +29,10 @@ function parseBookingRequest(body = {}) {
   return { cartId, guest: { fullName, email, phone }, paymentMethod, specialRequests: notes };
 }
 
-module.exports = { parseBookingRequest };
+/** Mã đơn trên đường dẫn: số nguyên dương. */
+function parseBookingId(raw) {
+  if (!/^[1-9]\d{0,9}$/.test(raw)) throw badRequest('Mã đơn không hợp lệ', { field: 'id' });
+  return Number(raw);
+}
+
+module.exports = { parseBookingRequest, parseBookingId };

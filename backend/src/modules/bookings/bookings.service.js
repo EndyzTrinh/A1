@@ -51,19 +51,29 @@ async function createBooking({ cartId, guest, paymentMethod, specialRequests }, 
     );
     if (payAtHotel) await client.query("DELETE FROM room_locks WHERE booking_id = $1 AND lock_type = 'hold'", [cartId]);
 
-    const settings = await pricingRepo.loadSettings(client);
-    const saved = await carts.loadCart(cartId, access, client);
-    const { cartId: id, secondsLeft, maxRooms, allowPayAtHotel, ...summary } = carts.toDto(saved, settings);
-    return {
-      bookingId: id,
-      code: saved.code,
-      ...summary,
-      paymentMethod: saved.payment_method,
-      paymentStatus: saved.payment_status,
-      guest: { fullName: saved.guest_name, email: saved.guest_email, phone: saved.guest_phone },
-      specialRequests: saved.special_requests,
-    };
+    return toBookingDto(await carts.loadCart(cartId, access, client), client);
   });
 }
 
-module.exports = { createBooking };
+async function toBookingDto(saved, client = db) {
+  const settings = await pricingRepo.loadSettings(client);
+  const { cartId: id, secondsLeft, maxRooms, allowPayAtHotel, ...summary } = carts.toDto(saved, settings);
+  return {
+    bookingId: id,
+    code: saved.code,
+    ...summary,
+    paymentMethod: saved.payment_method,
+    paymentStatus: saved.payment_status,
+    guest: { fullName: saved.guest_name, email: saved.guest_email, phone: saved.guest_phone },
+    specialRequests: saved.special_requests,
+  };
+}
+
+/** MB01-46: đọc lại đơn đã đặt cho màn xác nhận. Quyền như giỏ; giỏ đang giữ chỗ (holding) chưa phải đơn. */
+async function getBooking(id, access) {
+  const saved = await carts.loadCart(id, access);
+  if (saved.status === 'holding') throw new HttpError(404, 'NOT_FOUND', 'Không tìm thấy đơn đặt phòng');
+  return toBookingDto(saved);
+}
+
+module.exports = { createBooking, getBooking };
