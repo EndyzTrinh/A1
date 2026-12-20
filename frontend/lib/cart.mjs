@@ -35,3 +35,23 @@ export const toAddonItems = (quantities) =>
   Object.entries(quantities)
     .filter(([, quantity]) => quantity > 0)
     .map(([code, quantity]) => ({ code, quantity }));
+
+const GATEWAYS = { vnpay: 'VNPay', momo: 'MoMo' };
+
+/** Tiêu đề và lời nhắn ở màn xác nhận, theo trạng thái đơn do API trả về. */
+export function bookingNotice({ status, paymentMethod }) {
+  if (status === 'confirmed') {
+    return { title: 'Đặt phòng đã được xác nhận', text: 'Bạn thanh toán khi đến khách sạn. Vui lòng mang theo mã đơn.' };
+  }
+  if (status === 'pending_payment') {
+    const gateway = GATEWAYS[paymentMethod] || 'cổng thanh toán';
+    return {
+      title: 'Đơn đang chờ thanh toán',
+      text: `Phòng được giữ đến hết thời gian giữ chỗ. Thanh toán qua ${gateway} sẽ mở ở bước tiếp theo; cần hỗ trợ xin liên hệ khách sạn.`,
+    };
+  }
+  if (status === 'expired') return { title: 'Đơn đã hết hạn giữ phòng', text: 'Phòng đã được nhả. Bạn có thể chọn lại phòng để đặt mới.' };
+  if (status === 'cancelled') return { title: 'Đơn đã hủy', text: 'Đơn này không còn hiệu lực.' };
+  return { title: 'Thông tin đơn đặt phòng', text: '' };
+}
+

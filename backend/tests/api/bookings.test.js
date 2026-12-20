@@ -137,3 +137,43 @@ describe('POST /api/bookings', () => {
     await book(cart, { guest: { ...GUEST, phone: '+44 7911 123456' } }).expect(201);
   });
 });
+
+// MB01-46: màn xác nhận đặt phòng đọc lại đơn đã tạo.
+describe('GET /api/bookings/:id', () => {
+  test('đọc đơn đã đặt bằng X-Cart-Token: có mã đơn, khách, phòng, tiền', async () => {
+    const cart = await makeCart();
+    const created = (await book(cart).expect(201)).body.data;
+    const res = await request(app).get(`/api/bookings/${cart.cartId}`).set('X-Cart-Token', cart.cartToken).expect(200);
+    expect(res.body.data).toMatchObject({
+      bookingId: cart.cartId,
+      code: created.code,
+      status: 'pending_payment',
+      paymentMethod: 'vnpay',
+      guest: GUEST,
+      checkIn: IN,
+      checkOut: OUT,
+    });
+    expect(res.body.data.pricing.total).toBe(cart.pricing.total);
+    expect(res.body.data.rooms).toHaveLength(1);
+  });
+
+  test('chủ đơn đã đăng nhập đọc được không cần token', async () => {
+    const auth = await tokenFor('khach@moclam.local');
+    const cart = await makeCart(undefined, auth);
+    await book(cart, {}, null).set('Authorization', auth).expect(201);
+    await request(app).get(`/api/bookings/${cart.cartId}`).set('Authorization', auth).expect(200);
+  });
+
+  test('sai token hoặc không có token: 404', async () => {
+    const cart = await makeCart();
+    await book(cart).expect(201);
+    await request(app).get(`/api/bookings/${cart.cartId}`).expect(404);
+    await request(app).get(`/api/bookings/${cart.cartId}`).set('X-Cart-Token', 'sai-token').expect(404);
+  });
+
+  test('giỏ chưa đặt chưa phải đơn: 404', async () => {
+    const cart = await makeCart();
+    await request(app).get(`/api/bookings/${cart.cartId}`).set('X-Cart-Token', cart.cartToken).expect(404);
+  });
+});
+

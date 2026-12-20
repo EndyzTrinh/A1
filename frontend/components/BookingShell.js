@@ -8,7 +8,7 @@ const STEPS = ['Gói giá', 'Thông tin', 'Thanh toán', 'Kết quả'];
 /** Khung các bước đặt phòng (P09, P10): thanh bước, đồng hồ giữ phòng và thông báo khi không còn giỏ. */
 export default function BookingShell({ step, title, hold, children, aside }) {
   const { status, seconds, message, error } = hold;
-  const phase = status === 'ready' ? holdPhase(seconds) : null;
+  const phase = status === 'ready' && seconds != null ? holdPhase(seconds) : null;
   return (
     <>
       <header className="sticky top-0 z-30 bg-moss-900 text-cream">

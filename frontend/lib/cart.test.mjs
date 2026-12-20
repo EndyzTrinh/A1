@@ -1,7 +1,7 @@
 // MB01-41, 44: quy tắc hiển thị giỏ đặt phòng. Chạy: npm test
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { addonLimit, addonPriceText, addonQuantities, formatCountdown, holdPhase, secondsUntil, toAddonItems } from './cart.mjs';
+import { addonLimit, bookingNotice, addonPriceText, addonQuantities, formatCountdown, holdPhase, secondsUntil, toAddonItems } from './cart.mjs';
 
 describe('đồng hồ giữ phòng', () => {
   test('hiển thị phút:giây', () => {
@@ -51,3 +51,21 @@ describe('dịch vụ thêm', () => {
     ]);
   });
 });
+
+describe('thông báo ở màn xác nhận đặt phòng (MB01-46)', () => {
+  test('trả tại khách sạn: đã xác nhận, thanh toán khi đến', () => {
+    const n = bookingNotice({ status: 'confirmed', paymentMethod: 'pay_at_hotel' });
+    assert.equal(n.title, 'Đặt phòng đã được xác nhận');
+    assert.match(n.text, /khi đến khách sạn/);
+  });
+  test('chờ thanh toán trực tuyến: nêu cổng thanh toán đã chọn', () => {
+    const n = bookingNotice({ status: 'pending_payment', paymentMethod: 'momo' });
+    assert.equal(n.title, 'Đơn đang chờ thanh toán');
+    assert.match(n.text, /MoMo/);
+  });
+  test('đơn hết hạn hoặc đã hủy: nói rõ phòng không còn được giữ', () => {
+    assert.match(bookingNotice({ status: 'expired', paymentMethod: 'vnpay' }).title, /hết hạn/);
+    assert.match(bookingNotice({ status: 'cancelled', paymentMethod: 'vnpay' }).title, /đã hủy/);
+  });
+});
+

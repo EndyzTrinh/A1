@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const service = require('./bookings.service');
-const { parseBookingRequest } = require('./bookings.validators');
+const { parseBookingRequest, parseBookingId } = require('./bookings.validators');
 const { optionalAuthenticate } = require('../../middlewares/auth');
 
 const router = Router();
@@ -12,6 +12,14 @@ router.post('/', optionalAuthenticate, async (req, res) => {
     user: req.user,
   });
   res.status(201).json({ data });
+});
+
+router.get('/:id', optionalAuthenticate, async (req, res) => {
+  const data = await service.getBooking(parseBookingId(req.params.id), {
+    cartToken: req.get('x-cart-token'),
+    user: req.user,
+  });
+  res.json({ data });
 });
 
 module.exports = router;
