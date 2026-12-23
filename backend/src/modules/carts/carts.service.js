@@ -78,7 +78,8 @@ function assertOpen(cart, now = new Date()) {
 async function loadCart(id, access, client = db, { forUpdate = false } = {}) {
   if (forUpdate) await client.query('SELECT 1 FROM bookings WHERE id = $1 FOR UPDATE', [id]);
   const cart = await fetchCart(id, client);
-  if (!cart || !cart.cart_token_hash) throw notFound('Không tìm thấy giỏ đặt phòng');
+  // Đơn không tạo từ giỏ (lễ tân đặt hộ) không có token, chủ tài khoản vẫn xem và hủy được
+  if (!cart) throw notFound('Không tìm thấy giỏ đặt phòng');
   assertAccess(cart, access);
   return cart;
 }

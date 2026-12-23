@@ -63,6 +63,16 @@ gói giá (điều chỉnh %, số tiền/đêm, hoàn hủy, hạng áp dụng)
 `GET|POST /api/admin/addons`, `PATCH /api/admin/addons/{id}` (quyền `rates.manage`, có ghi nhật ký thao tác).
 Chưa làm: sửa giá riêng từng ngày (bảng `seasonal_rates`), để Sprint sau nếu khách sạn cần.
 
+## Mã ưu đãi, lịch sử và hủy đơn (MB01-111, 115, 116)
+
+Kéo code mới về phải chạy `npm run db:reset` (xóa dữ liệu dev, nạp lại) để có bảng mới và 4 mã mẫu DIRECT10, STAY3, LOVE, LOWSEASON300.
+
+- `POST /api/carts/{id}/promotion` `{ "code": "DIRECT10" }` áp mã, `DELETE` để gỡ. Thay mã khác gửi thêm `"replace": true`.
+- `GET /api/me/bookings?tab=upcoming|completed|cancelled` đơn của thành viên.
+- `GET /api/bookings/{id}/cancel-quote` rồi `POST /api/bookings/{id}/cancel` `{ "reason": "change_plan" }` (chủ đơn, hoặc X-Cart-Token).
+- Khi IPN VNPay/MoMo xác nhận đơn (MB01-113, 114): ghi `payments.status = 'paid'` và gọi `promotions.consume(client, bookingId)`
+  trong cùng giao dịch để trừ lượt mã; hủy đơn đã trả tiền cần có dòng `payments` này để tạo yêu cầu hoàn.
+
 ## Hạng phòng yêu thích (MB01-43)
 
 Khách đăng nhập bấm biểu tượng trái tim ở trang Phòng nghỉ (P03) hoặc Chi tiết phòng (P04); danh sách xem ở Tài khoản → tab Yêu thích.

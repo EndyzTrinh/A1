@@ -18,7 +18,7 @@ tags:
   - name: Bảng giá (A07)
     description: MB01-42 – mùa giá, lịch mùa, gói giá, dịch vụ thêm (quyền rates.manage)
   - name: Đặt phòng
-    description: MB01-105 – tạo đơn từ giỏ
+    description: MB01-105 – tạo đơn từ giỏ; MB01-116 – lịch sử, tiền hoàn dự kiến và hủy đơn (BR18)
   - name: Yêu thích
     description: MB01-43 – danh sách hạng phòng yêu thích của Khách (quyền favorites.manage)
   - name: Phòng trống
@@ -31,6 +31,9 @@ tags:
       Khách vãng lai gửi header X-Cart-Token (trả về một lần khi tạo giỏ); khách đăng nhập dùng Bearer token.
       Lỗi: 404 khi sai token (không lộ giỏ người khác), 409 HOLD_EXPIRED / CART_CLOSED / ROOM_UNAVAILABLE,
       422 MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.
+      Mã ưu đãi (MB01-115): 422 PROMO_INVALID / PROMO_EXPIRED / PROMO_USED_UP / PROMO_NOT_APPLICABLE /
+      PROMO_MIN_NOT_MET / PROMO_ALREADY_APPLIED. Khi đổi phòng, gói, dịch vụ mà mã không còn đủ điều kiện,
+      mã tự được gỡ và response có promotionRemoved { code, reason, message }.
 paths:
   /api/carts:
     post:
@@ -122,6 +125,40 @@ paths:
       responses:
         '200': { description: Cart }
         '422': { description: ADDON_NOT_FOUND, ADDON_LIMIT }
+  /api/carts/{id}/promotion:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+      - { name: X-Cart-Token, in: header, schema: { type: string } }
+    post:
+      tags: [Giỏ đặt phòng]
+      summary: Kiểm tra và áp mã ưu đãi (MB01-115, BR14)
+      description: |
+        Mỗi đơn một mã. Giỏ đã có mã khác thì trả PROMO_ALREADY_APPLIED (kèm currentCode, newDiscount) để hỏi khách;
+        khách đồng ý thì gửi lại với `replace: true`. Lượt chỉ bị trừ khi đơn được xác nhận.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string, example: DIRECT10 }
+                replace: { type: boolean, default: false }
+      responses:
+        '200': { description: 'Giỏ với promotion { code, title, discountType, gift, discount } và tổng tiền mới', content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { description: Không tìm thấy giỏ (hoặc sai token) }
+        '409': { description: 'HOLD_EXPIRED, CART_CLOSED' }
+        '422': { description: 'PROMO_INVALID, PROMO_EXPIRED, PROMO_USED_UP, PROMO_NOT_APPLICABLE, PROMO_MIN_NOT_MET, PROMO_ALREADY_APPLIED' }
+        '429': { description: Nhập sai mã quá 10 lần trong 15 phút }
+    delete:
+      tags: [Giỏ đặt phòng]
+      summary: Gỡ mã ưu đãi, tính lại tổng tiền
+      responses:
+        '200': { description: Giỏ sau khi gỡ mã, content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
+        '404': { description: Không tìm thấy giỏ (hoặc sai token) }
+        '409': { description: 'HOLD_EXPIRED, CART_CLOSED' }
   /api/availability:
     get:
       tags: [Phòng trống]
@@ -409,7 +446,7 @@ paths:
         '400': { $ref: '#/components/responses/ValidationError' }
         '404': { description: Không tìm thấy giỏ (hoặc sai token) }
         '409': { description: 'HOLD_EXPIRED, hoặc CART_CLOSED kèm details.code nếu giỏ đã được đặt' }
-        '422': { description: PAY_AT_HOTEL_NOT_ALLOWED }
+        '422': { description: 'PAY_AT_HOTEL_NOT_ALLOWED; hoặc PROMO_* khi mã vừa hết lượt / hết hạn: mã đã được gỡ, details.pricing là tổng mới, gọi lại để đặt' }
   /api/bookings/{id}:
     get:
       tags: [Đặt phòng]
@@ -424,6 +461,59 @@ paths:
         '200': { description: 'Giống phản hồi tạo đơn: bookingId, code, status, paymentMethod, paymentStatus, pricing, rooms, addons, guest' }
         '400': { $ref: '#/components/responses/ValidationError' }
         '404': { description: Không tìm thấy đơn (hoặc sai token) }
+  /api/bookings/{id}/cancel-quote:
+    get:
+      tags: [Đặt phòng]
+      summary: Phí hủy và tiền hoàn dự kiến (MB01-116, BR18)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: X-Cart-Token, in: header, required: false, schema: { type: string } }
+      responses:
+        '200': { description: 'bookingId, code, policy (free | late_fee | non_refundable | partly_non_refundable), freeCancelUntil, paidAmount, cancelFee, refundAmount' }
+        '404': { description: Không tìm thấy đơn (hoặc không phải chủ đơn) }
+        '422': { description: CANCEL_NOT_ALLOWED (đã check-in, đã hủy, qua ngày nhận phòng) }
+  /api/bookings/{id}/cancel:
+    post:
+      tags: [Đặt phòng]
+      summary: Khách hủy đơn (MB01-116, UC15)
+      description: |
+        Quyền: chủ đơn đã đăng nhập, hoặc `X-Cart-Token` của giỏ đã đặt. Gửi `expectedRefund` lấy từ cancel-quote để
+        không bị thu phí ngoài ý muốn khi vừa qua mốc 48 giờ. Đơn đã thanh toán tạo yêu cầu hoàn tiền chờ xử lý.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: X-Cart-Token, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [change_plan, found_other, booking_mistake, health, other] }
+                note: { type: string, maxLength: 255 }
+                expectedRefund: { type: integer, minimum: 0 }
+            example: { reason: change_plan, note: Đổi lịch công tác }
+      responses:
+        '200': { description: 'Đơn đã hủy, kèm cancellation { cancelledAt, reason, note, cancelFee, refundAmount }' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { description: Không tìm thấy đơn (hoặc không phải chủ đơn) }
+        '409': { description: CANCEL_QUOTE_CHANGED – số tiền hoàn khác expectedRefund, details là báo giá mới }
+        '422': { description: CANCEL_NOT_ALLOWED }
+  /api/me/bookings:
+    get:
+      tags: [Đặt phòng]
+      summary: Đơn của tôi theo tab (MB01-116, UC14) – quyền bookings.own
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: tab, in: query, schema: { type: string, enum: [upcoming, completed, cancelled], default: upcoming } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 10, maximum: 50 } }
+      responses:
+        '200': { description: 'data: [{ bookingId, code, status, paymentStatus, checkIn, checkOut, nights, rooms, total, cancelFee, refundAmount, canCancel }], meta' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
   /api/room-types:
     get:
       tags: [Hạng phòng]
@@ -717,6 +807,7 @@ components:
             rooms: { type: array, items: { type: object } }
             addons: { type: array, items: { type: object } }
             allowPayAtHotel: { type: boolean }
+            promotion: { type: object, nullable: true, description: Mã ưu đãi đang áp }
             pricing: { type: object }
     BookingRequest:
       type: object
