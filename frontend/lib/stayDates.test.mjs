@@ -1,7 +1,7 @@
 // MB01-40: quy tắc chọn ngày lưu trú. Chạy: npm test
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { addDays, diffDays, formatStayDate, isSelectable, monthGrid, pickDate, stayError, todayInHotel } from './stayDates.mjs';
+import { addDays, diffDays, formatStayDate, hasSoldOutNight, isSelectable, monthGrid, pickDate, stayError, todayInHotel } from './stayDates.mjs';
 
 const TODAY = '2026-12-13';
 
@@ -93,3 +93,42 @@ describe('kiểm tra trước khi gửi form', () => {
     assert.equal(stayError({ checkin: '2026-12-20', checkout: '2026-12-22' }, TODAY), '');
   });
 });
+
+describe('đêm hết phòng của một hạng phòng (lỗi: lịch vẫn cho chọn ngày hết phòng)', () => {
+  const soldOut = new Set(['2026-12-20', '2026-12-21']);
+  const none = { checkin: '', checkout: '' };
+
+  test('không chọn được ngày nhận phòng đang hết phòng', () => {
+    assert.equal(isSelectable('2026-12-20', none, 'checkin', TODAY, soldOut), false);
+    assert.equal(isSelectable('2026-12-19', none, 'checkin', TODAY, soldOut), true);
+    assert.equal(isSelectable('2026-12-22', none, 'checkin', TODAY, soldOut), true);
+  });
+
+  test('ngày trả phòng được trùng ngày hết phòng đầu tiên, nhưng không vượt qua nó', () => {
+    const range = { checkin: '2026-12-18', checkout: '' };
+    assert.equal(isSelectable('2026-12-19', range, 'checkout', TODAY, soldOut), true);
+    assert.equal(isSelectable('2026-12-20', range, 'checkout', TODAY, soldOut), true);
+    assert.equal(isSelectable('2026-12-21', range, 'checkout', TODAY, soldOut), false);
+    assert.equal(isSelectable('2026-12-25', range, 'checkout', TODAY, soldOut), false);
+  });
+
+  test('đổi ngày nhận làm khoảng đã chọn cắt qua đêm hết phòng thì bỏ ngày trả', () => {
+    const range = { checkin: '2026-12-22', checkout: '2026-12-24' };
+    assert.deepEqual(pickDate(range, '2026-12-19', 'checkin', soldOut).range, { checkin: '2026-12-19', checkout: '' });
+    assert.deepEqual(pickDate(range, '2026-12-22', 'checkin', soldOut).range, range);
+  });
+
+  test('hasSoldOutNight tính các đêm từ ngày nhận đến trước ngày trả', () => {
+    assert.equal(hasSoldOutNight('2026-12-19', '2026-12-20', soldOut), false);
+    assert.equal(hasSoldOutNight('2026-12-19', '2026-12-21', soldOut), true);
+    assert.equal(hasSoldOutNight('2026-12-21', '2026-12-22', soldOut), true);
+    assert.equal(hasSoldOutNight('2026-12-22', '2026-12-25', soldOut), false);
+  });
+
+  test('báo lỗi trước khi gửi form nếu khoảng ngày có đêm hết phòng', () => {
+    const msg = stayError({ checkin: '2026-12-19', checkout: '2026-12-22' }, TODAY, { soldOut });
+    assert.match(msg, /hết phòng/);
+    assert.equal(stayError({ checkin: '2026-12-22', checkout: '2026-12-24' }, TODAY, { soldOut }), '');
+  });
+});
+

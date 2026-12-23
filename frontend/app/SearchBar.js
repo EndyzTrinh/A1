@@ -8,14 +8,14 @@ import { stayError, todayInHotel } from '@/lib/stayDates.mjs';
  * Thanh đặt phòng (Figma): Nhận phòng | Trả phòng | Khách | Kiểm tra phòng trống. Form GET (FR03.01).
  * Desktop một hàng nổi trên hero, mobile xếp dọc. `variant="panel"`: xếp dọc trong khung giá ở trang chi tiết.
  */
-export default function SearchBar({ values = {}, floating = false, variant = 'bar', action = '/phong' }) {
+export default function SearchBar({ values = {}, floating = false, variant = 'bar', action = '/phong', soldOutDates }) {
   const panel = variant === 'panel';
   const [range, setRange] = useState({ checkin: values.checkin || '', checkout: values.checkout || '' });
   const [error, setError] = useState('');
   const today = todayInHotel();
 
   function onSubmit(e) {
-    const message = stayError(range, today, { required: panel });
+    const message = stayError(range, today, { required: panel, soldOut: new Set(soldOutDates) });
     if (message) {
       e.preventDefault();
       setError(message);
@@ -35,6 +35,7 @@ export default function SearchBar({ values = {}, floating = false, variant = 'ba
           range={range}
           today={today}
           stacked={panel}
+          soldOutDates={soldOutDates}
           invalid={Boolean(error)}
           onChange={(next) => {
             setRange(next);

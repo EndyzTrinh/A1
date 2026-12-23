@@ -23,7 +23,8 @@ function pick(sp, keys) {
 function Filters({ options, current, stay }) {
   const has = (key, code) => (current[key] || '').split(',').includes(code);
   return (
-    <form action="/phong" className="space-y-5 rounded-lg border border-line bg-ivory p-4 text-sm">
+    // key theo bộ lọc hiện tại: bấm "Xóa lọc" (đổi URL, cùng trang) thì form dựng lại, các ô tick được bỏ
+    <form key={JSON.stringify(current)} action="/phong" className="space-y-5 rounded-lg border border-line bg-ivory p-4 text-sm">
       {Object.entries(stay).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <fieldset>
         <legend className="mb-2 font-semibold">Hướng nhìn</legend>

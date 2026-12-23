@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import { addDays, addMonths, diffDays, formatStayDate, isSelectable, monthGrid, pickDate } from '@/lib/stayDates.mjs';
 
@@ -15,9 +15,10 @@ const monthTitle = (month) => `Tháng ${Number(month.slice(5))}/${month.slice(0,
 /**
  * MB01-40: chọn ngày nhận và trả phòng trên lịch (một tháng ở mobile, hai tháng từ md).
  * Giá trị đi vào form qua hai input ẩn `checkin`, `checkout`. `stacked` xếp dọc cho cột hẹp.
- * Phím mũi tên chuyển ngày, Esc đóng lịch.
+ * Phím mũi tên chuyển ngày, Esc đóng lịch. `soldOutDates`: các đêm hết phòng của hạng phòng đang xem, bị khóa như ngày quá khứ.
  */
-export default function DateRangePicker({ range, onChange, today, invalid, stacked = false }) {
+export default function DateRangePicker({ range, onChange, today, invalid, stacked = false, soldOutDates = [] }) {
+  const soldOut = useMemo(() => new Set(soldOutDates), [soldOutDates]);
   const [active, setActive] = useState(null); // ô đang chọn; null là lịch đóng
   const [month, setMonth] = useState(today.slice(0, 7));
   const [cursor, setCursor] = useState(today); // ngày nhận tiêu điểm bàn phím
@@ -56,7 +57,7 @@ export default function DateRangePicker({ range, onChange, today, invalid, stack
   }
 
   function select(date) {
-    const result = pickDate(range, date, active);
+    const result = pickDate(range, date, active, soldOut);
     onChange(result.range);
     setCursor(date);
     if (result.next) {
@@ -82,7 +83,7 @@ export default function DateRangePicker({ range, onChange, today, invalid, stack
   }
 
   function day(date) {
-    const enabled = isSelectable(date, range, active, today);
+    const enabled = isSelectable(date, range, active, today, soldOut);
     const edge = date === range.checkin || date === range.checkout;
     const inside = range.checkin && range.checkout && date > range.checkin && date < range.checkout;
     return (
@@ -92,7 +93,8 @@ export default function DateRangePicker({ range, onChange, today, invalid, stack
         // aria-disabled thay vì disabled để bàn phím vẫn đi qua được ngày không chọn được
         aria-disabled={!enabled || undefined}
         aria-pressed={edge}
-        aria-label={formatStayDate(date)}
+        aria-label={soldOut.has(date) ? `${formatStayDate(date)}, hết phòng` : formatStayDate(date)}
+        title={soldOut.has(date) ? 'Hết phòng' : undefined}
         tabIndex={date === cursor ? 0 : -1}
         onClick={() => enabled && select(date)}
         className={`h-10 w-full rounded text-sm outline-none focus-visible:ring-2 focus-visible:ring-moss-900 ${
