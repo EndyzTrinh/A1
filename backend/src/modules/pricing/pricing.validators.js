@@ -1,10 +1,8 @@
 const config = require('../../config');
-const { badRequest, HttpError } = require('../../utils/httpError');
+const { badRequest, unprocessable } = require('../../utils/httpError');
 const { parseStay } = require('../rooms/rooms.validators');
 
 // Kiểm tra dữ liệu đầu vào dùng chung cho tính giá (MB01-104) và giỏ đặt phòng (MB01-100).
-
-const unprocessable = (code, message, details) => new HttpError(422, code, message, details);
 
 function intField(value, field, { min, max, fallback }) {
   if (value === undefined || value === null) return fallback;

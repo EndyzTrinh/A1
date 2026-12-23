@@ -3,7 +3,7 @@ const logger = require('../../utils/logger');
 
 /**
  * MB01-102: giỏ đang giữ hoặc đơn chờ thanh toán mà chưa trả tiền, đã quá hạn giữ (BR09): chuyển sang expired
- * và xóa khóa phòng. Một câu lệnh SQL nên nguyên tử, nhiều tiến trình cùng chạy vẫn an toàn.
+ * và xóa khóa phòng, bỏ mã ưu đãi đang áp. Một câu lệnh SQL nên nguyên tử, nhiều tiến trình cùng chạy vẫn an toàn.
  * Trả về số giỏ / đơn vừa hết hạn.
  */
 async function releaseExpiredHolds() {
@@ -16,6 +16,9 @@ async function releaseExpiredHolds() {
        DELETE FROM room_locks
         WHERE lock_type = 'hold'
           AND (booking_id IN (SELECT id FROM done) OR (booking_id IS NULL AND expires_at <= now()))
+     ), promos AS (
+       UPDATE booking_promotions SET status = 'released', released_at = now()
+        WHERE status = 'applied' AND booking_id IN (SELECT id FROM done)
      )
      SELECT COUNT(*)::int AS n FROM done`,
   );

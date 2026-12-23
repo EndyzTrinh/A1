@@ -32,6 +32,7 @@ const ipAndEmailKey = (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.ema
  * Bộ limiter theo cấu hình:
  * - global: mọi API, theo IP (rộng, chỉ chặn lạm dụng; Next.js SSR gọi từ một IP nên không đặt thấp)
  * - login: chỉ đếm lần đăng nhập THẤT BẠI theo IP + email (chống brute-force); đăng nhập đúng không bị tính
+ * - promo: chỉ đếm lần nhập mã ưu đãi không tồn tại, theo IP (chống dò mã, MB01-112 mục 4)
  * - authSensitive: đăng ký, quên/đặt lại mật khẩu, nhận lời mời, refresh, theo IP
  */
 function createLimiters(cfg) {
@@ -42,6 +43,12 @@ function createLimiters(cfg) {
       limit: cfg.login,
       skipSuccessfulRequests: true,
       keyGenerator: ipAndEmailKey,
+    }),
+    promo: createLimiter({
+      windowMs: cfg.windowMs,
+      limit: cfg.promo,
+      skipSuccessfulRequests: true,
+      requestWasSuccessful: (req, res) => !res.locals.wrongPromoCode,
     }),
     authSensitive: createLimiter({ windowMs: cfg.windowMs, limit: cfg.authSensitive }),
   };

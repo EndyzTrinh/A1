@@ -5,7 +5,7 @@ const { errorHandler } = require('../../src/middlewares/errorHandler');
 
 // App nhỏ với giới hạn thấp để thử nhanh; "đăng nhập" trả 200 nếu mật khẩu đúng, 401 nếu sai
 function buildApp(cfg = {}) {
-  const limiters = createLimiters({ windowMs: 60000, global: 100, login: 3, authSensitive: 2, ...cfg });
+  const limiters = createLimiters({ windowMs: 60000, global: 100, login: 3, promo: 2, authSensitive: 2, ...cfg });
   const app = express();
   app.use(limiters.global);
   app.use(express.json());
@@ -14,6 +14,10 @@ function buildApp(cfg = {}) {
     return res.status(401).json({ error: { code: 'INVALID_CREDENTIALS' } });
   });
   app.post('/register', limiters.authSensitive, (req, res) => res.status(201).json({ ok: true }));
+  app.post('/promo', limiters.promo, (req, res) => {
+    res.locals.wrongPromoCode = req.body.code === 'sai';
+    res.status(req.body.code === 'dung' ? 200 : 422).json({});
+  });
   app.get('/ping', (req, res) => res.json({ ok: true }));
   app.use(errorHandler);
   return app;
@@ -35,6 +39,15 @@ describe('MB01-89 – Rate Limiter', () => {
     const app = buildApp();
     for (let i = 0; i < 3; i += 1) await login(app, 'a@x.com', 'sai').expect(401);
     await login(app, 'a@x.com', 'dung').expect(429);
+  });
+
+  test('MB01-115: chỉ đếm mã ưu đãi không tồn tại; quá giới hạn thì khóa ô nhập mã', async () => {
+    const app = buildApp();
+    const promo = (code) => request(app).post('/promo').send({ code });
+    for (let i = 0; i < 4; i += 1) await promo('chua-du-dieu-kien').expect(422);
+    await promo('dung').expect(200);
+    for (let i = 0; i < 2; i += 1) await promo('sai').expect(422);
+    await promo('dung').expect(429);
   });
 
   test('đăng nhập thành công không bị tính vào giới hạn', async () => {

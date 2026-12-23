@@ -17,6 +17,7 @@ const availabilityRoutes = require('./modules/availability/availability.routes')
 const pricingRoutes = require('./modules/pricing/pricing.routes');
 const cartsRoutes = require('./modules/carts/carts.routes');
 const bookingsRoutes = require('./modules/bookings/bookings.routes');
+const myBookingsRoutes = require('./modules/bookings/myBookings.routes');
 const { requestLogger } = require('./middlewares/requestLogger');
 const { createLimiters } = require('./middlewares/rateLimit');
 const { notFoundRoute, errorHandler } = require('./middlewares/errorHandler');
@@ -46,6 +47,7 @@ const limiters = createLimiters(config.rateLimit);
 app.use('/api', limiters.global);
 app.use(express.json({ limit: '100kb' }));
 app.post('/api/auth/login', limiters.login); // chống brute-force, đếm theo IP + email
+app.post('/api/carts/:id/promotion', limiters.promo); // MB01-115: chống dò mã ưu đãi
 app.use(['/api/auth/register', '/api/auth/forgot-password', '/api/auth/reset-password',
   '/api/auth/accept-invite', '/api/auth/refresh'], limiters.authSensitive);
 
@@ -67,6 +69,7 @@ app.use('/api/admin', auditRoutes);
 app.use('/api/admin', usersRoutes);
 app.use('/api/admin', ratesRoutes); // MB01-42
 app.use('/api/me', favoritesRoutes); // MB01-43
+app.use('/api/me', myBookingsRoutes); // MB01-116
 
 app.use(notFoundRoute);
 app.use(errorHandler);

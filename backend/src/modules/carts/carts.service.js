@@ -3,6 +3,7 @@ const db = require('../../db');
 const pricingRepo = require('../pricing/pricing.repository');
 const pricing = require('../pricing/pricing.service');
 const { pickAvailableRooms } = require('../availability/availability.repository');
+const promotions = require('../promotions/promotions.service');
 const { addonLimit } = require('../../utils/pricing');
 const { HttpError, notFound } = require('../../utils/httpError');
 const { unprocessable } = require('../pricing/pricing.validators');
@@ -32,7 +33,7 @@ async function fetchCart(id, client = db) {
   const { rows } = await client.query('SELECT * FROM bookings WHERE id = $1', [id]);
   const cart = rows[0];
   if (!cart) return null;
-  const [details, addons] = await Promise.all([
+  const [details, addons, promos] = await Promise.all([
     client.query(
       `SELECT d.*, t.slug, t.name_vi AS room_type_name, t.max_adults, t.max_children,
               p.code AS plan_code, p.name_vi AS plan_name, p.name_en AS plan_name_en, p.description AS plan_description,
@@ -51,8 +52,14 @@ async function fetchCart(id, client = db) {
         ORDER BY a.sort_order, a.id`,
       [id],
     ),
+    client.query(
+      `SELECT p.id, p.code, p.title_vi, p.discount_type, p.gift_description
+         FROM booking_promotions bp JOIN promotions p ON p.id = bp.promotion_id
+        WHERE bp.booking_id = $1`,
+      [id],
+    ),
   ]);
-  return { ...cart, details: details.rows, addons: addons.rows };
+  return { ...cart, details: details.rows, addons: addons.rows, promotion: promos.rows[0] ?? null };
 }
 
 /** Quyền xem/sửa giỏ: đúng X-Cart-Token, hoặc chủ giỏ đã đăng nhập. Sai thì trả 404 để không lộ giỏ người khác. */
@@ -71,7 +78,8 @@ function assertOpen(cart, now = new Date()) {
 async function loadCart(id, access, client = db, { forUpdate = false } = {}) {
   if (forUpdate) await client.query('SELECT 1 FROM bookings WHERE id = $1 FOR UPDATE', [id]);
   const cart = await fetchCart(id, client);
-  if (!cart || !cart.cart_token_hash) throw notFound('Không tìm thấy giỏ đặt phòng');
+  // Đơn không tạo từ giỏ (lễ tân đặt hộ) không có token, chủ tài khoản vẫn xem và hủy được
+  if (!cart) throw notFound('Không tìm thấy giỏ đặt phòng');
   assertAccess(cart, access);
   return cart;
 }
@@ -120,6 +128,13 @@ function toDto(cart, settings, now = new Date()) {
     addons,
     // Đơn được trả tại khách sạn khi mọi phòng dùng gói cho phép (BR15)
     allowPayAtHotel: rooms.length > 0 && rooms.every((r) => r.ratePlan.allowPayAtHotel),
+    promotion: cart.promotion && {
+      code: cart.promotion.code,
+      title: cart.promotion.title_vi,
+      discountType: cart.promotion.discount_type,
+      gift: cart.promotion.gift_description,
+      discount: cart.discount_amount,
+    },
     pricing: {
       roomSubtotal: cart.room_subtotal,
       addonsSubtotal: cart.addons_subtotal,
@@ -182,8 +197,13 @@ async function replaceAddons(client, cartId, addonLines) {
 }
 
 /** Tính lại tổng tiền từ giá đã chốt của từng phòng và add-on (FR04.05, BR13). */
-async function recalc(client, cartId, settings) {
-  const cart = await fetchCart(cartId, client);
+async function recalc(client, cartId, settings, customer) {
+  let cart = await fetchCart(cartId, client);
+  let promotionRemoved = null;
+  if (cart.promotion) {
+    promotionRemoved = await refreshPromotion(client, cart, customer);
+    cart = await fetchCart(cartId, client);
+  }
   const summary = pricing.summarize(
     cart.details.map((d) => ({ subtotal: d.subtotal })),
     cart.addons.map((a) => ({ total: a.total_price })),
@@ -200,7 +220,26 @@ async function recalc(client, cartId, settings) {
     [cartId, summary.roomSubtotal, summary.addonsSubtotal, summary.discount, summary.serviceFeePct, summary.serviceFee,
       summary.vatPct, summary.vat, summary.total],
   );
-  return fetchCart(cartId, client);
+  return { ...(await fetchCart(cartId, client)), promotionRemoved };
+}
+
+/** Khách của giỏ để đếm lượt dùng mã (R10): chủ giỏ, hoặc người đang đăng nhập. */
+const customerOf = (cart, { user }) => ({ userId: cart.user_id ?? user?.id ?? null, email: user?.email ?? null });
+
+/**
+ * MB01-115: giỏ đổi phòng, gói giá hoặc dịch vụ thì tính lại số tiền giảm. Mã không còn đủ điều kiện thì gỡ,
+ * trả { code, reason, message } để giao diện báo cho khách.
+ */
+async function refreshPromotion(client, cart, customer) {
+  const promo = await promotions.findByCode(client, cart.promotion.code);
+  try {
+    await promotions.attach(client, cart.id, promo, await promotions.evaluate(client, promo, cart, customer));
+    return null;
+  } catch (err) {
+    if (!(err instanceof HttpError)) throw err;
+    await promotions.detach(client, cart.id);
+    return { code: promo.code, reason: err.code, message: err.message };
+  }
 }
 
 /** Kiểm tra lại số lượng add-on khi số phòng đổi (ăn sáng thêm giới hạn theo phòng): giảm về mức tối đa. */
@@ -267,7 +306,8 @@ function mutate(id, access, fn) {
     const cart = await loadCart(id, access, client, { forUpdate: true });
     assertOpen(cart);
     await fn(client, cart, settings);
-    return toDto(await recalc(client, id, settings), settings);
+    const updated = await recalc(client, id, settings, customerOf(cart, access));
+    return { ...toDto(updated, settings), promotionRemoved: updated.promotionRemoved };
   });
 }
 
@@ -341,12 +381,59 @@ function setAddons(id, access, items) {
   });
 }
 
+/**
+ * POST /api/carts/:id/promotion – kiểm tra và áp mã ưu đãi (UC11, BR14). Giỏ đã có mã khác thì trả
+ * PROMO_ALREADY_APPLIED để hỏi khách; khách đồng ý thì gửi lại với replace = true (R1).
+ */
+function applyPromotion(id, access, { code, replace }) {
+  return mutate(id, access, async (client, cart) => {
+    const promo = await promotions.findByCode(client, code);
+    const discount = await promotions.evaluate(client, promo, cart, customerOf(cart, access));
+    if (cart.promotion && cart.promotion.code !== code && !replace) {
+      throw unprocessable('PROMO_ALREADY_APPLIED', `Đơn đã dùng mã ${cart.promotion.code}. Bạn có muốn thay bằng mã mới?`, {
+        currentCode: cart.promotion.code,
+        currentDiscount: cart.discount_amount,
+        newDiscount: discount,
+      });
+    }
+    await promotions.attach(client, id, promo, discount);
+  });
+}
+
+/** DELETE /api/carts/:id/promotion – gỡ mã, tính lại tổng. Giỏ không có mã cũng trả giỏ bình thường. */
+function removePromotion(id, access) {
+  return mutate(id, access, (client) => promotions.detach(client, id));
+}
+
+/**
+ * Kiểm tra lại mã ngay trước khi đặt (R9): mã vừa hết lượt, hết hạn hoặc khách đã dùng đủ lượt thì gỡ mã, tính lại tổng
+ * và trả lỗi kèm tổng mới; giữ nguyên thì trả null. Người gọi phải COMMIT rồi mới ném lỗi, để việc gỡ mã được lưu.
+ */
+async function recheckPromotion(client, cart, customer) {
+  const promo = await promotions.lockAttached(client, cart.id);
+  try {
+    await promotions.evaluate(client, promo, cart, customer);
+    return null;
+  } catch (err) {
+    if (!(err instanceof HttpError)) throw err;
+    await promotions.detach(client, cart.id);
+    const settings = await pricingRepo.loadSettings(client);
+    const updated = toDto(await recalc(client, cart.id, settings, customer), settings);
+    return new HttpError(err.status, err.code, `${err.message}. Mã đã được gỡ, vui lòng xem lại tổng tiền`, {
+      ...err.details,
+      removedCode: promo.code,
+      pricing: updated.pricing,
+    });
+  }
+}
+
 /** DELETE /api/carts/:id – khách hủy giỏ, nhả phòng ngay (FR03.04). */
 async function cancelCart(id, access) {
   await db.withTransaction(async (client) => {
     const cart = await loadCart(id, access, client, { forUpdate: true });
     if (cart.status !== 'holding') throw cartClosed();
     await client.query("DELETE FROM room_locks WHERE booking_id = $1 AND lock_type = 'hold'", [id]);
+    await promotions.release(client, id);
     await client.query(
       `UPDATE bookings SET status = 'cancelled', cancelled_at = now(), cancel_reason = 'Khách hủy giỏ đặt phòng', updated_at = now()
         WHERE id = $1`,
@@ -355,4 +442,7 @@ async function cancelCart(id, access) {
   });
 }
 
-module.exports = { createCart, getCart, addRoom, updateRoom, removeRoom, setAddons, cancelCart, hashToken, loadCart, assertOpen, toDto };
+module.exports = {
+  createCart, getCart, addRoom, updateRoom, removeRoom, setAddons, applyPromotion, removePromotion, recheckPromotion,
+  cancelCart, hashToken, loadCart, assertOpen, toDto,
+};

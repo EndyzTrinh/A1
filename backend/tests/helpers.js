@@ -41,7 +41,7 @@ async function weekdayPrice(basePrice, date) {
 }
 
 async function clearBookings() {
-  await db.query('DELETE FROM booking_addons; DELETE FROM booking_details; DELETE FROM room_locks; DELETE FROM bookings;');
+  await db.query('DELETE FROM transactions; DELETE FROM payments; DELETE FROM booking_addons; DELETE FROM booking_details; DELETE FROM room_locks; DELETE FROM bookings;');
 }
 
 module.exports = { db, today, nextMonday, tokenFor, roomIds, clearBookings, addDays, seasonPct, weekdayPrice };

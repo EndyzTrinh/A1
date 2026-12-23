@@ -20,6 +20,7 @@ const config = {
     windowMs: (Number(process.env.RATE_LIMIT_WINDOW_MIN) || 15) * 60 * 1000,
     global: Number(process.env.RATE_LIMIT_GLOBAL) || (env === 'test' ? 1e6 : 1000), // mọi API, mỗi IP
     login: Number(process.env.RATE_LIMIT_LOGIN) || (env === 'test' ? 1e6 : 10), // đăng nhập sai, mỗi IP + email
+    promo: Number(process.env.RATE_LIMIT_PROMO) || (env === 'test' ? 1e6 : 10), // nhập mã ưu đãi không tồn tại, mỗi IP
     authSensitive: Number(process.env.RATE_LIMIT_AUTH) || (env === 'test' ? 1e6 : 20), // đăng ký, quên mật khẩu..., mỗi IP
   },
   corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
