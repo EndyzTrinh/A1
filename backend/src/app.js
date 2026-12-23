@@ -46,6 +46,7 @@ const limiters = createLimiters(config.rateLimit);
 app.use('/api', limiters.global);
 app.use(express.json({ limit: '100kb' }));
 app.post('/api/auth/login', limiters.login); // chống brute-force, đếm theo IP + email
+app.post('/api/carts/:id/promotion', limiters.promo); // MB01-115: chống dò mã ưu đãi
 app.use(['/api/auth/register', '/api/auth/forgot-password', '/api/auth/reset-password',
   '/api/auth/accept-invite', '/api/auth/refresh'], limiters.authSensitive);
 

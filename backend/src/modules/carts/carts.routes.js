@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const service = require('./carts.service');
 const v = require('../pricing/pricing.validators');
+const promotions = require('../promotions/promotions.service');
 const { optionalAuthenticate } = require('../../middlewares/auth');
 const { badRequest } = require('../../utils/httpError');
 
@@ -57,6 +58,24 @@ router.delete('/:id/rooms/:detailId', async (req, res) => {
 router.put('/:id/addons', async (req, res) => {
   const items = v.parseAddons((req.body || {}).items ?? []);
   res.json({ data: await service.setAddons(parseId(req.params.id, 'id'), access(req), items) });
+});
+
+// MB01-115: áp, thay, gỡ mã ưu đãi (UC11)
+router.post('/:id/promotion', async (req, res) => {
+  const body = req.body || {};
+  if (body.replace !== undefined && typeof body.replace !== 'boolean') throw badRequest('replace không hợp lệ', { field: 'replace' });
+  const id = parseId(req.params.id, 'id');
+  try {
+    const code = promotions.parseCode(body.code);
+    res.json({ data: await service.applyPromotion(id, access(req), { code, replace: body.replace === true }) });
+  } catch (err) {
+    res.locals.wrongPromoCode = err.code === 'PROMO_INVALID'; // Rate Limiter chỉ đếm lần nhập mã không tồn tại
+    throw err;
+  }
+});
+
+router.delete('/:id/promotion', async (req, res) => {
+  res.json({ data: await service.removePromotion(parseId(req.params.id, 'id'), access(req)) });
 });
 
 router.delete('/:id', async (req, res) => {

@@ -1,6 +1,7 @@
 const config = require('../../config');
 const db = require('../../db');
 const carts = require('../carts/carts.service');
+const promotions = require('../promotions/promotions.service');
 const pricingRepo = require('../pricing/pricing.repository');
 const { unprocessable } = require('../pricing/pricing.validators');
 const { todayIn } = require('../../utils/dates');
@@ -18,7 +19,7 @@ function bookingCode(id, now = new Date()) {
  * (phòng vẫn bị chiếm vì đơn confirmed chặn phòng).
  */
 async function createBooking({ cartId, guest, paymentMethod, specialRequests }, access) {
-  return db.withTransaction(async (client) => {
+  const { promoError, booking } = await db.withTransaction(async (client) => {
     // forUpdate: hai lần bấm "Đặt phòng" cùng lúc phải xếp hàng, chỉ lần đầu tạo được đơn
     const cart = await carts.loadCart(cartId, access, client, { forUpdate: true });
     if (['pending_payment', 'confirmed'].includes(cart.status)) {
@@ -29,6 +30,13 @@ async function createBooking({ cartId, guest, paymentMethod, specialRequests }, 
     const payAtHotel = paymentMethod === 'pay_at_hotel';
     if (payAtHotel && !cart.details.every((d) => d.allow_pay_at_hotel)) {
       throw unprocessable('PAY_AT_HOTEL_NOT_ALLOWED', 'Gói giá đã chọn không hỗ trợ trả tại khách sạn');
+    }
+
+    const customer = { userId: cart.user_id ?? access.user?.id ?? null, email: guest.email };
+    if (cart.promotion) {
+      const problem = await carts.recheckPromotion(client, cart, customer);
+      if (problem) return { promoError: problem }; // giỏ đã gỡ mã, còn giữ phòng; khách xem tổng mới rồi đặt lại
+      await promotions.setCustomer(client, cartId, customer);
     }
 
     await client.query(
@@ -49,10 +57,15 @@ async function createBooking({ cartId, guest, paymentMethod, specialRequests }, 
         access.user?.id ?? null,
       ],
     );
-    if (payAtHotel) await client.query("DELETE FROM room_locks WHERE booking_id = $1 AND lock_type = 'hold'", [cartId]);
+    if (payAtHotel) {
+      await client.query("DELETE FROM room_locks WHERE booking_id = $1 AND lock_type = 'hold'", [cartId]);
+      await promotions.consume(client, cartId);
+    }
 
-    return toBookingDto(await carts.loadCart(cartId, access, client), client);
+    return { booking: await toBookingDto(await carts.loadCart(cartId, access, client), client) };
   });
+  if (promoError) throw promoError;
+  return booking;
 }
 
 async function toBookingDto(saved, client = db) {
