@@ -5,7 +5,9 @@ import SearchBar from '../../SearchBar';
 import Icon from '@/components/Icon';
 import RoomImage from '@/components/RoomImage';
 import FavoriteButton from '@/components/FavoriteButton';
-import { apiGet, formatVnd } from '@/lib/api';
+import { apiGet, apiPost, formatVnd } from '@/lib/api';
+import { calendarRanges, planTags, soldOutDates } from '@/lib/ratePlans.mjs';
+import { todayInHotel } from '@/lib/stayDates.mjs';
 
 // P04 – Chi tiết hạng phòng (MB01-38), dùng API GET /api/room-types/:slug (MB01-85).
 
@@ -29,7 +31,34 @@ export async function generateMetadata({ params }) {
   return { title: res.ok ? `${res.body.data.name} – Mộc Lam Boutique Hotel` : 'Phòng nghỉ – Mộc Lam Boutique Hotel' };
 }
 
-function PriceWidget({ room, stay }) {
+/** Gói giá của hạng phòng. Có ngày ở thì kèm giá mỗi đêm và tổng, lấy từ API báo giá. */
+function RatePlans({ plans, quotes }) {
+  return (
+    <section className="mt-8">
+      <h2 className="font-display text-[28px] font-semibold text-moss-900">Gói giá</h2>
+      <ul className="mt-4 grid gap-3 md:grid-cols-3">
+        {plans.map((plan) => {
+          const quote = quotes?.[plan.code];
+          return (
+            <li key={plan.code} className="flex flex-col rounded-lg border border-line bg-ivory p-4">
+              <h3 className="font-semibold text-moss-900">{plan.name}</h3>
+              <p className="mt-1 text-sm text-ink-2">{plan.description}</p>
+              <ul className="mt-3 flex flex-wrap gap-2 text-xs text-ink-2">
+                {planTags(plan).map((t) => <li key={t} className="rounded-full bg-cream px-3 py-1">{t}</li>)}
+              </ul>
+              <p className="mt-auto pt-4 text-lg font-semibold text-brass-800">
+                {quote ? <>{formatVnd(quote.pricePerNight)}<span className="text-sm font-normal text-ink-2">/đêm</span></> : <span className="text-sm font-normal text-ink-2">Chọn ngày để xem giá</span>}
+              </p>
+              {quote && <p className="text-xs text-ink-2">Tổng {quote.nights} đêm: {formatVnd(quote.subtotal)}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function PriceWidget({ room, stay, soldOut }) {
   const a = room.availability;
   return (
     <div className="rounded-lg border border-line bg-ivory p-5 shadow-[var(--shadow-2)]">
@@ -63,7 +92,7 @@ function PriceWidget({ room, stay }) {
       />
       <div className="mt-5 border-t border-line pt-4">
         <p className="mb-2 text-sm font-semibold text-moss-900">{a ? 'Đổi ngày' : 'Chọn ngày'}</p>
-        <SearchBar key={`${stay.checkin}-${stay.checkout}`} variant="panel" action="" values={stay} />
+        <SearchBar key={`${stay.checkin}-${stay.checkout}`} variant="panel" action="" values={stay} soldOutDates={soldOut} />
       </div>
     </div>
   );
@@ -85,6 +114,22 @@ export default async function RoomDetailPage({ params, searchParams }) {
   }
 
   const room = res.body.data;
+  const today = todayInHotel();
+  const sellable = room.availability && !room.availability.soldOut && room.fitsGuests;
+  const [plansRes, calendars] = await Promise.all([
+    apiGet('/api/rate-plans', { roomType: slug }),
+    Promise.all(calendarRanges(today, 365).map(({ from, to }) => apiGet(`/api/room-types/${encodeURIComponent(slug)}/calendar`, { from, to }))),
+  ]);
+  const plans = plansRes.ok ? plansRes.body.data : [];
+  const soldOut = soldOutDates(calendars.filter((c) => c.ok).map((c) => c.body.data));
+  const quoteResults = sellable
+    ? await Promise.all(plans.map((plan) => apiPost('/api/pricing/quote', {
+        checkIn: stay.checkin,
+        checkOut: stay.checkout,
+        rooms: [{ roomTypeSlug: slug, ratePlan: plan.code, adults: Number(stay.adults || 2), children: Number(stay.children || 0) }],
+      })))
+    : [];
+  const quotes = Object.fromEntries(plans.flatMap((plan, i) => (quoteResults[i]?.ok ? [[plan.code, quoteResults[i].body.data.rooms[0]]] : [])));
   const images = room.images.length ? room.images : [null];
   const back = `/phong${Object.keys(stay).length ? `?${new URLSearchParams(stay)}` : ''}`;
   const facts = [
@@ -141,6 +186,7 @@ export default async function RoomDetailPage({ params, searchParams }) {
               ))}
             </ul>
           </section>
+          {plans.length > 0 && <RatePlans plans={plans} quotes={quotes} />}
           <section className="mt-8">
             <h2 className="font-display text-[28px] font-semibold text-moss-900">Chính sách</h2>
             <dl className="mt-4 divide-y divide-line border-y border-line">
@@ -153,7 +199,7 @@ export default async function RoomDetailPage({ params, searchParams }) {
           </section>
         </div>
         <aside id="dat-phong" className="scroll-mt-24 lg:sticky lg:top-28 lg:self-start">
-          <PriceWidget room={room} stay={stay} />
+          <PriceWidget room={room} stay={stay} soldOut={soldOut} />
         </aside>
       </div>
 
