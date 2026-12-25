@@ -2,6 +2,7 @@ const config = require('../../config');
 const db = require('../../db');
 const carts = require('../carts/carts.service');
 const promotions = require('../promotions/promotions.service');
+const { lockRoomTypes } = require('../availability/availability.repository');
 const pricingRepo = require('../pricing/pricing.repository');
 const { unprocessable } = require('../pricing/pricing.validators');
 const { cancelBlockedReason, cancellationQuote } = require('../../utils/cancellation');
@@ -26,6 +27,8 @@ async function createBooking({ cartId, guest, paymentMethod, specialRequests }, 
     if (['pending_payment', 'confirmed'].includes(cart.status)) {
       throw new HttpError(409, 'CART_CLOSED', 'Giỏ này đã được đặt', { code: cart.code });
     }
+    // Khóa hạng phòng rồi mới xét hạn giữ: đúng lúc giỏ hết hạn, khách khác có thể đang lấy chính phòng này
+    await lockRoomTypes(client, cart.details.map((d) => d.room_type_id));
     carts.assertOpen(cart);
 
     const payAtHotel = paymentMethod === 'pay_at_hotel';

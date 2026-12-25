@@ -70,6 +70,16 @@ async function nightlyAvailability(from, to, roomTypeIds) {
 }
 
 /**
+ * Khóa tư vấn theo hạng phòng đến hết giao dịch: các giao dịch lấy phòng hoặc chốt đơn cùng hạng phải xếp hàng.
+ * Khóa theo thứ tự id để hai giao dịch nhiều hạng không khóa chéo nhau.
+ */
+async function lockRoomTypes(client, roomTypeIds) {
+  for (const id of [...new Set(roomTypeIds)].sort((a, b) => a - b)) {
+    await client.query('SELECT pg_advisory_xact_lock(1003, $1)', [id]);
+  }
+}
+
+/**
  * Chọn `count` phòng vật lý trống của một hạng để giữ (dùng trong giao dịch tạo/thêm giỏ).
  * Khóa tư vấn theo hạng phòng (pg_advisory_xact_lock) bắt các giao dịch cùng hạng xếp hàng,
  * nên hai khách bấm cùng lúc không thể nhận cùng một phòng (BR10, FR03.05); khóa tự nhả khi
@@ -77,7 +87,7 @@ async function nightlyAvailability(from, to, roomTypeIds) {
  * Trả mảng id phòng; ít hơn `count` nghĩa là không đủ phòng.
  */
 async function pickAvailableRooms(client, roomTypeId, checkIn, checkOut, count, { excludeBookingId = null } = {}) {
-  await client.query('SELECT pg_advisory_xact_lock(1003, $1)', [roomTypeId]);
+  await lockRoomTypes(client, [roomTypeId]);
   const { rows } = await client.query(
     `SELECT r.id FROM rooms r
       WHERE r.status = 'active' AND r.room_type_id = $3
@@ -98,4 +108,4 @@ async function pickAvailableRooms(client, roomTypeId, checkIn, checkOut, count, 
   return ids;
 }
 
-module.exports = { countAvailableRooms, nightlyAvailability, pickAvailableRooms, BLOCKING_BOOKING_STATUSES };
+module.exports = { countAvailableRooms, nightlyAvailability, pickAvailableRooms, lockRoomTypes, BLOCKING_BOOKING_STATUSES };
