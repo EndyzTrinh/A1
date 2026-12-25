@@ -54,6 +54,32 @@ Dán vào nút **Authorize** trên Swagger.
 - Chức năng: tìm, lọc theo vai trò và trạng thái, mời nhân viên (dev trả link kích hoạt mở trang /admin/kich-hoat), đổi vai trò Lễ tân ↔ Quản trị viên, khóa / mở khóa, tạo link đặt lại mật khẩu, xem ma trận quyền.
 - Khi MB01-83 xong, trang đăng nhập lưu token vào sessionStorage khóa `moclam.accessToken` (xem frontend/lib/clientApi.js) là trang A10 dùng được ngay.
 
+## Bảng giá và dịch vụ (A07, MB01-42)
+
+Mở http://localhost:3000/admin/bang-gia bằng token Quản trị viên (`npm run dev:token -- admin@moclam.local`).
+Có 4 tab: lưới giá hạng × tháng (giá ngày thường / cuối tuần theo mùa), sửa % mùa và lịch mùa (không cho chồng lấn, báo ngày còn trống),
+gói giá (điều chỉnh %, số tiền/đêm, hoàn hủy, hạng áp dụng) và dịch vụ thêm. API: `GET /api/admin/rates`, `GET /api/admin/seasons`,
+`PATCH /api/admin/seasons/{id}`, `PUT /api/admin/season-periods`, `GET|POST /api/admin/rate-plans`, `PATCH /api/admin/rate-plans/{id}`,
+`GET|POST /api/admin/addons`, `PATCH /api/admin/addons/{id}` (quyền `rates.manage`, có ghi nhật ký thao tác).
+Chưa làm: sửa giá riêng từng ngày (bảng `seasonal_rates`), để Sprint sau nếu khách sạn cần.
+
+## Mã ưu đãi, lịch sử và hủy đơn (MB01-111, 115, 116)
+
+Kéo code mới về phải chạy `npm run db:reset` (xóa dữ liệu dev, nạp lại) để có bảng mới và 4 mã mẫu DIRECT10, STAY3, LOVE, LOWSEASON300.
+
+- `POST /api/carts/{id}/promotion` `{ "code": "DIRECT10" }` áp mã, `DELETE` để gỡ. Thay mã khác gửi thêm `"replace": true`.
+- `GET /api/me/bookings?tab=upcoming|completed|cancelled` đơn của thành viên.
+- `GET /api/bookings/{id}/cancel-quote` rồi `POST /api/bookings/{id}/cancel` `{ "reason": "change_plan" }` (chủ đơn, hoặc X-Cart-Token).
+- Khi IPN VNPay/MoMo xác nhận đơn (MB01-113, 114): ghi `payments.status = 'paid'` và gọi `promotions.consume(client, bookingId)`
+  trong cùng giao dịch để trừ lượt mã; hủy đơn đã trả tiền cần có dòng `payments` này để tạo yêu cầu hoàn.
+
+## Hạng phòng yêu thích (MB01-43)
+
+Khách đăng nhập bấm biểu tượng trái tim ở trang Phòng nghỉ (P03) hoặc Chi tiết phòng (P04); danh sách xem ở Tài khoản → tab Yêu thích.
+Chưa đăng nhập thì chuyển sang trang Đăng nhập. API: `GET /api/me/favorites`, `PUT|DELETE /api/me/favorites/{roomTypeId}` (quyền `favorites.manage`,
+chỉ vai trò Khách; tối đa 50 hạng). Trong lúc chờ API đăng nhập (MB01-83), có thể thử bằng token `npm run dev:token -- khach@moclam.local`
+dán vào sessionStorage khóa `moclam.accessToken`.
+
 ## Giao diện khách hàng (Sprint 3: MB01-36, 37, 38, 90)
 
 | Đường dẫn | Màn hình Figma | API dùng |
@@ -144,3 +170,16 @@ Ví dụ tìm phòng: `GET /api/room-types?checkin=2026-12-21&checkout=2026-12-2
 - Thao tác quản trị (mời nhân viên, đổi vai trò, khóa/mở khóa, đặt lại mật khẩu) được ghi vào bảng `audit_logs`. Quản trị viên xem qua `GET /api/admin/audit-logs` (Swagger, nhóm "Nhật ký thao tác").
 - Khi thêm API quản trị mới (bảng giá, mã ưu đãi, đơn đặt phòng...), gọi `audit.record(req, { action, entity, entityId, before, after })` sau khi thao tác thành công.
 - Sau khi kéo code mới: `npm run db:migrate` để tạo bảng `audit_logs` (migration 003).
+
+## Công cụ lập trình (MB01-64)
+
+| Việc | Lệnh (trong `backend` hoặc `frontend`) |
+|---|---|
+| Kiểm tra lỗi code (ESLint) | `npm run lint`, tự sửa được thì `npm run lint:fix` |
+| Định dạng code (Prettier) | `npm run format`; chỉ kiểm tra: `npm run format:check` |
+| Xuất collection Postman từ Swagger | `npm run docs:postman` (trong `backend`) |
+
+- Cấu hình dùng chung ở gốc repo: `.editorconfig`, `.prettierrc.json`. VS Code đã bật format khi lưu (`.vscode/settings.json`), cần cài extension ESLint và Prettier (đã gợi ý trong `.vscode/extensions.json`).
+- CI chạy `npm run lint` ở cả backend và frontend. Lỗi làm CI đỏ, cảnh báo thì không. Code cũ chưa được định dạng lại hàng loạt; file nào sửa thì chạy `npx prettier --write <file>`.
+- **Postman**: Import `docs/postman/moc-lam.postman_collection.json` và `docs/postman/moc-lam.local.postman_environment.json`, chọn environment **Mộc Lam – local**, dán token vào biến `accessToken` (lấy từ `POST /api/auth/login` hoặc `npm run dev:token`). API đổi thì chạy lại `npm run docs:postman` rồi commit. Tạo Postman Workspace dùng chung của nhóm vẫn làm tay trên postman.com (Import hai file này vào workspace).
+

@@ -40,6 +40,15 @@ async function authenticate(req, res, next) {
   return next();
 }
 
+/**
+ * Xác thực tùy chọn (MB01-100): có header Authorization thì kiểm tra như authenticate,
+ * không có thì cho qua với req.user = undefined (khách vãng lai dùng X-Cart-Token).
+ */
+function optionalAuthenticate(req, res, next) {
+  if (!req.get('authorization')) return next();
+  return authenticate(req, res, next);
+}
+
 /** RBAC theo quyền trong bảng role_permissions; thiếu quyền trả 403 (PF02.3). */
 function requirePermission(...codes) {
   return (req, res, next) => {
@@ -53,4 +62,4 @@ function signAccessToken(user, expiresIn = '15m') {
   return jwt.sign({ sub: String(user.id), role: user.role }, config.jwtSecret, { algorithm: 'HS256', expiresIn });
 }
 
-module.exports = { authenticate, requirePermission, signAccessToken };
+module.exports = { authenticate, optionalAuthenticate, requirePermission, signAccessToken };

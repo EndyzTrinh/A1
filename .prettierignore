@@ -1,0 +1,11 @@
+node_modules/
+.next/
+coverage/
+logs/
+package-lock.json
+database/
+docs/
+*.md
+*.yaml
+*.yml
+backend/src/docs/openapi.yaml

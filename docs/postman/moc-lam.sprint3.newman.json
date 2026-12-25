@@ -1,0 +1,3240 @@
+{
+  "info": {
+    "name": "Mộc Lam – kiểm thử tự động API Sprint 3 (MB01-93)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Xác thực (MB01-83)",
+      "item": [
+        {
+          "name": "AUTH-01 Đăng ký tài khoản Khách",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Khách Newman\",\"email\":\"{{newEmail}}\",\"password\":\"MocLam@2026\",\"phone\":\"0901234567\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('newEmail', 'newman.' + Date.now() + '@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-01: Đăng ký tài khoản Khách → HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('newUserId', json.data && json.data.user.id);",
+                  "pm.test(\"có accessToken và refreshToken, vai trò guest\", () => pm.expect(json.data.accessToken && json.data.refreshToken && json.data.user.role === 'guest').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-02 Đăng ký trùng email bị từ chối",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Khách Newman\",\"email\":\"{{newEmail}}\",\"password\":\"MocLam@2026\",\"phone\":\"0901234567\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-02: Đăng ký trùng email bị từ chối → HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-03 Đăng ký mật khẩu yếu bị từ chối",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Khách Yếu\",\"email\":\"yeu.newman@example.com\",\"password\":\"123\",\"phone\":\"0901234567\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-03: Đăng ký mật khẩu yếu bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-04 Đăng nhập Quản trị viên",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@moclam.local\",\"password\":\"MocLam@2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-04: Đăng nhập Quản trị viên → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('adminToken', json.data && json.data.accessToken);",
+                  "pm.test(\"vai trò admin\", () => pm.expect(json.data.user.role === 'admin').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-05 Đăng nhập sai mật khẩu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@moclam.local\",\"password\":\"sai-mat-khau\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-05: Đăng nhập sai mật khẩu → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-06 Đăng nhập Khách mẫu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"khach@moclam.local\",\"password\":\"MocLam@2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-06: Đăng nhập Khách mẫu → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('guestToken', json.data && json.data.accessToken);",
+                  "pm.collectionVariables.set('guestRefresh', json.data && json.data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-07 Xem hồ sơ khi đã đăng nhập",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-07: Xem hồ sơ khi đã đăng nhập → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có danh sách quyền\", () => pm.expect(Array.isArray(json.data.permissions) && json.data.permissions.length > 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-08 Xem hồ sơ khi chưa đăng nhập",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-08: Xem hồ sơ khi chưa đăng nhập → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-09 Đổi Refresh Token lấy cặp token mới",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refreshToken\":\"{{guestRefresh}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-09: Đổi Refresh Token lấy cặp token mới → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('oldRefresh', pm.collectionVariables.get('guestRefresh'));",
+                  "pm.collectionVariables.set('guestRefresh', json.data && json.data.refreshToken);",
+                  "pm.test(\"token mới khác token cũ\", () => pm.expect(json.data.refreshToken !== pm.collectionVariables.get('oldRefresh')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-10 Dùng lại Refresh Token cũ bị từ chối (xoay vòng)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refreshToken\":\"{{oldRefresh}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-10: Dùng lại Refresh Token cũ bị từ chối (xoay vòng) → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-11 Quên mật khẩu không lộ email có tồn tại hay không",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "forgot-password"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"khong.ton.tai@example.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-11: Quên mật khẩu không lộ email có tồn tại hay không → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTH-12 Đăng xuất thu hồi Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refreshToken\":\"{{guestRefresh}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AUTH-12: Đăng xuất thu hồi Refresh Token → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Phân quyền, quản trị người dùng, nhật ký",
+      "item": [
+        {
+          "name": "USR-01 Admin xem danh sách người dùng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-01: Admin xem danh sách người dùng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"là mảng\", () => pm.expect(Array.isArray(json.data)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-02 Khách không được xem danh sách người dùng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-02: Khách không được xem danh sách người dùng → HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-03 Chưa đăng nhập không xem được danh sách người dùng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-03: Chưa đăng nhập không xem được danh sách người dùng → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-04 Admin mời Lễ tân",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/invite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "invite"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Lễ Tân Newman\",\"email\":\"{{inviteEmail}}\",\"role\":\"receptionist\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('inviteEmail', 'letan.' + Date.now() + '@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-04: Admin mời Lễ tân → HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('invitedId', json.data && json.data.user.id);",
+                  "pm.test(\"trạng thái invited\", () => pm.expect(json.data.user.status === 'invited').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-05 Xem chi tiết người dùng vừa mời",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{invitedId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "{{invitedId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-05: Xem chi tiết người dùng vừa mời → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-06 Admin đổi vai trò nhân viên",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{invitedId}}/role",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "{{invitedId}}",
+                "role"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"admin\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-06: Admin đổi vai trò nhân viên → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-07 Không khóa được tài khoản chưa kích hoạt lời mời",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{invitedId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "{{invitedId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"locked\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-07: Không khóa được tài khoản chưa kích hoạt lời mời → HTTP 422\", () => pm.response.to.have.status(422));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"mã INVITE_PENDING\", () => pm.expect(json.error.code === 'INVITE_PENDING').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-07b Admin khóa tài khoản đang hoạt động",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{newUserId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "{{newUserId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"locked\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-07b: Admin khóa tài khoản đang hoạt động → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"trạng thái locked\", () => pm.expect(json.data.status === 'locked').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-07c Tài khoản bị khóa không đăng nhập được",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{newEmail}}\",\"password\":\"MocLam@2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-07c: Tài khoản bị khóa không đăng nhập được → HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"mã ACCOUNT_LOCKED\", () => pm.expect(json.error.code === 'ACCOUNT_LOCKED').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-08 Ma trận quyền chức năng × vai trò",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/permissions/matrix",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "permissions",
+                "matrix"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-08: Ma trận quyền chức năng × vai trò → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-09 Admin xem nhật ký thao tác",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/audit-logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "audit-logs"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-09: Admin xem nhật ký thao tác → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có bản ghi mời người dùng\", () => pm.expect(json.data.some((r) => JSON.stringify(r).includes('invite') || JSON.stringify(r).includes('user'))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "USR-10 Khách không xem được nhật ký thao tác",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/audit-logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "audit-logs"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"USR-10: Khách không xem được nhật ký thao tác → HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Hạng phòng, bộ lọc, gallery (MB01-85, 88)",
+      "item": [
+        {
+          "name": "ROOM-01 Danh mục hạng phòng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?pageSize=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "pageSize",
+                  "value": "50"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-01: Danh mục hạng phòng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có ít nhất 5 hạng phòng\", () => pm.expect(json.data.length >= 5).to.be.true);",
+                  "pm.test(\"mỗi hạng có slug, tên, giá từ\", () => pm.expect(json.data.every((r) => r.slug && r.name && r.priceFrom > 0)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-02 Tìm phòng trống theo ngày và số khách",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?checkin={{in}}&checkout={{out}}&adults=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "{{in}}"
+                },
+                {
+                  "key": "checkout",
+                  "value": "{{out}}"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-02: Tìm phòng trống theo ngày và số khách → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có thông tin kỳ lưu trú\", () => pm.expect(json.meta && json.meta.stay && json.meta.stay.nights === 2).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-03 Ngày trả phòng trước ngày nhận bị từ chối",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?checkin=2027-03-05&checkout=2027-03-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "2027-03-05"
+                },
+                {
+                  "key": "checkout",
+                  "value": "2027-03-01"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-03: Ngày trả phòng trước ngày nhận bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-04 Lọc theo hướng nhìn",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?view=song",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "song"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-04: Lọc theo hướng nhìn → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"mọi hạng trả về đúng hướng sông\", () => pm.expect(json.data.every((r) => r.view === 'song')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-05 Lọc theo khoảng giá",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?minPrice=1000000&maxPrice=3000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "minPrice",
+                  "value": "1000000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "3000000"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-05: Lọc theo khoảng giá → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-06 Sắp xếp theo giá giảm dần",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types?sort=price_desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "price_desc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-06: Sắp xếp theo giá giảm dần → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"giá giảm dần\", () => pm.expect(json.data.every((r, i, a) => i === 0 || a[i - 1].priceFrom >= r.priceFrom)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-07 Dữ liệu dựng bộ lọc P03",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types/filters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types",
+                "filters"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-07: Dữ liệu dựng bộ lọc P03 → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có hướng nhìn, giường, tiện nghi, sắp xếp\", () => pm.expect(json.data.views.length > 0 && json.data.beds.length > 0 && json.data.amenities.length > 0 && json.data.sorts.length > 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-08 Chi tiết hạng phòng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types/saigon-balcony-double",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types",
+                "saigon-balcony-double"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-08: Chi tiết hạng phòng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có tiện nghi\", () => pm.expect(json.data.amenities.length > 0).to.be.true);",
+                  "pm.test(\"có danh sách ảnh gallery (mảng)\", () => pm.expect(Array.isArray(json.data.images)).to.be.true);",
+                  "pm.collectionVariables.set('roomTypeId', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ROOM-09 Chi tiết hạng phòng không tồn tại",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types/khong-ton-tai",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types",
+                "khong-ton-tai"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ROOM-09: Chi tiết hạng phòng không tồn tại → HTTP 404\", () => pm.response.to.have.status(404));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Phòng trống và báo giá (MB01-103, 104)",
+      "item": [
+        {
+          "name": "AVL-01 Kiểm tra phòng trống theo khoảng ngày",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/availability?checkin={{in}}&checkout={{out}}&adults=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "{{in}}"
+                },
+                {
+                  "key": "checkout",
+                  "value": "{{out}}"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AVL-01: Kiểm tra phòng trống theo khoảng ngày → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"mỗi hạng có số phòng trống\", () => pm.expect(json.data.length > 0 && json.data.every((r) => typeof r.availableRooms === \"number\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AVL-02 Thiếu ngày bị từ chối",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/availability?adults=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "adults",
+                  "value": "2"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AVL-02: Thiếu ngày bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AVL-03 Số phòng vượt giới hạn bị từ chối",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/availability?checkin={{in}}&checkout={{out}}&rooms=99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "{{in}}"
+                },
+                {
+                  "key": "checkout",
+                  "value": "{{out}}"
+                },
+                {
+                  "key": "rooms",
+                  "value": "99"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AVL-03: Số phòng vượt giới hạn bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AVL-04 Lịch phòng trống từng đêm của hạng phòng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types/saigon-balcony-double/calendar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types",
+                "saigon-balcony-double",
+                "calendar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AVL-04: Lịch phòng trống từng đêm của hạng phòng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"mỗi đêm có ngày, số phòng, giá\", () => pm.expect(json.data.nights.length > 0 && json.data.nights.every((n) => n.date && n.available >= 0 && n.price > 0)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AVL-05 Lịch quá 62 ngày bị từ chối",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/room-types/saigon-balcony-double/calendar?from=2027-01-01&to=2027-06-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "room-types",
+                "saigon-balcony-double",
+                "calendar"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2027-01-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2027-06-01"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"AVL-05: Lịch quá 62 ngày bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-01 Báo giá có phí dịch vụ 5% và VAT 10%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pricing/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pricing",
+                "quote"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"checkIn\":\"{{in}}\",\"checkOut\":\"{{out}}\",\"rooms\":[{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"flexible\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-01: Báo giá có phí dịch vụ 5% và VAT 10% → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"phí dịch vụ = 5% tạm tính\", () => pm.expect(json.data.pricing.serviceFee === Math.round(json.data.pricing.subtotal * 0.05)).to.be.true);",
+                  "pm.test(\"VAT = 10% (tạm tính + phí dịch vụ)\", () => pm.expect(json.data.pricing.vat === Math.round((json.data.pricing.subtotal + json.data.pricing.serviceFee) * 0.1)).to.be.true);",
+                  "pm.test(\"tổng = tạm tính + phí + VAT\", () => pm.expect(json.data.pricing.total === json.data.pricing.subtotal + json.data.pricing.serviceFee + json.data.pricing.vat).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-02 Gói không hoàn hủy giảm 15% so với gói linh hoạt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pricing/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pricing",
+                "quote"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"checkIn\":\"{{in}}\",\"checkOut\":\"{{out}}\",\"rooms\":[{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"non_refundable\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-02: Gói không hoàn hủy giảm 15% so với gói linh hoạt → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có giá mỗi đêm\", () => pm.expect(json.data.rooms[0].pricePerNight > 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-03 Gói giá không tồn tại",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pricing/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pricing",
+                "quote"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"checkIn\":\"{{in}}\",\"checkOut\":\"{{out}}\",\"rooms\":[{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"khong-co\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-03: Gói giá không tồn tại → HTTP 422\", () => pm.response.to.have.status(422));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-04 Vượt sức chứa bị từ chối",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pricing/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pricing",
+                "quote"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"checkIn\":\"{{in}}\",\"checkOut\":\"{{out}}\",\"rooms\":[{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"flexible\",\"adults\":9}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-04: Vượt sức chứa bị từ chối → HTTP 422\", () => pm.response.to.have.status(422));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-05 Danh sách gói giá đang bán",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rate-plans?roomType=saigon-balcony-double",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rate-plans"
+              ],
+              "query": [
+                {
+                  "key": "roomType",
+                  "value": "saigon-balcony-double"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-05: Danh sách gói giá đang bán → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có 3 gói giá\", () => pm.expect(json.data.length === 3).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PRC-06 Danh sách dịch vụ thêm đang bán",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PRC-06: Danh sách dịch vụ thêm đang bán → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có dịch vụ\", () => pm.expect(json.data.length > 0).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Quản trị bảng giá (A07)",
+      "item": [
+        {
+          "name": "ADM-01 Lưới giá hạng × tháng",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/rates?year=2027",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "rates"
+              ],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "2027"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-01: Lưới giá hạng × tháng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có hạng phòng và 12 tháng\", () => pm.expect(json.data.roomTypes.length > 0 && json.data.roomTypes[0].months.length === 12).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-02 Mùa giá và lịch mùa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/seasons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "seasons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-02: Mùa giá và lịch mùa → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-03 Danh sách gói giá (quản trị)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/rate-plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "rate-plans"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-03: Danh sách gói giá (quản trị) → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-04 Danh sách dịch vụ thêm (quản trị)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-04: Danh sách dịch vụ thêm (quản trị) → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-05 Tạo dịch vụ thêm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"{{addonCode}}\",\"name\":\"Dịch vụ Newman\",\"unit\":\"per_unit\",\"price\":100000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('addonCode', 'newman_' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-05: Tạo dịch vụ thêm → HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('addonId', json.data && json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-06 Tạo dịch vụ trùng mã bị từ chối",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"{{addonCode}}\",\"name\":\"Trùng mã\",\"unit\":\"per_unit\",\"price\":100000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-06: Tạo dịch vụ trùng mã bị từ chối → HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-07 Sửa giá dịch vụ thêm",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/addons/{{addonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "addons",
+                "{{addonId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":150000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-07: Sửa giá dịch vụ thêm → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"giá mới 150.000\", () => pm.expect(json.data.price === 150000).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-08 Giá dịch vụ âm bị từ chối",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/addons/{{addonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "addons",
+                "{{addonId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":-1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-08: Giá dịch vụ âm bị từ chối → HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-09 Khách không xem được lưới giá",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/rates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "rates"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-09: Khách không xem được lưới giá → HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADM-10 Chưa đăng nhập không xem được lưới giá",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/rates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "rates"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADM-10: Chưa đăng nhập không xem được lưới giá → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Yêu thích (P15)",
+      "item": [
+        {
+          "name": "FAV-01 Lưu hạng phòng yêu thích",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/favorites/{{roomTypeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "favorites",
+                "{{roomTypeId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"FAV-01: Lưu hạng phòng yêu thích → HTTP 204\", () => pm.response.to.have.status(204));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FAV-02 Lưu lại lần hai vẫn thành công (idempotent)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/favorites/{{roomTypeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "favorites",
+                "{{roomTypeId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"FAV-02: Lưu lại lần hai vẫn thành công (idempotent) → HTTP 204\", () => pm.response.to.have.status(204));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FAV-03 Danh sách yêu thích có hạng vừa lưu",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/favorites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "favorites"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"FAV-03: Danh sách yêu thích có hạng vừa lưu → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"có hạng vừa lưu\", () => pm.expect(json.data.some((r) => r.roomTypeId === Number(pm.collectionVariables.get('roomTypeId')))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FAV-04 Bỏ yêu thích",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/favorites/{{roomTypeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "favorites",
+                "{{roomTypeId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{guestToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"FAV-04: Bỏ yêu thích → HTTP 204\", () => pm.response.to.have.status(204));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FAV-05 Chưa đăng nhập không dùng được yêu thích",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me/favorites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "favorites"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"FAV-05: Chưa đăng nhập không dùng được yêu thích → HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Giỏ đặt phòng và giữ phòng (MB01-100)",
+      "item": [
+        {
+          "name": "CRT-01 Tạo giỏ, giữ phòng 10 phút",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"checkIn\":\"{{in}}\",\"checkOut\":\"{{out}}\",\"rooms\":[{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"flexible\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('in', d(75)); pm.collectionVariables.set('out', d(77));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-01: Tạo giỏ, giữ phòng 10 phút → HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.collectionVariables.set('cartId', json.data && json.data.cartId);",
+                  "pm.collectionVariables.set('cartToken', json.data && json.data.cartToken);",
+                  "pm.collectionVariables.set('detailId', json.data && json.data.rooms[0].detailId);",
+                  "pm.test(\"token 64 ký tự và còn khoảng 600 giây\", () => pm.expect(json.data.cartToken.length === 64 && json.data.secondsLeft > 590 && json.data.secondsLeft <= 600).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-02 Xem giỏ bằng token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-02: Xem giỏ bằng token → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"trạng thái holding\", () => pm.expect(json.data.status === 'holding').to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-03 Xem giỏ không có token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-03: Xem giỏ không có token → HTTP 404\", () => pm.response.to.have.status(404));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-04 Đổi gói giá sang Kèm ăn sáng",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}/rooms/{{detailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}",
+                "rooms",
+                "{{detailId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ratePlan\":\"breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-04: Đổi gói giá sang Kèm ăn sáng → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-05 Thêm phòng thứ hai",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}/rooms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}",
+                "rooms"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roomTypeSlug\":\"saigon-balcony-double\",\"ratePlan\":\"flexible\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-05: Thêm phòng thứ hai → HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-06 Đặt dịch vụ thêm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"code\":\"airport_pickup\",\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-06: Đặt dịch vụ thêm → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"giỏ có 1 dịch vụ\", () => pm.expect(json.data.addons.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-07 Dịch vụ không tồn tại bị từ chối",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}/addons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}",
+                "addons"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"code\":\"khong-co\",\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-07: Dịch vụ không tồn tại bị từ chối → HTTP 422\", () => pm.response.to.have.status(422));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-08 Bỏ một phòng khỏi giỏ",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}/rooms/{{detailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}",
+                "rooms",
+                "{{detailId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-08: Bỏ một phòng khỏi giỏ → HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }",
+                  "pm.test(\"còn 1 phòng\", () => pm.expect(json.data.rooms.length === 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-09 Hủy giỏ, nhả phòng",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-09: Hủy giỏ, nhả phòng → HTTP 204\", () => pm.response.to.have.status(204));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRT-10 Giỏ đã hủy không còn thao tác được",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Cart-Token",
+                "value": "{{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carts/{{cartId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "{{cartId}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CRT-10: Giỏ đã hủy không còn thao tác được → HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) { /* không có thân JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

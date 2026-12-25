@@ -13,4 +13,19 @@ export async function apiGet(path, params = {}) {
   }
 }
 
+/** POST JSON từ Server Component; trả { ok, status, body }. */
+export async function apiPost(path, payload) {
+  try {
+    const res = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      cache: 'no-store',
+    });
+    return { ok: res.ok, status: res.status, body: await res.json() };
+  } catch {
+    return { ok: false, status: 0, body: { error: { message: 'Không kết nối được API' } } };
+  }
+}
+
 export const formatVnd = (n) => `${new Intl.NumberFormat('vi-VN').format(n)} ₫`;

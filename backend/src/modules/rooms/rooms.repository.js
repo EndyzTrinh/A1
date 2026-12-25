@@ -1,6 +1,6 @@
 const db = require('../../db');
 
-const BLOCKING_BOOKING_STATUSES = ['holding', 'pending_payment', 'confirmed', 'checked_in'];
+const { countAvailableRooms, BLOCKING_BOOKING_STATUSES } = require('../availability/availability.repository');
 
 /**
  * Lấy các hạng phòng đang hiển thị, áp bộ lọc thuộc tính ở tầng SQL.
@@ -41,34 +41,6 @@ async function findRoomTypes({ filters = {}, slug } = {}) {
     params,
   );
   return rows;
-}
-
-/**
- * Số phòng còn trống của từng hạng cho MỌI đêm trong [checkIn, checkOut) (BR10):
- * phòng đang hoạt động, không có khóa giữ còn hạn / khóa bảo trì, không thuộc đơn
- * đang giữ, chờ thanh toán, đã xác nhận, đã nhận phòng giao với khoảng ngày.
- */
-async function countAvailableRooms(checkIn, checkOut, roomTypeIds) {
-  if (!roomTypeIds.length) return new Map();
-  const { rows } = await db.query(
-    `SELECT r.room_type_id, COUNT(*)::int AS available
-       FROM rooms r
-      WHERE r.status = 'active'
-        AND r.room_type_id = ANY($3)
-        AND NOT EXISTS (
-              SELECT 1 FROM room_locks l
-               WHERE l.room_id = r.id
-                 AND l.start_date < $2 AND l.end_date > $1
-                 AND (l.lock_type = 'maintenance' OR l.expires_at > now()))
-        AND NOT EXISTS (
-              SELECT 1 FROM booking_details d JOIN bookings b ON b.id = d.booking_id
-               WHERE d.room_id = r.id
-                 AND b.status = ANY($4)
-                 AND b.check_in < $2 AND b.check_out > $1)
-      GROUP BY r.room_type_id`,
-    [checkIn, checkOut, roomTypeIds, BLOCKING_BOOKING_STATUSES],
-  );
-  return new Map(rows.map((r) => [r.room_type_id, r.available]));
 }
 
 async function findAmenities() {

@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { api, getToken, setToken, tokenPayload } from '@/lib/clientApi';
+import { api, getRefreshToken, getToken, setToken, signOut, tokenPayload } from '@/lib/clientApi';
 import { AUTH_ENDPOINTS } from '@/lib/auth';
+import Favorites from './Favorites';
 
 const TABS = ['Hồ sơ', 'Đơn đặt phòng', 'Yêu thích'];
 
@@ -19,7 +20,8 @@ export default function Account() {
     setTok(t);
     if (!t) return;
     const payload = tokenPayload(t);
-    if (!payload || (payload.exp && payload.exp * 1000 < Date.now())) {
+    // Access Token hết hạn mà còn Refresh Token thì để api() tự làm mới, không đăng xuất
+    if (!payload || (payload.exp && payload.exp * 1000 < Date.now() && !getRefreshToken())) {
       setToken(null);
       setTok(null);
       return;
@@ -49,7 +51,7 @@ export default function Account() {
             {t}
           </button>
         ))}
-        <button type="button" onClick={() => { setToken(null); router.push('/'); }} className="min-h-11 shrink-0 px-4 text-left text-[15px] text-error">
+        <button type="button" onClick={async () => { await signOut(); router.push('/'); }} className="min-h-11 shrink-0 px-4 text-left text-[15px] text-error">
           Đăng xuất
         </button>
       </nav>
@@ -61,7 +63,8 @@ export default function Account() {
             <dt className="font-semibold text-moss-900">Số điện thoại</dt><dd className="text-ink-2">{profile?.phone || '—'}</dd>
           </dl>
         )}
-        {tab > 0 && <p className="text-ink-2">Chức năng này sẽ có khi API đặt phòng hoàn thành (Sprint 4).</p>}
+        {tab === 1 && <p className="text-ink-2">Chức năng này sẽ có khi API đặt phòng hoàn thành (Sprint 4).</p>}
+        {tab === 2 && <Favorites />}
       </section>
     </div>
   );

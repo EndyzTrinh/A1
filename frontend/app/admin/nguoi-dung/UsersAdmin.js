@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { api, getToken, setToken, tokenPayload } from '@/lib/clientApi';
+import AdminTokenBox from '@/components/AdminTokenBox';
 
 const ROLE_LABEL = { guest: 'Khách', receptionist: 'Lễ tân', admin: 'Quản trị viên' };
 const STATUS = {
@@ -11,32 +12,6 @@ const STATUS = {
 };
 const STAFF = ['receptionist', 'admin'];
 const formatDate = (s) => (s ? new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '—');
-
-function TokenBox({ onSaved }) {
-  const [value, setValue] = useState('');
-  return (
-    <div className="mt-6 rounded-lg bg-white p-5 text-sm shadow-sm">
-      <p className="font-semibold">Cần đăng nhập bằng tài khoản Quản trị viên</p>
-      <p className="mt-1 text-moss-900/70">
-        API đăng nhập (MB01-83) chưa xong. Trong lúc chờ, chạy <code className="rounded bg-cream px-1">npm run dev:token -- admin@moclam.local</code>{' '}
-        trong thư mục backend rồi dán token vào đây (chỉ dùng ở máy dev).
-      </p>
-      <form
-        className="mt-3 flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (value.trim()) {
-            setToken(value.trim());
-            onSaved();
-          }
-        }}
-      >
-        <input aria-label="Access Token" value={value} onChange={(e) => setValue(e.target.value)} placeholder="eyJhbGciOi..." className="flex-1 rounded border px-2 py-1 font-mono text-xs" />
-        <button type="submit" className="rounded bg-moss-900 px-3 py-1 text-cream">Dùng token</button>
-      </form>
-    </div>
-  );
-}
 
 function InviteForm({ onDone, onCancel }) {
   const [form, setForm] = useState({ fullName: '', email: '', role: 'receptionist' });
@@ -173,7 +148,7 @@ export default function UsersAdmin() {
   );
 
   if (!ready) return null;
-  if (!token) return <TokenBox onSaved={() => setTok(getToken())} />;
+  if (!token) return <AdminTokenBox onSaved={() => setTok(getToken())} />;
 
   const setFilter = (k) => (e) => setFilters({ ...filters, [k]: e.target.value, page: 1 });
   const meta = list.meta;

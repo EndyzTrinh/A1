@@ -1,3 +1,4 @@
+const config = require('../../config');
 const db = require('../../db');
 const { HttpError } = require('../../utils/httpError');
 const logger = require('../../utils/logger');
@@ -47,7 +48,9 @@ async function list(query = {}) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(query[key])) {
       throw new HttpError(400, 'VALIDATION_ERROR', `${key} phải có dạng YYYY-MM-DD`, { field: key });
     }
-    add(key === 'to' ? `a.created_at ${op} (?::date + 1)` : `a.created_at ${op} ?::date`, query[key]);
+    // 0h giờ Việt Nam của ngày đó. Ép `?::date` sang timestamptz sẽ theo múi giờ máy chủ CSDL (thường là UTC).
+    const day = key === 'to' ? '(?::date + 1)' : '?::date';
+    add(`a.created_at ${op} (${day})::timestamp AT TIME ZONE '${config.timezone}'`, query[key]);
   }
   const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
   const total = (await db.query(`SELECT COUNT(*)::int AS n FROM audit_logs a ${whereSql}`, params)).rows[0].n;
