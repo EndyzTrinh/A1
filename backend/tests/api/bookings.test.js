@@ -57,6 +57,26 @@ describe('POST /api/bookings', () => {
     expect((await row(cart.cartId)).status).toBe('expired');
   });
 
+  test('giỏ hết hạn trong lúc khách khác đang lấy phòng cùng hạng: không tạo đơn, tránh hai đơn một phòng', async () => {
+    const cart = await makeCart();
+    const { rows } = await db.query('SELECT id FROM room_types WHERE slug = $1', [DOUBLE]);
+    await db.query("UPDATE bookings SET hold_expires_at = clock_timestamp() + interval '1 second' WHERE id = $1", [cart.cartId]);
+    const rival = await db.pool.connect();
+    try {
+      await rival.query('BEGIN');
+      await rival.query('SELECT pg_advisory_xact_lock(1003, $1)', [rows[0].id]);
+      const pending = book(cart, { paymentMethod: 'pay_at_hotel' }).then((res) => res); // gửi khi còn hạn giữ
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      await rival.query('COMMIT');
+      const res = await pending;
+      expect(res.status).toBe(409);
+      expect(res.body.error.code).toBe('HOLD_EXPIRED');
+      expect((await row(cart.cartId)).status).toBe('holding');
+    } finally {
+      rival.release();
+    }
+  });
+
   test('trả tại khách sạn (gói linh hoạt): đơn xác nhận ngay, không còn hạn giữ, phòng vẫn bị chiếm', async () => {
     const available = async () =>
       (await request(app).get(`/api/room-types/${DOUBLE}?checkin=${IN}&checkout=${OUT}`).expect(200)).body.data.availability.availableRooms;
