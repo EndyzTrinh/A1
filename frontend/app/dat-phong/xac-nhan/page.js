@@ -17,7 +17,9 @@ export default function BookingConfirmationPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const ref = loadBookingRef();
+    // Từ tab Đơn đặt phòng: ?booking=ID, chủ đơn đã đăng nhập đọc bằng Access Token. Không có thì lấy đơn vừa đặt.
+    const fromList = Number(new URLSearchParams(window.location.search).get('booking'));
+    const ref = Number.isInteger(fromList) && fromList > 0 ? { bookingId: fromList } : loadBookingRef();
     const load = ref
       ? api(`/api/bookings/${ref.bookingId}`, { headers: cartHeaders(ref) }).then((res) =>
           res.ok ? { status: 'ready', booking: res.data } : { status: 'error', booking: null, message: res.error?.message },
