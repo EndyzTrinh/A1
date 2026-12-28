@@ -66,7 +66,7 @@ describe('MB01-100 – POST /api/carts tạo giỏ và giữ phòng', () => {
         [id, MON, WED],
       );
     }
-    const results = await Promise.all(Array.from({ length: 20 }, () => create({ rooms: [{ roomTypeSlug: 'dong-khoi-balcony-twin' }] })));
+    const results = await Promise.all(Array.from({ length: 20 }, (_, i) => create({ rooms: [{ roomTypeSlug: 'dong-khoi-balcony-twin' }] }, { 'X-Forwarded-For': `203.0.113.${i + 1}` })));
     expect(results.filter((r) => r.status === 201)).toHaveLength(1);
     expect(results.filter((r) => r.status === 409)).toHaveLength(19);
     const { rows } = await db.query("SELECT room_id FROM room_locks WHERE lock_type = 'hold'");
@@ -200,5 +200,75 @@ describe('MB01-100 – hết hạn và hủy giỏ', () => {
     const again = await request(app).get(`/api/carts/${id}`).set('X-Cart-Token', token).expect(409);
     expect(again.body.error.code).toBe('CART_CLOSED');
     await request(app).delete(`/api/carts/${id}`).set('X-Cart-Token', token).expect(409);
+  });
+});
+
+describe('MB01-106 – mỗi khách giữ tối đa 2 giỏ cùng lúc', () => {
+  const rooms = [{ roomTypeSlug: 'saigon-balcony-double' }];
+  const from = (ip) => ({ 'X-Forwarded-For': ip });
+  const expectBlocked = async (headers) => {
+    const res = await create({ rooms }, headers).expect(422);
+    expect(res.body.error).toMatchObject({ code: 'MAX_CARTS', details: { maxCarts: 2 } });
+    return res.body.error;
+  };
+
+  test('khách vãng lai: giỏ thứ 3 bị từ chối, không giữ thêm phòng; IP khác vẫn tạo được', async () => {
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+    const error = await expectBlocked(from('203.0.113.1'));
+    expect(error.message).toContain('tối đa 2 giỏ');
+    expect(error.details.retryAfterSeconds).toBeGreaterThan(590);
+    expect(error.details.retryAfterSeconds).toBeLessThanOrEqual(600);
+    const locks = await db.query("SELECT count(*)::int AS n FROM room_locks WHERE lock_type = 'hold'");
+    expect(locks.rows[0].n).toBe(2);
+    await create({ rooms }, from('203.0.113.2')).expect(201);
+  });
+
+  test('CSDL không lưu IP gốc', async () => {
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+    const { rows } = await db.query('SELECT guest_key FROM bookings');
+    expect(rows[0].guest_key).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  test('IPv6: đổi địa chỉ trong cùng dải mạng vẫn là một khách', async () => {
+    await create({ rooms }, from('2001:db8:1:1::1')).expect(201);
+    await create({ rooms }, from('2001:db8:1:1::2')).expect(201);
+    await expectBlocked(from('2001:db8:1:1::3'));
+  });
+
+  test('khách đã đăng nhập đếm theo tài khoản, đổi IP vẫn bị chặn, không tính chung với khách vãng lai cùng IP', async () => {
+    const Authorization = await tokenFor('khach@moclam.local');
+    await create({ rooms }, { Authorization, ...from('203.0.113.1') }).expect(201);
+    await create({ rooms }, { Authorization, ...from('203.0.113.2') }).expect(201);
+    await expectBlocked({ Authorization, ...from('203.0.113.3') });
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+  });
+
+  test('hủy một giỏ hoặc một giỏ hết hạn thì tạo được giỏ mới', async () => {
+    const a = await create({ rooms }, from('203.0.113.1')).expect(201);
+    const b = await create({ rooms }, from('203.0.113.1')).expect(201);
+    await request(app).delete(`/api/carts/${a.body.data.cartId}`).set('X-Cart-Token', a.body.data.cartToken).expect(204);
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+    await expectBlocked(from('203.0.113.1'));
+    await db.query("UPDATE bookings SET hold_expires_at = now() - interval '1 second' WHERE id = $1", [b.body.data.cartId]);
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+  });
+
+  test('đơn chờ thanh toán còn hạn giữ vẫn tính, đơn đã xác nhận thì không', async () => {
+    const guest = { fullName: 'Nguyễn Văn A', email: 'a@example.test', phone: '0901234567' };
+    const book = (cart, paymentMethod) =>
+      request(app).post('/api/bookings').set('X-Cart-Token', cart.cartToken).send({ cartId: cart.cartId, guest, paymentMethod }).expect(201);
+    const a = await create({ rooms }, from('203.0.113.1')).expect(201);
+    const b = await create({ rooms }, from('203.0.113.1')).expect(201);
+    await book(a.body.data, 'vnpay');
+    await expectBlocked(from('203.0.113.1'));
+    await book(b.body.data, 'pay_at_hotel');
+    await create({ rooms }, from('203.0.113.1')).expect(201);
+  });
+
+  test('20 yêu cầu cùng lúc của một khách: đúng 2 giỏ', async () => {
+    const results = await Promise.all(Array.from({ length: 20 }, () => create({ rooms }, from('203.0.113.1'))));
+    expect(results.filter((r) => r.status === 201)).toHaveLength(2);
+    expect(results.filter((r) => r.status === 422)).toHaveLength(18);
   });
 });

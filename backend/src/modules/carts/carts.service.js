@@ -1,4 +1,6 @@
 const crypto = require('crypto');
+const { ipKeyGenerator } = require('express-rate-limit');
+const config = require('../../config');
 const db = require('../../db');
 const pricingRepo = require('../pricing/pricing.repository');
 const pricing = require('../pricing/pricing.service');
@@ -254,24 +256,55 @@ async function clampAddons(client, cart, roomCount) {
   }
 }
 
+/**
+ * Khách vãng lai không có tài khoản nên nhận diện bằng IP (IPv6 gộp theo dải mạng như Rate Limiter), lưu dạng HMAC.
+ * Khách dùng chung một IP (cùng Wi-Fi) tính là một khách. Sau Nginx phải đặt TRUST_PROXY, nếu không mọi khách chung một IP.
+ */
+const guestKeyOf = (ip) => crypto.createHmac('sha256', config.jwtSecret).update(ipKeyGenerator(String(ip).replace(/^::ffff:/, ''))).digest('hex');
+
+/**
+ * MB01-106: một khách giữ tối đa MAX_CARTS_PER_GUEST giỏ cùng lúc. Đếm cả đơn chờ thanh toán còn hạn giữ, vì đơn đó
+ * vẫn chiếm phòng. Khóa tư vấn theo khách để nhiều yêu cầu gửi cùng lúc phải xếp hàng, không cùng lọt qua bước đếm.
+ */
+async function assertCartLimit(client, { userId, guestKey }, limit) {
+  await client.query('SELECT pg_advisory_xact_lock(1004, hashtext($1))', [userId ? `user:${userId}` : guestKey]);
+  const { rows } = await client.query(
+    `SELECT CEIL(EXTRACT(EPOCH FROM hold_expires_at - now()))::int AS seconds
+       FROM bookings
+      WHERE ${userId ? 'user_id' : 'guest_key'} = $1
+        AND status IN ('holding', 'pending_payment') AND hold_expires_at > now()
+      ORDER BY hold_expires_at DESC`,
+    [userId ?? guestKey],
+  );
+  if (rows.length < limit) return;
+  const retryAfterSeconds = rows[limit - 1].seconds; // lúc số giỏ còn hạn giảm xuống dưới mức tối đa
+  throw unprocessable(
+    'MAX_CARTS',
+    `Bạn đang giữ ${rows.length} giỏ đặt phòng, tối đa ${limit} giỏ cùng lúc. Vui lòng hoàn tất hoặc hủy một giỏ, hoặc thử lại sau ${Math.ceil(retryAfterSeconds / 60)} phút`,
+    { maxCarts: limit, retryAfterSeconds },
+  );
+}
+
 // ---------- API ----------
 
 /** POST /api/carts – tạo giỏ và giữ phòng HOLD_MINUTES phút. Trả cartToken đúng một lần. */
-async function createCart({ stay, rooms, addons, source }, user) {
+async function createCart({ stay, rooms, addons, source }, { user, ip }) {
   const token = crypto.randomBytes(32).toString('hex');
+  const guestKey = user ? null : guestKeyOf(ip);
   const cart = await db.withTransaction(async (client) => {
     const settings = await pricingRepo.loadSettings(client);
     if (rooms.length > settings.MAX_ROOMS_PER_BOOKING) {
       throw unprocessable('MAX_ROOMS', `Mỗi đơn tối đa ${settings.MAX_ROOMS_PER_BOOKING} phòng`);
     }
+    await assertCartLimit(client, { userId: user?.id, guestKey }, settings.MAX_CARTS_PER_GUEST);
     const lines = await pricing.priceRooms(stay, rooms, client);
     const addonLines = await pricing.priceAddons(addons, { nights: stay.nights, roomCount: rooms.length }, client);
 
     // Giỏ dùng mã tạm CART-<id>; mã đơn ML-ddmm-nnnn (BR17) cấp khi checkout (MB01-105)
     const { rows: seq } = await client.query("SELECT nextval(pg_get_serial_sequence('bookings', 'id'))::int AS id");
     const { rows } = await client.query(
-      `INSERT INTO bookings (id, code, user_id, check_in, check_out, adults, children, status, source, cart_token_hash, hold_expires_at)
-       VALUES ($9::int, 'CART-' || $9::int, $1, $2, $3, $4, $5, 'holding', $6, $7, now() + make_interval(mins => $8))
+      `INSERT INTO bookings (id, code, user_id, check_in, check_out, adults, children, status, source, cart_token_hash, hold_expires_at, guest_key)
+       VALUES ($9::int, 'CART-' || $9::int, $1, $2, $3, $4, $5, 'holding', $6, $7, now() + make_interval(mins => $8), $10)
        RETURNING *`,
       [
         user ? user.id : null,
@@ -283,6 +316,7 @@ async function createCart({ stay, rooms, addons, source }, user) {
         hashToken(token),
         settings.HOLD_MINUTES,
         seq[0].id,
+        guestKey,
       ],
     );
     await holdRooms(client, rows[0], lines);

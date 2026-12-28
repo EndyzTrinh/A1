@@ -9224,7 +9224,7 @@
       "id": "3716cadb-6085-47d6-a460-d74c251e0cec",
       "name": "Giỏ đặt phòng",
       "description": {
-        "content": "MB01-100 – giỏ = booking trạng thái holding, giữ phòng HOLD_MINUTES phút (BR09), tối đa 3 phòng (BR08).\nKhách vãng lai gửi header X-Cart-Token (trả về một lần khi tạo giỏ); khách đăng nhập dùng Bearer token.\nLỗi: 404 khi sai token (không lộ giỏ người khác), 409 HOLD_EXPIRED / CART_CLOSED / ROOM_UNAVAILABLE,\n422 MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.\nMã ưu đãi (MB01-115): 422 PROMO_INVALID / PROMO_EXPIRED / PROMO_USED_UP / PROMO_NOT_APPLICABLE /\nPROMO_MIN_NOT_MET / PROMO_ALREADY_APPLIED. Khi đổi phòng, gói, dịch vụ mà mã không còn đủ điều kiện,\nmã tự được gỡ và response có promotionRemoved { code, reason, message }.\n",
+        "content": "MB01-100 – giỏ = booking trạng thái holding, giữ phòng HOLD_MINUTES phút (BR09), tối đa 3 phòng (BR08).\nKhách vãng lai gửi header X-Cart-Token (trả về một lần khi tạo giỏ); khách đăng nhập dùng Bearer token.\nLỗi: 404 khi sai token (không lộ giỏ người khác), 409 HOLD_EXPIRED / CART_CLOSED / ROOM_UNAVAILABLE,\n422 MAX_CARTS / MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.\nMã ưu đãi (MB01-115): 422 PROMO_INVALID / PROMO_EXPIRED / PROMO_USED_UP / PROMO_NOT_APPLICABLE /\nPROMO_MIN_NOT_MET / PROMO_ALREADY_APPLIED. Khi đổi phòng, gói, dịch vụ mà mã không còn đủ điều kiện,\nmã tự được gỡ và response có promotionRemoved { code, reason, message }.\n",
         "type": "text/plain"
       },
       "item": [
@@ -9396,7 +9396,7 @@
             },
             {
               "id": "dd10d0d5-6880-48b3-a4e2-19e4c19e10b1",
-              "name": "MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_LIMIT",
+              "name": "MAX_CARTS (mỗi khách giữ tối đa 2 giỏ cùng lúc, kèm maxCarts, retryAfterSeconds), MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_LIMIT",
               "originalRequest": {
                 "url": {
                   "path": [
