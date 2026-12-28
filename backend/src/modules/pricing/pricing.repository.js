@@ -35,8 +35,8 @@ async function loadCalendar(from, to, roomTypeIds, client = db) {
   };
 }
 
-/** Tham số tính tiền và giữ phòng trong bảng settings (BR09, BR13); thiếu thì dùng mặc định SRS 1.1. */
-const SETTING_DEFAULTS = { VAT_PCT: 10, SERVICE_FEE_PCT: 5, HOLD_MINUTES: 10, MAX_ROOMS_PER_BOOKING: 3 };
+/** Tham số tính tiền và giữ phòng trong bảng settings (BR09, BR13, MB01-106); thiếu thì dùng mặc định SRS 1.1. */
+const SETTING_DEFAULTS = { VAT_PCT: 10, SERVICE_FEE_PCT: 5, HOLD_MINUTES: 10, MAX_ROOMS_PER_BOOKING: 3, MAX_CARTS_PER_GUEST: 2 };
 
 async function loadSettings(client = db) {
   const { rows } = await client.query('SELECT key, value FROM settings WHERE key = ANY($1)', [Object.keys(SETTING_DEFAULTS)]);

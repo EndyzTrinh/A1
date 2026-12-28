@@ -25,7 +25,7 @@ router.post('/', async (req, res) => {
   if (!SOURCES.includes(source)) throw badRequest('source không hợp lệ', { field: 'source', allowed: SOURCES });
   const data = await service.createCart(
     { stay: v.parseStayBody(body), rooms: v.parseRooms(body.rooms, 99), addons: v.parseAddons(body.addons), source },
-    req.user,
+    { user: req.user, ip: req.ip },
   );
   res.status(201).json({ data });
 });

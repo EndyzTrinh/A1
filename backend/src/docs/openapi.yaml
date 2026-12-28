@@ -30,7 +30,7 @@ tags:
       MB01-100 – giỏ = booking trạng thái holding, giữ phòng HOLD_MINUTES phút (BR09), tối đa 3 phòng (BR08).
       Khách vãng lai gửi header X-Cart-Token (trả về một lần khi tạo giỏ); khách đăng nhập dùng Bearer token.
       Lỗi: 404 khi sai token (không lộ giỏ người khác), 409 HOLD_EXPIRED / CART_CLOSED / ROOM_UNAVAILABLE,
-      422 MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.
+      422 MAX_CARTS / MAX_ROOMS / CAPACITY_EXCEEDED / RATE_PLAN_NOT_AVAILABLE / ADDON_LIMIT / CART_EMPTY.
       Mã ưu đãi (MB01-115): 422 PROMO_INVALID / PROMO_EXPIRED / PROMO_USED_UP / PROMO_NOT_APPLICABLE /
       PROMO_MIN_NOT_MET / PROMO_ALREADY_APPLIED. Khi đổi phòng, gói, dịch vụ mà mã không còn đủ điều kiện,
       mã tự được gỡ và response có promotionRemoved { code, reason, message }.
@@ -53,7 +53,7 @@ paths:
         '201': { description: 'Cart + cartToken (64 ký tự, chỉ trả một lần)', content: { application/json: { schema: { $ref: '#/components/schemas/Cart' } } } }
         '400': { $ref: '#/components/responses/ValidationError' }
         '409': { description: ROOM_UNAVAILABLE }
-        '422': { description: 'MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_LIMIT' }
+        '422': { description: 'MAX_CARTS (mỗi khách giữ tối đa 2 giỏ cùng lúc, kèm maxCarts, retryAfterSeconds), MAX_ROOMS, CAPACITY_EXCEEDED, RATE_PLAN_NOT_AVAILABLE, ADDON_LIMIT' }
   /api/carts/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: integer } }
